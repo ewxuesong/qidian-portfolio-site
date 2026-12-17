@@ -71,7 +71,27 @@
   const pageButtons = group('.edition-switch button');
   const areaButtons = group('.edition-areas button');
   const originals = group('.edition-originals button');
-  const photos = group('.edition-originals img');
+  // Keep each page's own image so the previous page cannot linger during a slow request.
+  const photos = new Map();
+  function photoFor(id) {
+    if (!photos.has(id)) {
+      const screen = screens.find(item=>item.id===id);
+      const img = new Image(screen.width,screen.height);
+      img.src = screen.src;
+      photos.set(id,img);
+    }
+    return photos.get(id);
+  }
+  const preparePairs = new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting)) return;
+    preparePairs.disconnect();
+    if (navigator.connection?.saveData) return;
+    editionPairs.forEach(page=>{
+      photoFor(page.old);
+      photoFor(page.new);
+    });
+  },{rootMargin:'320px'});
+  preparePairs.observe(document.querySelector('#redesign'));
   const layout = get('.edition-layout');
   const split = get('.edition-view');
   const slider = get('input');
@@ -108,13 +128,11 @@
       areaButtons[i].setAttribute('aria-describedby','edition-note-'+i);
     });
     [page.old,page.new].forEach((id,i)=>{
-      const screen=screens.find(item=>item.id===id);
+      const photo=photoFor(id);
       const caption=page.name+' · '+(i?'2026 年方案':'2021 年版本');
-      photos[i].width=screen.width;
-      photos[i].height=screen.height;
-      photos[i].src=screen.src;
-      photos[i].alt=caption;
-      originals[i].dataset.image=screen.src;
+      photo.alt=caption;
+      originals[i].querySelector('img').replaceWith(photo);
+      originals[i].dataset.image=photo.getAttribute('src');
       originals[i].dataset.caption=caption;
       originals[i].setAttribute('aria-label','放大查看'+caption);
     });

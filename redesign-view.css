@@ -72,7 +72,7 @@
 #redesign .edition-collection{min-width:0}
 #redesign .screen-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--edition-gap);padding:0;overflow:visible;background:none;border-radius:0}
 #redesign .screen-button{border-radius:clamp(12px,1.25vw,18px);box-shadow:0 0 0 1px #2439640c,var(--edition-shadow)}
-#redesign .screen-button img{display:block;object-fit:contain;aspect-ratio:auto;height:auto}
+#redesign .screen-button img{display:block;object-fit:contain;aspect-ratio:390/844;height:auto}
 #redesign .screen-button:hover{transform:translateY(-3px);box-shadow:0 12px 24px #29345e29}
 #redesign .screen-gallery figcaption{margin-top:12px;font-size:14px;font-weight:500;color:var(--ink)}
 #redesign .screen-gallery figcaption span{display:none}
@@ -150,7 +150,7 @@
   font-size:14px;font-weight:500;color:var(--ink);cursor:zoom-in}
 .edition-originals button>span{display:grid;place-items:center;height:100%}
 .edition-originals button>img{
-  display:block;width:100%;height:auto;object-fit:contain;border-radius:var(--screen-radius);
+  display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:contain;border-radius:var(--screen-radius);
   box-shadow:0 0 0 1px #28254712,0 8px 24px #4637641f
 }
 .edition-originals button:hover>img{box-shadow:0 0 0 1px #46376428,0 12px 28px #46376429}
