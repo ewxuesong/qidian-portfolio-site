@@ -260,6 +260,18 @@ html:has(dialog[open]){overscroll-behavior:none}
 .scope a{display:inline-flex;padding:5px 12px;background:var(--surface);border-radius:20px;font-size:12px;color:#39455c}
 .scope a:hover{color:var(--accent-text);background:#fff6f6}
 .case-intro .overview-illustration{align-self:center;grid-area:auto;max-width:350px;width:100%;margin:0 auto}
+.overview-illustration svg,.type-pieces svg{display:block;width:100%;height:auto;overflow:visible}
+#type .type-pieces{aspect-ratio:4/3}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .case-intro:is(:hover,:focus-within) .role-pointer{animation:role-select .85s ease-in-out}
+  .case-intro:is(:hover,:focus-within) .role-swatches{animation:role-sample .75s ease-out}
+  .font-adoption:hover .type-piece{animation:sample-digit .56s ease-in-out}
+  .font-adoption:hover .type-piece~.type-piece{animation-delay:.1s}
+  .font-adoption:hover .type-piece~.type-piece~.type-piece{animation-delay:.2s}
+}
+@keyframes role-select{35%{transform:translate(-10px,-8px)}56%{transform:translate(-8px,-6px)}}
+@keyframes role-sample{42%{transform:translate(-4px,-5px)}}
+@keyframes sample-digit{42%{transform:translateY(-7px)}}
 .intro-highlights a{display:flex;align-items:center;white-space:nowrap;min-height:64px;gap:12px;color:var(--muted);font-size:14px}
 .intro-highlights a+a{border-top:1px solid var(--line)}
 .intro-highlights strong{margin-left:auto;font:500 24px/1.5 Yuewen,"PingFang SC",sans-serif;color:var(--ink)}

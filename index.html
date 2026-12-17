@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=a9c8ab14baec"></script><link rel="stylesheet" href="reading.css?v=49eaafc78341">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=a9c8ab14baec"></script><link rel="stylesheet" href="reading.css?v=66808f519b02">
 <link rel="stylesheet" href="flows-mobile.css?v=572c5b4c116a">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
 <script defer src="reading.js?v=a10963aad3ee"></script>
 <script defer src="flows-mobile.js?v=f0aeb77086f4"></script>
 <script defer src="ai-demo.js?v=13276913ae71"></script><link rel="stylesheet" href="asset-workbench.css?v=02a53250827a">
-<link rel="stylesheet" href="chapter-cases.css?v=03e47d53e524">
+<link rel="stylesheet" href="chapter-cases.css?v=c6c03af03e9f">
 <script defer src="asset-workbench.js?v=5403c71a4eaf"></script>
 <script defer src="chapter-cases.js?v=ad9fe8fd53bf"></script>
 <link rel="stylesheet" href="labs-view.css?v=3d4b23c5237a">
 <script defer src="labs-view.js?v=45dfbed46512"></script>
 <link rel="stylesheet" href="redesign-view.css?v=4a9a9d8c6d83">
 <script defer src="redesign-view.js?v=7894ef91d1b0"></script>
-<link rel="stylesheet" href="review-flow.css?v=9203d70f57ef">
+<link rel="stylesheet" href="review-flow.css?v=07de38113f75">
 <script defer src="review-flow.js?v=ae66ccd99bb7"></script>
 </head>
 <body><a class="skip" href="#redesign">跳转到项目内容</a><header class="site-header">
@@ -75,7 +75,122 @@
   <div class="intro-summary"><h2>我在项目中的职责</h2>
   <p>我负责界面改版、视觉风格制定和设计审核。从按钮中文字的对齐，到双端版本同步，我都和产品、研发、测试一起跟进。</p>
   <div class="scope"><a href="#redesign">设计改版</a><a href="#standards">风格规范</a><a href="#operations">审核落地</a></div></div>
-  <figure class="overview-illustration"><img src="assets/web-previews/design-actions/overview-subject.webp" width="1536" height="1024" alt="设计师调整界面组件，结合色彩规范与审核清单推进方案" loading="lazy" decoding="async"></figure>
+  <figure class="overview-illustration" role="img" aria-label="界面设计画板、配色色卡和选中的按钮">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" aria-hidden="true">
+      <defs>
+        <filter id="qd-role-blur" x="-45%" y="-55%" width="200%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.5"/></filter>
+        <filter id="qd-role-glow" x="-45%" y="-55%" width="200%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <linearGradient id="qd-role-depth" x1="0" y1=".25" x2=".95" y2=".75">
+          <stop stop-color="#f2edf6"/><stop offset=".18" stop-color="#cdc3dc"/><stop offset=".52" stop-color="#bcb4cf"/><stop offset=".91" stop-color="#d8d1e5"/><stop offset="1" stop-color="#a79fbf"/>
+        </linearGradient>
+        <radialGradient id="qd-role-paper" cx=".24" cy=".12" r=".97">
+          <stop stop-color="#fff"/><stop offset=".61" stop-color="#fffcfd"/><stop offset=".89" stop-color="#f1ebf5"/><stop offset="1" stop-color="#e7e1ef"/>
+        </radialGradient>
+        <linearGradient id="qd-role-rim" x1=".23" y1="0" x2=".7" y2="1">
+          <stop stop-color="#fff"/><stop offset=".48" stop-color="#faf7fc"/><stop offset="1" stop-color="#d6cfe3"/>
+        </linearGradient>
+        <linearGradient id="qd-role-sky" x1=".28" y1="0" x2=".62" y2="1">
+          <stop stop-color="#ec4a61"/><stop offset=".35" stop-color="#ff8e7c"/><stop offset=".6" stop-color="#ffd9a3"/><stop offset="1" stop-color="#fc96a0"/>
+        </linearGradient>
+        <linearGradient id="qd-role-hills" x1=".3" y1=".1" x2=".55" y2=".95">
+          <stop stop-color="#c26489"/><stop offset=".5" stop-color="#955984"/><stop offset="1" stop-color="#594678"/>
+        </linearGradient>
+        <linearGradient id="qd-role-far" x2=".2" y2="1">
+          <stop stop-color="#e77f87"/><stop offset="1" stop-color="#ffb49d"/>
+        </linearGradient>
+        <linearGradient id="qd-role-grey" x2=".05" y2="1">
+          <stop stop-color="#a59cba"/><stop offset=".3" stop-color="#b7afc9"/><stop offset="1" stop-color="#d3cde1"/>
+        </linearGradient>
+        <radialGradient id="qd-role-red" cx=".29" cy="0" r="1">
+          <stop stop-color="#ff7876"/><stop offset=".47" stop-color="#ff4a58"/><stop offset=".8" stop-color="#ef3143"/><stop offset="1" stop-color="#ce1d36"/>
+        </radialGradient>
+        <linearGradient id="qd-role-plum" x1=".16" y1="0" x2=".82" y2="1">
+          <stop stop-color="#b9acfa"/><stop offset=".22" stop-color="#867bce"/><stop offset=".56" stop-color="#594f9d"/><stop offset=".9" stop-color="#393667"/><stop offset="1" stop-color="#5e538e"/>
+        </linearGradient>
+        <linearGradient id="qd-role-violet" x1=".06" y1=".3" x2=".81" y2=".61">
+          <stop stop-color="#4e4974"/><stop offset=".35" stop-color="#2a294d"/><stop offset=".7" stop-color="#463469"/><stop offset="1" stop-color="#282748"/>
+        </linearGradient>
+        <linearGradient id="qd-role-flare" x1=".1" y1=".08" x2=".5" y2=".9">
+          <stop stop-color="#e0d3ff"/><stop offset=".54" stop-color="#8d80c9"/><stop offset="1" stop-color="#5e528d"/>
+        </linearGradient>
+        <rect id="qd-role-frame" x="53" y="29" width="214" height="142" rx="23"/>
+        <path id="qd-role-arrow" d="M222 116Q217 112 218 120L231 180Q233 188 239 182L252 166L269 187Q273 192 278 188L285 182Q290 178 285 173L268 153L288 147Q296 144 288 140Z"/>
+        <rect id="qd-role-chip" x="-18" y="-82" width="36" height="101" rx="10"/>
+        <g id="qd-role-base">
+          <use href="#qd-role-chip" x="2" y="4" fill="#382345" opacity=".24" filter="url(#qd-role-blur)"/>
+          <use href="#qd-role-chip" x="-1.5" y="3" fill="url(#qd-role-depth)"/>
+          <use href="#qd-role-chip" fill="url(#qd-role-paper)" stroke="url(#qd-role-rim)" stroke-width="1.6"/>
+        </g>
+        <rect id="qd-role-handle" x="-3.4" y="-3.4" width="6.8" height="6.8" rx="1.6" fill="white" stroke="#8174cb" stroke-width="1.8"/>
+        <clipPath id="qd-role-picture"><rect x="71" y="65" width="65" height="86" rx="9"/></clipPath>
+      </defs>
+      <g transform="rotate(-7 160 100)">
+        <use href="#qd-role-frame" x="3" y="12" fill="#443568" opacity=".19" filter="url(#qd-role-blur)"/>
+        <use href="#qd-role-frame" x="2.5" y="6" fill="url(#qd-role-depth)" stroke="#bdb6ce" stroke-width=".65"/>
+        <use href="#qd-role-frame" fill="url(#qd-role-paper)" stroke="#d8d2e6" stroke-width="1.35"/>
+        <path d="M57 64V52Q57 33 76 33H237" fill="none" stroke="#fff" stroke-width="4" filter="url(#qd-role-glow)"/>
+        <circle cx="77" cy="47" r="4.7" fill="url(#qd-role-red)"/>
+        <circle cx="92" cy="47" r="4.7" fill="#ffb973"/>
+        <circle cx="107" cy="47" r="4.7" fill="#b6aadd"/>
+        <rect x="207" y="44" width="39" height="5" rx="2.5" fill="#dfd9e8"/>
+        <rect x="71" y="67" width="66" height="87" rx="9" fill="#654373" opacity=".2" filter="url(#qd-role-glow)"/>
+        <g clip-path="url(#qd-role-picture)">
+          <path d="M70 64H137V153H70Z" fill="url(#qd-role-sky)"/>
+          <circle cx="111" cy="89" r="13" fill="#ffddad" opacity=".72" filter="url(#qd-role-blur)"/>
+          <circle cx="111" cy="89" r="10.5" fill="#fff3ce"/>
+          <path d="M69 102L87 91 104 104 120 92 139 104V124H69Z" fill="url(#qd-role-far)"/>
+          <path d="M70 101L79 98 96 112 102 109 111 113 131 97 138 102V122H70Z" fill="url(#qd-role-hills)"/>
+          <path d="M70 115H138V151H70Z" fill="#f69e96"/>
+          <path d="M79 117H127L109 119 115 120 96 122 108 124 92 126 96 123 87 122 101 120Z" fill="#ffe2b2"/>
+          <path d="M138 109L131 112 126 111 116 120 110 121 103 127 95 130 78 125 70 128V153H138Z" fill="url(#qd-role-hills)"/>
+          <path d="M138 123L125 130 118 131 112 136 96 139 84 147 70 143V155H138Z" fill="#463967"/>
+          <path d="M121 134L126 126H124L128 119 132 126H130L135 134Z" fill="#493665"/>
+          <path d="M73 73Q75 67 82 67H124" fill="none" stroke="#ffd1bf" stroke-linecap="round" stroke-width="2" opacity=".67"/>
+        </g>
+        <rect x="151" y="69" width="80" height="10" rx="5" fill="url(#qd-role-violet)" opacity=".87"/>
+        <rect x="151" y="88" width="94" height="7" rx="3.5" fill="url(#qd-role-grey)"/>
+        <rect x="151" y="101" width="61" height="7" rx="3.5" fill="url(#qd-role-grey)"/>
+        <rect x="155" y="127" width="79" height="23" rx="11.5" fill="#ad233e" opacity=".24" filter="url(#qd-role-glow)"/>
+        <rect x="155" y="125" width="79" height="23" rx="11.5" fill="#b91f39"/>
+        <rect x="155" y="122" width="79" height="23" rx="11.5" fill="url(#qd-role-red)"/>
+        <path d="M160 128Q162 124 168 124H212" fill="none" stroke="#ffaba1" stroke-width="1.6" stroke-linecap="round" opacity=".76"/>
+        <path d="M179 134H209" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/>
+        <rect x="148" y="116" width="93" height="36" fill="none" stroke="#8a7bd7" stroke-width="1.6"/>
+        <use href="#qd-role-handle" x="148" y="116"/><use href="#qd-role-handle" x="241" y="116"/>
+        <use href="#qd-role-handle" x="148" y="152"/><use href="#qd-role-handle" x="241" y="152"/>
+      </g>
+      <g class="role-swatches">
+        <g transform="translate(47 174)">
+          <g transform="rotate(-6)">
+            <use href="#qd-role-base"/>
+            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="url(#qd-role-plum)"/>
+            <rect x="-14" y="-51" width="28" height="22" rx="3" fill="#ac9fe0"/>
+          </g>
+          <g transform="rotate(25)">
+            <use href="#qd-role-base"/>
+            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="#ffb270"/>
+            <rect x="-14" y="-51" width="28" height="22" rx="3" fill="#ffcf9e"/>
+          </g>
+          <g transform="rotate(59)">
+            <use href="#qd-role-base"/>
+            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="url(#qd-role-red)"/>
+            <rect x="-14" y="-51" width="28" height="20" rx="2.5" fill="#ff7983"/>
+            <rect x="-14" y="-29" width="28" height="17" rx="2.5" fill="#ffc6ce"/>
+            <circle cy="3" r="6.5" fill="#9b92b3"/>
+            <circle cy="1.5" r="5.5" fill="url(#qd-role-rim)" stroke="#fff" stroke-width=".85"/>
+            <circle cy="1" r="2.5" fill="#79708e"/>
+          </g>
+        </g>
+      </g>
+      <g class="role-pointer">
+        <use href="#qd-role-arrow" x="1" y="9" fill="#39284c" opacity=".28" filter="url(#qd-role-blur)"/>
+        <use href="#qd-role-arrow" x="1" y="5" fill="url(#qd-role-violet)" stroke="#312a54" stroke-width="1"/>
+        <use href="#qd-role-arrow" fill="url(#qd-role-plum)" stroke="url(#qd-role-flare)" stroke-width="1.7"/>
+        <path d="M227 145L221 120 275 140 234 129Q227 126 227 132Z" fill="#ded3ff" opacity=".56" filter="url(#qd-role-glow)"/>
+        <path d="M253 166L270 186Q273 189 276 187" stroke="#b1a5ee" stroke-width="1.5" opacity=".58" fill="none"/>
+      </g>
+    </svg>
+  </figure>
   <div class="intro-highlights" aria-label="项目成果">
     <a href="#redesign" data-intro-year="2017"><span>2017 年基础组件覆盖率</span><strong>70<small>%</small></strong><svg aria-hidden="true" class="qd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M8.29739 4.29031C8.69391 3.90323 9.33679 3.90323 9.73331 4.29031L16.5539 10.9487C17.1487 11.5293 17.1487 12.4707 16.5539 13.0513L9.73331 19.7097C9.33679 20.0968 8.69391 20.0968 8.29739 19.7097C7.90087 19.3226 7.90087 18.695 8.29739 18.3079L14.759 12L8.29739 5.69208C7.90087 5.30499 7.90087 4.6774 8.29739 4.29031Z" fill="currentColor"/>
@@ -241,10 +356,91 @@
       <div class="route-link route-forward" aria-hidden="true"><svg viewBox="0 0 100 160" preserveAspectRatio="none" fill="none"><path class="route-line" pathLength="100" d="M1 80H96"/><path class="route-trace" pathLength="100" d="M1 80H96"/><path class="route-tip" d="M84 76L96 80L84 84"/></svg></div>
       <section class="route-stop" data-stage="统筹与提需" data-action="我分配设计任务、确定排期。方案经内审和产品负责人确认后，由我正式提需。" data-note="我把零散的反馈整理成需求，安排设计师和排期。设计师提出方案后，先由团队内审，再请产品负责人确认。最后由我正式提需，争取研发和测试时间。">
         <div class="route-art" aria-hidden="true">
-          <div class="route-planning">
-            <img src="assets/web-previews/design-actions/delivery-subject.webp" alt="" width="840" height="840" loading="lazy" decoding="async">
-            <i class="route-approval"></i>
-          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" aria-hidden="true">
+            <defs>
+              <radialGradient id="rv-plan-paper" cx=".21" cy=".15" r="1.02">
+                <stop stop-color="#fff"/><stop offset=".56" stop-color="#fffdfd"/><stop offset=".88" stop-color="#f1ebf4"/><stop offset="1" stop-color="#e3ddeb"/>
+              </radialGradient>
+              <linearGradient id="rv-plan-edge" x1="0" y1=".55" x2=".95" y2=".86">
+                <stop stop-color="#e4deeb"/><stop offset=".12" stop-color="#c8bed6"/><stop offset=".75" stop-color="#b2a8c4"/><stop offset="1" stop-color="#aaa0c0"/>
+              </linearGradient>
+              <linearGradient id="rv-plan-pearl" x2=".46" y2="1">
+                <stop stop-color="#fff"/><stop offset=".5" stop-color="#fcf8ff"/><stop offset="1" stop-color="#e5deed"/>
+              </linearGradient>
+              <linearGradient id="rv-plan-band" x1=".27" y1="0" x2=".35" y2="1">
+                <stop stop-color="#ff9a93"/><stop offset=".13" stop-color="#ff6568"/><stop offset=".6" stop-color="#f63a4d"/><stop offset=".93" stop-color="#e3263e"/><stop offset="1" stop-color="#bd1e39"/>
+              </linearGradient>
+              <linearGradient id="rv-plan-metal" x1="0" y1=".35" x2="1" y2=".66">
+                <stop stop-color="#a095b1"/><stop offset=".18" stop-color="#d2cbe3"/><stop offset=".35" stop-color="#fff"/><stop offset=".53" stop-color="#faf6fc"/><stop offset=".79" stop-color="#c1b9d2"/><stop offset="1" stop-color="#837795"/>
+              </linearGradient>
+              <linearGradient id="rv-plan-tile" x1=".3" y1="0" x2=".44" y2="1">
+                <stop stop-color="#b9b0ce"/><stop offset=".26" stop-color="#c9c2db"/><stop offset="1" stop-color="#ded9e9"/>
+              </linearGradient>
+              <radialGradient id="rv-plan-red" cx=".31" cy=".12" r=".91">
+                <stop stop-color="#ff8782"/><stop offset=".37" stop-color="#ff515d"/><stop offset=".75" stop-color="#ed2d44"/><stop offset="1" stop-color="#c51e3b"/>
+              </radialGradient>
+              <linearGradient id="rv-plan-rim" x2=".2" y2="1">
+                <stop stop-color="#ffe7db" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb6b9" stop-opacity=".12"/><stop offset="1" stop-color="#f19197" stop-opacity=".48"/>
+              </linearGradient>
+              <filter id="rv-plan-soft" x="-48%" y="-55%" width="200%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+              <filter id="rv-plan-near" x="-55%" y="-55%" width="210%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.35"/></filter>
+              <rect id="rv-plan-page" x="19" y="24" width="124" height="106" rx="17"/>
+              <path id="rv-plan-header" d="M19 53V41Q19 24 36 24H126Q143 24 143 41V53Z"/>
+              <g id="rv-plan-ring">
+                <ellipse cx="1" cy="38" rx="8" ry="6.5" fill="#95203a"/>
+                <ellipse cy="39.5" rx="7" ry="4" fill="#751a32"/>
+                <rect x="-4" y="16" width="12" height="27" rx="6" fill="#6c304f" opacity=".35" filter="url(#rv-plan-near)"/>
+                <rect x="-6" y="12" width="12" height="29" rx="6" fill="url(#rv-plan-metal)"/>
+                <path d="M-4 26V19Q-4 14 1 14" stroke="white" stroke-linecap="round" stroke-width="1.6" opacity=".8" fill="none"/>
+              </g>
+              <rect id="rv-plan-cell" width="15" height="13" rx="4.2" fill="url(#rv-plan-tile)"/>
+              <path id="rv-plan-check" d="M-12 0 -4 8 13-10"/>
+            </defs>
+            <g class="plan-calendar">
+              <g transform="rotate(7 81 78)">
+                <use href="#rv-plan-page" y="10" x="1" fill="#49375e" opacity=".2" filter="url(#rv-plan-soft)"/>
+                <use href="#rv-plan-page" y="6" x="1" fill="url(#rv-plan-edge)"/>
+                <use href="#rv-plan-page" y="3" fill="#e6dfee" stroke="#cbc2d9"/>
+                <use href="#rv-plan-page" fill="url(#rv-plan-paper)" stroke="url(#rv-plan-pearl)" stroke-width="1.8"/>
+                <use href="#rv-plan-header" y="2" fill="#ab2842" opacity=".18" filter="url(#rv-plan-near)"/>
+                <use href="#rv-plan-header" fill="url(#rv-plan-band)"/>
+                <path d="M22 47V41Q22 27 36 27H123" stroke="#ffd1bf" stroke-width="2" stroke-linecap="round" fill="none" opacity=".62" filter="url(#rv-plan-near)"/>
+                <use href="#rv-plan-ring" x="49"/><use href="#rv-plan-ring" x="113"/>
+                <use href="#rv-plan-cell" x="32" y="63"/><use href="#rv-plan-cell" x="53" y="63"/>
+                <use href="#rv-plan-cell" x="74" y="63"/><use href="#rv-plan-cell" x="95" y="63"/>
+                <use href="#rv-plan-cell" x="116" y="63"/>
+                <use href="#rv-plan-cell" x="32" y="84"/><use href="#rv-plan-cell" x="53" y="84"/>
+                <use href="#rv-plan-cell" x="74" y="84"/><use href="#rv-plan-cell" x="95" y="84"/>
+                <use href="#rv-plan-cell" x="116" y="84"/>
+                <use href="#rv-plan-cell" x="32" y="105"/><use href="#rv-plan-cell" x="53" y="105"/>
+                <use href="#rv-plan-cell" x="74" y="105"/><use href="#rv-plan-cell" x="95" y="105"/>
+              </g>
+            </g>
+            <g class="plan-task">
+              <g transform="rotate(7 81 78)">
+                <rect x="50" y="85" width="42" height="17" rx="5.5" fill="#9e2547" opacity=".3" filter="url(#rv-plan-near)"/>
+                <rect x="50" y="83" width="42" height="17" rx="5.5" fill="#b62240"/>
+                <rect x="50" y="80" width="42" height="17" rx="5.5" fill="url(#rv-plan-red)" stroke="url(#rv-plan-rim)"/>
+                <circle cx="58" cy="88.5" r="2.35" fill="#fff"/>
+                <path d="M66 88.5H83" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="plan-badge">
+              <g transform="translate(133 112) rotate(-5)">
+                <circle cx="-1" cy="7" r="30" fill="#6e354f" opacity=".26" filter="url(#rv-plan-soft)"/>
+                <circle cy="3" r="30" fill="#c8bbd3"/>
+                <circle r="30" fill="url(#rv-plan-paper)" stroke="url(#rv-plan-pearl)" stroke-width="1.5"/>
+                <circle cy="1.4" r="26.5" fill="#a81d38"/>
+                <circle cy="-1" r="26.5" fill="url(#rv-plan-red)" stroke="url(#rv-plan-rim)" stroke-width="1.2"/>
+                <path d="M-22-8Q-17-24 0-24" fill="none" stroke="#ffd9c9" stroke-width="2.6" opacity=".62" stroke-linecap="round" filter="url(#rv-plan-near)"/>
+                <g fill="none" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round">
+                  <use href="#rv-plan-check" y="3" stroke="#8b162e" opacity=".4" filter="url(#rv-plan-near)"/>
+                  <use href="#rv-plan-check" y="1" stroke="#dfbfcf"/>
+                  <use href="#rv-plan-check" y="-.6" stroke="url(#rv-plan-pearl)"/>
+                </g>
+              </g>
+            </g>
+          </svg>
         </div>
         <h4><span>02</span>统筹与提需</h4>
         <p>安排设计、产出方案<br>内审和产品确认后提需</p>
@@ -460,7 +656,88 @@
 <div class="asset-branches"><svg class="asset-fork" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0v12q0 12-16 12H270q-20 0-20 20v16M500 12q0 12 16 12h214q20 0 20 20v16"/><path class="asset-fork-tip" d="m246 55 4 5 4-5M746 55l4 5 4-5"/></svg><article><span class="branch-label">体验与协作</span><h4>样式不一致 → 走查更困难</h4><p>图标的粗细和角度各不相同，修改时很容易遗漏个别页面。</p><div class="asset-response"><small>治理方向</small><strong>统一样式，收拢可复用资源</strong></div></article><article><span class="branch-label">资源与下载</span><h4>重复资源 → 包体积压力</h4><p>当时，安装包过大会影响读者直接用蜂窝网络下载应用。</p><div class="download-limit"><strong>150 <small>MB</small></strong><span>当时 App Store<br>蜂窝网络下载上限</span></div><div class="asset-response"><small>治理方向</small><strong>压缩资源，低频素材按需获取</strong></div></article></div>
 </div>
 <div class="asset-context-foot"><p>150 MB 是当时的蜂窝下载限制，并非应用容量上限或当前限制。格式优化与云端方案在后续迭代中逐步推进。</p><a href="https://developer.apple.com/news/?id=09192017b" target="_blank" rel="noopener">Apple · 2017 年官方说明 ↗</a></div></section></details><div class="resource-path"><article><span>01 / 统一</span><h3>减少重复与偏差</h3><p>治理端内重复素材，统一同类视觉元素，降低走查和维护负担。</p></article><article><span>02 / 轻量</span><h3>选择合适的格式</h3><p>图片与 GIF 转为 WebP，推进试用 PAG、VAP，部分场景使用 Lottie。</p></article><article><span>03 / 按需</span><h3>低频资源走云端</h3><p>推动技术实现云端缓存，让不常用场景的素材按需获取。</p></article></div></section>
-<section id="type" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">05</span><span>字体优化</span></div><h2>数字与中文如何排在一起</h2><p>我为阅读场景设计数字字体，并推动安卓端内嵌汉仪旗黑，解决不同设备上文字偏移的问题。</p></div><div class="font-lab"><div class="font-toolbar"><div class="font-tabs" aria-label="选择数字字体"><button class="selected" data-font="regular" aria-pressed="true">Regular</button><button data-font="medium" aria-pressed="false">Medium</button><button data-font="pixel" aria-pressed="false">Pixel</button></div><span id="font-name">yuewen-font Regular</span></div><div class="labs-specimen"><span class="labs-baseline" aria-hidden="true">基线</span><div id="font-display" class="font-display"><img src="assets/specimen/regular.png" alt="0123456789"></div></div><div class="font-scenes"><header class="font-scenes-heading"><div><span class="small-label">真实界面 · 字体应用</span><h3 id="font-scene-title">常规信息，融入阅读节奏。</h3><p id="font-scene-description">时间、数量与辅助标记保持清晰，和中文自然地排在一起。</p></div><span id="font-scene-count">3 个场景</span></header><div id="font-scene-grid" class="font-scene-grid"></div><p class="font-scene-note">来自原始设计方案的放大细节 · 点击图片查看大图</p></div><section class="font-adoption" aria-labelledby="font-adoption-title"><div class="action-editorial action-adoption"><div class="font-adoption-heading"><div><span class="small-label">全公司 App 共用</span><h3 id="font-adoption-title">这套数字字体也用在了其他产品里</h3></div><p>这套字体完成后，得到其他项目团队的认可。公司所有 App 都接入了这套数字字体，覆盖阅读和创作场景。</p></div><figure class="action-scene action-reuse" role="img" aria-label="将设计经验沉淀为团队能力"><div class="action-ground" aria-hidden="true"></div><img class="action-subject" src="assets/web-previews/design-actions/reuse-subject.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div class="action-props" aria-hidden="true"><span class="action-float af-one action-tag">字体</span><span class="action-float af-two action-tag">组件</span><span class="action-float af-three action-tag">Skill</span></div></figure></div><ul class="font-brand-list" aria-label="使用这套字体的代表产品"><li><img src="assets/brand-apps/appzj.png" alt="作家助手 Logo" loading="lazy"><span>作家助手</span></li><li><img src="assets/brand-apps/appqq.png" alt="QQ 阅读 Logo" loading="lazy"><span>QQ 阅读</span></li><li><img src="assets/brand-apps/appqd.png" alt="起点读书 Logo" loading="lazy"><span>起点读书</span></li><li><img src="assets/brand-apps/appwbn.png" alt="Webnovel Logo" loading="lazy"><span>Webnovel</span></li><li><img src="assets/brand-apps/apphxds.png" alt="红袖读书 Logo" loading="lazy"><span>红袖读书</span></li><li><img src="assets/brand-apps/appxx.png" alt="潇湘书院 Logo" loading="lazy"><span>潇湘书院</span></li></ul></section></div><div class="android-type" id="android"><div><span class="small-label">安卓字体优化</span><h3>让安卓控件里的文字垂直居中</h3></div><div><p>安卓系统字体的差异会让文字偏上或偏下。我推动团队内嵌汉仪旗黑 55S 和 65S，再用汉仪小字体技术将字体文件从 10 MB 压缩到 1 MB 以内。</p><div class="font-tags"><span>汉仪旗黑 55S</span><span>汉仪旗黑 65S</span><span>小字体技术</span></div></div><div class="android-screenshot-pair"><figure class="screenshot-slot" data-screenshot="android-font-before"><button class="android-font-preview" data-image="assets/typography/android-font-comparison.png" data-caption="安卓字体优化 · 界面与文字细节对比" aria-label="查看优化前 · 文字偏移完整对比图"><svg viewBox="220 180 520 940" role="img" aria-label="优化前 · 文字偏移，包含文字细节放大镜"><defs><clipPath id="font-cutout-before"><rect x="238" y="213" width="423" height="876" rx="74"/><circle cx="404" cy="288" r="90"/><circle cx="632" cy="545" r="90"/><circle cx="632" cy="761" r="90"/><circle cx="626" cy="1006" r="90"/></clipPath></defs><image clip-path="url(#font-cutout-before)" href="assets/typography/android-font-comparison.png" width="1521" height="1369"/></svg></button><figcaption>优化前 · 文字偏移</figcaption></figure><figure class="screenshot-slot" data-screenshot="android-font-after"><button class="android-font-preview" data-image="assets/typography/android-font-comparison.png" data-caption="安卓字体优化 · 界面与文字细节对比" aria-label="查看优化后 · 汉仪旗黑完整对比图"><svg viewBox="830 180 520 940" role="img" aria-label="优化后 · 汉仪旗黑，包含文字细节放大镜"><defs><clipPath id="font-cutout-after"><rect x="847" y="213" width="423" height="876" rx="74"/><circle cx="1014" cy="288" r="90"/><circle cx="1244" cy="545" r="90"/><circle cx="1244" cy="761" r="90"/><circle cx="1244" cy="1006" r="90"/></clipPath></defs><image clip-path="url(#font-cutout-after)" href="assets/typography/android-font-comparison.png" width="1521" height="1369"/></svg></button><figcaption>优化后 · 汉仪旗黑</figcaption></figure></div></div></section>
+<section id="type" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">05</span><span>字体优化</span></div><h2>数字与中文如何排在一起</h2><p>我为阅读场景设计数字字体，并推动安卓端内嵌汉仪旗黑，解决不同设备上文字偏移的问题。</p></div><div class="font-lab"><div class="font-toolbar"><div class="font-tabs" aria-label="选择数字字体"><button class="selected" data-font="regular" aria-pressed="true">Regular</button><button data-font="medium" aria-pressed="false">Medium</button><button data-font="pixel" aria-pressed="false">Pixel</button></div><span id="font-name">yuewen-font Regular</span></div><div class="labs-specimen"><span class="labs-baseline" aria-hidden="true">基线</span><div id="font-display" class="font-display"><img src="assets/specimen/regular.png" alt="0123456789"></div></div><div class="font-scenes"><header class="font-scenes-heading"><div><span class="small-label">真实界面 · 字体应用</span><h3 id="font-scene-title">常规信息，融入阅读节奏。</h3><p id="font-scene-description">时间、数量与辅助标记保持清晰，和中文自然地排在一起。</p></div><span id="font-scene-count">3 个场景</span></header><div id="font-scene-grid" class="font-scene-grid"></div><p class="font-scene-note">来自原始设计方案的放大细节 · 点击图片查看大图</p></div><section class="font-adoption" aria-labelledby="font-adoption-title"><div class="action-editorial action-adoption"><div class="font-adoption-heading"><div><span class="small-label">全公司 App 共用</span><h3 id="font-adoption-title">这套数字字体也用在了其他产品里</h3></div><p>这套字体完成后，得到其他项目团队的认可。公司所有 App 都接入了这套数字字体，覆盖阅读和创作场景。</p></div><figure class="action-scene type-pieces" role="img" aria-label="不同产品共用的数字字形">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" aria-hidden="true">
+    <defs>
+      <linearGradient id="qd-num-porcelain-edge" x2="1" y2=".18">
+        <stop stop-color="#b0a8c9"/><stop offset=".15" stop-color="#d5cedd"/><stop offset=".39" stop-color="#e1dbea"/><stop offset=".87" stop-color="#a89dbc"/><stop offset="1" stop-color="#c1b8d5"/>
+      </linearGradient>
+      <radialGradient id="qd-num-porcelain" cx=".24" cy=".12" r=".99">
+        <stop stop-color="#fff"/><stop offset=".52" stop-color="#fffdff"/><stop offset=".87" stop-color="#f2edf7"/><stop offset="1" stop-color="#dad2e8"/>
+      </radialGradient>
+      <linearGradient id="qd-num-purple-edge" x2="1" y2=".15">
+        <stop stop-color="#4e467b"/><stop offset=".2" stop-color="#675f9c"/><stop offset=".53" stop-color="#413a72"/><stop offset=".87" stop-color="#302852"/><stop offset="1" stop-color="#555087"/>
+      </linearGradient>
+      <radialGradient id="qd-num-purple" cx=".28" cy=".08" r=".99">
+        <stop stop-color="#a69cd8"/><stop offset=".38" stop-color="#8a81c3"/><stop offset=".71" stop-color="#6f67ad"/><stop offset=".91" stop-color="#554d90"/><stop offset="1" stop-color="#463f78"/>
+      </radialGradient>
+      <linearGradient id="qd-num-berry-edge" x2="1" y2=".14">
+        <stop stop-color="#c42343"/><stop offset=".12" stop-color="#dc314a"/><stop offset=".29" stop-color="#cd223c"/><stop offset=".83" stop-color="#a71432"/><stop offset="1" stop-color="#c72a3f"/>
+      </linearGradient>
+      <radialGradient id="qd-num-berry" cx=".29" cy=".05" r="1.06">
+        <stop stop-color="#ff8882"/><stop offset=".34" stop-color="#ff5962"/><stop offset=".7" stop-color="#f33047"/><stop offset=".91" stop-color="#e0253c"/><stop offset="1" stop-color="#c41d39"/>
+      </radialGradient>
+      <linearGradient id="qd-num-rim" x1=".24" y1="0" x2=".68" y2=".98">
+        <stop stop-color="#fff" stop-opacity=".79"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset=".72" stop-color="#eae0ff" stop-opacity=".08"/><stop offset="1" stop-color="#ffedf2" stop-opacity=".35"/>
+      </linearGradient>
+      <filter id="qd-num-shadow" x="-45%" y="-45%" width="190%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.2"/></filter>
+      <filter id="qd-num-soft" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.1"/></filter>
+      <path id="qd-num-base" d="M-38-17C-38-28-30-33-18-33H18C30-33 38-28 38-17L40 23Q41 45 19 45H-19Q-41 45-40 23Z"/>
+      <rect id="qd-num-top" x="-38" y="-37" width="76" height="73" rx="18.5"/>
+      <g id="qd-num-glint" fill="none" stroke="white" stroke-linecap="round" filter="url(#qd-num-soft)">
+        <path d="M-34-14Q-35-33-16-33H13" opacity=".54" stroke-width="2.7"/>
+        <path d="M-30 26Q-27 32-16 32H7" opacity=".15" stroke-width="1.7"/>
+      </g>
+      <path id="qd-num-star" d="M0-9Q1.2-1.4 7 0Q1.2 1.4 0 9Q-1.2 1.4-7 0Q-1.2-1.4 0-9Z"/>
+      <path id="qd-num-1" d="M-8-20L0-23H6V23H-1V-16L-8-14Z"/>
+      <path id="qd-num-2" d="M-14-10C-14-18-8-24 0-24C9-24 14-18 14-10Q14-4 7 4L-4 17H14V24H-14V18L1 0Q7-7 7-10C7-19-7-19-7-10Z"/>
+      <path id="qd-num-3" d="M-14-11C-14-19-8-24 0-24S14-19 14-11Q14-4 9 0Q15 4 15 11C15 19 8 24 0 24S-14 19-14 11H-7C-7 20 8 20 8 11Q8 3-2 3V-3Q7-3 7-11C7-19-7-19-7-11Z"/>
+    </defs>
+    <use href="#qd-num-star" x="42" y="33" fill="#a89bda"/>
+    <circle cx="53" cy="24" r="2.35" fill="#e1c6ed"/>
+    <use href="#qd-num-star" x="191" y="36" fill="#ffb340"/>
+    <circle cx="202" cy="45" r="2.4" fill="#fb8e8a"/>
+    <g class="type-piece">
+      <g transform="translate(56 92) rotate(-13) skewX(-2) scale(.93 .95)">
+        <use href="#qd-num-base" y="7.5" opacity=".23" fill="#4e406f" filter="url(#qd-num-shadow)"/>
+        <use href="#qd-num-base" fill="url(#qd-num-porcelain-edge)"/>
+        <use href="#qd-num-top" fill="url(#qd-num-porcelain)" stroke="url(#qd-num-rim)" stroke-width="1.6"/>
+        <use href="#qd-num-glint"/>
+        <g transform="scale(.96)" stroke-width="1.15" stroke-linejoin="round">
+          <use href="#qd-num-1" y="3.1" fill="#4e406f" stroke="#4e406f" opacity=".32" filter="url(#qd-num-soft)"/>
+          <use href="#qd-num-1" y="1.5" fill="#4c427d" stroke="#4c427d"/>
+          <use href="#qd-num-1" fill="url(#qd-num-purple)" stroke="url(#qd-num-purple)"/>
+        </g>
+      </g>
+    </g>
+    <g class="type-piece">
+      <g transform="translate(184 96) rotate(12) skewX(2) scale(.94 .96)">
+        <use href="#qd-num-base" y="7.5" opacity=".23" fill="#342858" filter="url(#qd-num-shadow)"/>
+        <use href="#qd-num-base" fill="url(#qd-num-purple-edge)"/>
+        <use href="#qd-num-top" fill="url(#qd-num-purple)" stroke="url(#qd-num-rim)" stroke-width="1.6"/>
+        <use href="#qd-num-glint"/>
+        <g transform="scale(.93)" stroke-width="1.15" stroke-linejoin="round">
+          <use href="#qd-num-3" y="3.1" fill="#342858" stroke="#342858" opacity=".32" filter="url(#qd-num-soft)"/>
+          <use href="#qd-num-3" y="1.5" fill="#c2b6dc" stroke="#c2b6dc"/>
+          <use href="#qd-num-3" fill="url(#qd-num-porcelain)" stroke="url(#qd-num-porcelain)"/>
+        </g>
+      </g>
+    </g>
+    <g class="type-piece">
+      <g transform="translate(118 68) rotate(-5) skewX(-2) scale(1.14 1.16)">
+        <use href="#qd-num-base" y="7.5" opacity=".23" fill="#8f1837" filter="url(#qd-num-shadow)"/>
+        <use href="#qd-num-base" fill="url(#qd-num-berry-edge)"/>
+        <use href="#qd-num-top" fill="url(#qd-num-berry)" stroke="url(#qd-num-rim)" stroke-width="1.6"/>
+        <use href="#qd-num-glint"/>
+        <g transform="scale(1)" stroke-width="1.15" stroke-linejoin="round">
+          <use href="#qd-num-2" y="3.1" fill="#8f1837" stroke="#8f1837" opacity=".32" filter="url(#qd-num-soft)"/>
+          <use href="#qd-num-2" y="1.5" fill="#d8a6b1" stroke="#d8a6b1"/>
+          <use href="#qd-num-2" fill="url(#qd-num-porcelain)" stroke="url(#qd-num-porcelain)"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</figure></div><ul class="font-brand-list" aria-label="使用这套字体的代表产品"><li><img src="assets/brand-apps/appzj.png" alt="作家助手 Logo" loading="lazy"><span>作家助手</span></li><li><img src="assets/brand-apps/appqq.png" alt="QQ 阅读 Logo" loading="lazy"><span>QQ 阅读</span></li><li><img src="assets/brand-apps/appqd.png" alt="起点读书 Logo" loading="lazy"><span>起点读书</span></li><li><img src="assets/brand-apps/appwbn.png" alt="Webnovel Logo" loading="lazy"><span>Webnovel</span></li><li><img src="assets/brand-apps/apphxds.png" alt="红袖读书 Logo" loading="lazy"><span>红袖读书</span></li><li><img src="assets/brand-apps/appxx.png" alt="潇湘书院 Logo" loading="lazy"><span>潇湘书院</span></li></ul></section></div><div class="android-type" id="android"><div><span class="small-label">安卓字体优化</span><h3>让安卓控件里的文字垂直居中</h3></div><div><p>安卓系统字体的差异会让文字偏上或偏下。我推动团队内嵌汉仪旗黑 55S 和 65S，再用汉仪小字体技术将字体文件从 10 MB 压缩到 1 MB 以内。</p><div class="font-tags"><span>汉仪旗黑 55S</span><span>汉仪旗黑 65S</span><span>小字体技术</span></div></div><div class="android-screenshot-pair"><figure class="screenshot-slot" data-screenshot="android-font-before"><button class="android-font-preview" data-image="assets/typography/android-font-comparison.png" data-caption="安卓字体优化 · 界面与文字细节对比" aria-label="查看优化前 · 文字偏移完整对比图"><svg viewBox="220 180 520 940" role="img" aria-label="优化前 · 文字偏移，包含文字细节放大镜"><defs><clipPath id="font-cutout-before"><rect x="238" y="213" width="423" height="876" rx="74"/><circle cx="404" cy="288" r="90"/><circle cx="632" cy="545" r="90"/><circle cx="632" cy="761" r="90"/><circle cx="626" cy="1006" r="90"/></clipPath></defs><image clip-path="url(#font-cutout-before)" href="assets/typography/android-font-comparison.png" width="1521" height="1369"/></svg></button><figcaption>优化前 · 文字偏移</figcaption></figure><figure class="screenshot-slot" data-screenshot="android-font-after"><button class="android-font-preview" data-image="assets/typography/android-font-comparison.png" data-caption="安卓字体优化 · 界面与文字细节对比" aria-label="查看优化后 · 汉仪旗黑完整对比图"><svg viewBox="830 180 520 940" role="img" aria-label="优化后 · 汉仪旗黑，包含文字细节放大镜"><defs><clipPath id="font-cutout-after"><rect x="847" y="213" width="423" height="876" rx="74"/><circle cx="1014" cy="288" r="90"/><circle cx="1244" cy="545" r="90"/><circle cx="1244" cy="761" r="90"/><circle cx="1244" cy="1006" r="90"/></clipPath></defs><image clip-path="url(#font-cutout-after)" href="assets/typography/android-font-comparison.png" width="1521" height="1369"/></svg></button><figcaption>优化后 · 汉仪旗黑</figcaption></figure></div></div></section>
 <section id="color" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">06</span><span>动态取色</span></div><h2>从书封提取界面色彩</h2><p>选择一本书，看看封面颜色如何生成一整套色阶，再切换明暗模式，比较文字与背景的搭配。</p></div><div class="color-lab"><div class="color-controls"><div class="color-intro"><h3>选择书封</h3></div><div id="cover-selector" class="cover-selector" aria-label="选择取色书封"></div><p class="cover-extraction-label" id="cover-extraction-label">书封代表色</p><label class="color-picker-label" for="base-color"><input id="base-color" type="color" value="#458b96"><span>基础色<b id="color-hex">#458B96</b></span></label><div class="color-presets" id="cover-color-candidates" aria-label="书封候选色"></div><p class="hsl-readout" id="hsl-readout"></p><span id="hue-category" class="hue-category"></span></div><div class="color-preview-area"><div class="preview-toolbar"><span>界面配色示意</span><div class="segmented"><button class="selected" data-theme="light" aria-pressed="true">浅色</button><button data-theme="dark" aria-pressed="false">深色</button></div></div><div class="color-demo" id="color-demo"><span class="demo-series">起点读书 · 书封配色演示</span><div class="cover-demo-main"><img id="color-demo-cover" src="assets/web-previews/color-cover-0.webp" alt="道诡异仙书封"><div><span class="cover-demo-eyebrow">让内容决定氛围</span><h3 id="color-demo-title">道诡异仙</h3><p>从封面延续到阅读界面，<br>保持内容与色彩的联系。</p></div></div><div class="cover-demo-sections"><span>作品介绍</span><span>目录</span><span>书友圈</span></div><p class="cover-demo-explanation">背景、文字与操作按钮，由同一基础色生成不同层级。</p><div class="demo-tags"><span>书封代表色</span><span>统一色阶</span><span>浅深色适配</span></div><div class="demo-button">开始阅读</div></div><div class="palette-heading"><span id="palette-title">FantasyColor</span><button id="palette-mode">查看 ColorFont</button></div><div class="palette" id="palette"></div></div></div><div class="color-logic-expanded"><figure class="editorial-diagram"><figcaption><h4>色阶生成规则</h4><p>保留书封的色相，调整饱和度与明度。切换书封或选择颜色时，参数与色阶会同步更新。</p></figcaption><div class="color-code-window"><div class="code-titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>color-rules.js</span><span class="code-language">JavaScript</span></div><div class="code-workspace"><div class="code-editor" tabindex="0" aria-label="色阶生成核心逻辑，可横向滚动"><pre><code><span class="code-line comment"><span class="line-number" aria-hidden="true">01</span><span>// 01 · 从书封代表色开始</span></span><span class="code-line "><span class="line-number" aria-hidden="true">02</span><span><b class="syn-key">const</b> { h, s } = <b class="syn-fn">hexToHsl</b>(baseColor);</span></span><span class="code-line "><span class="line-number" aria-hidden="true">03</span><span><b class="syn-key">const</b> high = h &gt;= <b class="syn-num">91</b> &amp;&amp; h &lt;= <b class="syn-num">210</b>;</span></span><span class="code-line "><span class="line-number" aria-hidden="true">04</span><span> </span></span><span class="code-line comment"><span class="line-number" aria-hidden="true">05</span><span>// 02 · 按用途、明暗模式选择映射表</span></span><span class="code-line "><span class="line-number" aria-hidden="true">06</span><span><b class="syn-key">const</b> { caps, targets, lightness } = rules;</span></span><span class="code-line "><span class="line-number" aria-hidden="true">07</span><span> </span></span><span class="code-line comment"><span class="line-number" aria-hidden="true">08</span><span>// 03 · 保留色相，调整饱和度与明度</span></span><span class="code-line "><span class="line-number" aria-hidden="true">09</span><span><b class="syn-key">const</b> palette = levels.<b class="syn-fn">map</b>((level, i) =&gt; {</span></span><span class="code-line "><span class="line-number" aria-hidden="true">10</span><span>  <b class="syn-key">const</b> saturation = s &lt;= <b class="syn-num">5</b> ? s + <b class="syn-num">6</b></span></span><span class="code-line "><span class="line-number" aria-hidden="true">11</span><span>    : s &gt;= caps[i] ? targets[i] : s;</span></span><span class="code-line "><span class="line-number" aria-hidden="true">12</span><span>  <b class="syn-key">return</b> { level, hex: <b class="syn-fn">hslToHex</b>(</span></span><span class="code-line "><span class="line-number" aria-hidden="true">13</span><span>    h, saturation, lightness[i]</span></span><span class="code-line "><span class="line-number" aria-hidden="true">14</span><span>  ) };</span></span><span class="code-line "><span class="line-number" aria-hidden="true">15</span><span>});</span></span></code></pre></div><aside class="code-inspector" aria-label="当前书封颜色与规则"><span class="code-section-label">INPUT / 书封代表色</span><p id="diagram-color-input"></p><span class="code-section-label">RULE / 色相分组</span><p id="diagram-hue-path"></p><p id="diagram-hue-other" class="code-secondary"></p><span class="code-section-label">SATURATION / 饱和度</span><p id="diagram-s-example"></p><span class="code-section-label">LIGHTNESS / 明度</span><p>界面与浅色文字：15 → 95<br>深色文字：95 → 15</p></aside></div><div class="code-output"><div class="code-output-heading"><span class="code-section-label">OUTPUT / 实时色阶</span><span id="diagram-color-output"></span></div><div id="code-output-palette" class="code-output-palette"></div></div><div class="code-statusbar"><span>核心逻辑摘录 · rules 使用当前用途的映射表</span><span>H 保留色相 · S 饱和度 · L 明度</span></div></div></figure><p class="diagram-footnote">演示使用真实书封采样、聚类得到的代表色，取色方法与客户端有别。ColorFont 浅色模式保留原表的特殊映射。达到阈值时，中明度组 300 档映射至 35，高明度组 700 档和 300 档分别映射至 45 和 55。</p><details class="diagram-values"><summary>查看当前色阶的精确数值</summary><div id="rule-readout"></div></details></div></section>
 <section id="ai" class="chapter wrap" aria-labelledby="ai-title">
   <div class="section-heading">
@@ -548,7 +825,157 @@
     </div>
   </div>
 </section>
-<section id="skills" class="chapter wrap" aria-labelledby="skills-title"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">08</span><span>Skill 体系</span></div><h2 id="skills-title">团队可以直接调用的设计工具</h2><p>我建立了 8 个 Skill，供团队生成界面、<br>导出组件属性和创作角色形象。</p></div><div class="skill-family"><div class="skill-family-heading"><span>01</span><h3>设计与组件</h3></div><div class="skill-grid" style="--skill-columns:3"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/design-actions/overview-subject.webp" alt="起点设计语言" loading="lazy" decoding="async"></div><h4>起点设计语言</h4><p>用同一套色彩、字体和间距规则，生成不同模式的界面。</p><div class="skill-card-tags">视觉规范 · 双端一致</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/design-actions/components-subject.webp" alt="起点设计组件" loading="lazy" decoding="async"></div><h4>起点设计组件</h4><p>根据场景选择组件和状态，生成可供产品和交互评审的界面。</p><div class="skill-card-tags">组件规则 · 界面生成</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><div class="api-emblem" aria-hidden="true"><i></i><b>{ }</b></div></div><h4>组件库 API 自动导出</h4><p>读取组件属性和变体，自动整理为研发和 AI 都能使用的接口文档。</p><div class="skill-card-tags">接口导出 · 结构化交付</div></article></div></div><aside class="skill-site" aria-labelledby="skill-site-title"><div class="skill-site-copy"><span class="small-label">组件交互预览</span><h4 id="skill-site-title">起点组件库</h4><p>我把起点组件做成可交互的网站，团队可以直接调节属性、对比不同状态。</p><div class="skill-site-tags"><span>结构探索</span><span>属性配置</span><span>实时预览</span></div></div><div class="skill-site-preview"><div class="skill-site-browser" aria-hidden="true"><i></i><i></i><i></i><span>QD Components / 组件探索</span></div><img src="assets/skills/components-site-preview-20261124.jpg" alt="起点组件网站：左侧组件目录、弹窗实时预览与配置入口" loading="lazy" width="1280" height="720"></div></aside><div class="skill-family"><div class="skill-family-heading"><span>02</span><h3>点娘角色与内容</h3></div><div class="skill-grid" style="--skill-columns:3"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-full.webp" alt="点娘 IP" loading="lazy" decoding="async"></div><h4>点娘 IP</h4><p>整合角色参考与一致性约束，支持头像、表情、动作、海报和场景创作。</p><div class="skill-card-tags">角色基准 · 应用延展</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-2d.webp" alt="二维点娘" loading="lazy" decoding="async"></div><h4>二维点娘</h4><p>保留线稿、分块阴影与原版服饰，扩展视角、表情、动作及应用插画。</p><div class="skill-card-tags">二维插画 · 风格一致</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-q.webp" alt="点娘 Q 版" loading="lazy" decoding="async"></div><h4>点娘 Q 版</h4><p>锁定金色眼型、简化发束与母版比例，支持主题服饰、动作与场景变化。</p><div class="skill-card-tags">Q 版母版 · 主题创作</div></article></div></div><section class="skill-wardrobe" id="dianniang-wardrobe" aria-labelledby="skill-wardrobe-title"><header><p class="skill-wardrobe-kicker">THE WARDROBE</p><h2 id="skill-wardrobe-title">点娘 · 主题服饰<span class="wardrobe-skill-note">点娘 Skill 生成</span></h2><p>不同场景里的新装，延续熟悉的角色。</p></header><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>日常与出游</h3><p>轻装出发，走进生活。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/04-seaside.webp" data-caption="点娘等身 · 海边" aria-label="放大查看点娘等身海边服饰"><img src="assets/web-previews/skill-wardrobe/04-seaside.webp" alt="点娘等身 · 海边主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>海边</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/05-urban-corrected.webp" data-caption="点娘等身 · 都市修正版" aria-label="放大查看点娘等身都市修正版服饰"><img src="assets/web-previews/skill-wardrobe/05-urban-corrected.webp" alt="点娘等身 · 都市修正版主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>都市修正版</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/06-school-astronomy.webp" data-caption="点娘等身 · 校园天文馆" aria-label="放大查看点娘等身校园天文馆服饰"><img src="assets/web-previews/skill-wardrobe/06-school-astronomy.webp" alt="点娘等身 · 校园天文馆主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>校园天文馆</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/07-summer-strawhat.webp" data-caption="点娘等身 · 夏日草帽" aria-label="放大查看点娘等身夏日草帽服饰"><img src="assets/web-previews/skill-wardrobe/07-summer-strawhat.webp" alt="点娘等身 · 夏日草帽主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>夏日草帽</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/15-autumn-outing.webp" data-caption="点娘等身 · 秋游" aria-label="放大查看点娘等身秋游服饰"><img src="assets/web-previews/skill-wardrobe/15-autumn-outing.webp" alt="点娘等身 · 秋游主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>秋游</h3></figcaption></figure></div></section><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>节日与庆典</h3><p>把特别的日子，穿成故事。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/01-halloween.webp" data-caption="点娘等身 · 万圣节" aria-label="放大查看点娘等身万圣节服饰"><img src="assets/web-previews/skill-wardrobe/01-halloween.webp" alt="点娘等身 · 万圣节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>万圣节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/03-valentine.webp" data-caption="点娘等身 · 情人节" aria-label="放大查看点娘等身情人节服饰"><img src="assets/web-previews/skill-wardrobe/03-valentine.webp" alt="点娘等身 · 情人节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>情人节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/08-twentieth-anniversary.webp" data-caption="点娘等身 · 二十周年" aria-label="放大查看点娘等身二十周年服饰"><img src="assets/web-previews/skill-wardrobe/08-twentieth-anniversary.webp" alt="点娘等身 · 二十周年主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>二十周年</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/10-april-fools.webp" data-caption="点娘等身 · 愚人节" aria-label="放大查看点娘等身愚人节服饰"><img src="assets/web-previews/skill-wardrobe/10-april-fools.webp" alt="点娘等身 · 愚人节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>愚人节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/14-anniversary-redwhite-gown.webp" data-caption="点娘等身 · 周年庆红白礼服" aria-label="放大查看点娘等身周年庆红白礼服服饰"><img src="assets/web-previews/skill-wardrobe/14-anniversary-redwhite-gown.webp" alt="点娘等身 · 周年庆红白礼服主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>周年庆红白礼服</h3></figcaption></figure></div></section><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>东方与创作</h3><p>从传统意趣，到自由表达。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/02-night-hanfu.webp" data-caption="点娘等身 · 夜晚汉服" aria-label="放大查看点娘等身夜晚汉服服饰"><img src="assets/web-previews/skill-wardrobe/02-night-hanfu.webp" alt="点娘等身 · 夜晚汉服主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>夜晚汉服</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/09-orange-teal-festival.webp" data-caption="点娘等身 · 橙青祭典" aria-label="放大查看点娘等身橙青祭典服饰"><img src="assets/web-previews/skill-wardrobe/09-orange-teal-festival.webp" alt="点娘等身 · 橙青祭典主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>橙青祭典</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/11-midautumn-rabbit.webp" data-caption="点娘等身 · 中秋玉兔" aria-label="放大查看点娘等身中秋玉兔服饰"><img src="assets/web-previews/skill-wardrobe/11-midautumn-rabbit.webp" alt="点娘等身 · 中秋玉兔主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>中秋玉兔</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/12-osmanthus-fan.webp" data-caption="点娘等身 · 桂花团扇" aria-label="放大查看点娘等身桂花团扇服饰"><img src="assets/web-previews/skill-wardrobe/12-osmanthus-fan.webp" alt="点娘等身 · 桂花团扇主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>桂花团扇</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/13-painting.webp" data-caption="点娘等身 · 绘画" aria-label="放大查看点娘等身绘画服饰"><img src="assets/web-previews/skill-wardrobe/13-painting.webp" alt="点娘等身 · 绘画主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>绘画</h3></figcaption></figure></div></section></section><div class="skill-family"><div class="skill-family-heading"><span>03</span><h3>白泽角色资产</h3></div><div class="skill-grid" style="--skill-columns:2"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/baize-q.webp" alt="白泽 Q 版" loading="lazy" decoding="async"></div><h4>白泽 Q 版</h4><p>沉淀 3D 吉祥物参考，支持主形象、表情、动作、场景和角色设定表创作。</p><div class="skill-card-tags">Q 版形态 · 3D 视觉</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/baize-full.webp" alt="白泽等身版" loading="lazy" decoding="async"></div><h4>白泽等身版</h4><p>以正比交付渲染为基准，约束轮廓、比例与角色特征，延展动作、表情和场景。</p><div class="skill-card-tags">正比形态 · 一致性检查</div></article></div></div><div class="skills-closing"><span>维护方式</span><p>整理参考素材，写明设计限制和使用方法，再用实际案例逐项校验、持续更新。</p></div></section>
+<section id="skills" class="chapter wrap" aria-labelledby="skills-title"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">08</span><span>Skill 体系</span></div><h2 id="skills-title">团队可以直接调用的设计工具</h2><p>我建立了 8 个 Skill，供团队生成界面、<br>导出组件属性和创作角色形象。</p></div><div class="skill-family"><div class="skill-family-heading"><span>01</span><h3>设计与组件</h3></div><div class="skill-grid" style="--skill-columns:3"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" aria-hidden="true">
+    <defs>
+      <linearGradient id="ql-edge" x1="0" y1=".2" x2=".95" y2=".74">
+        <stop stop-color="#e8e3ef"/><stop offset=".07" stop-color="#c3bcd2"/><stop offset=".32" stop-color="#dfd9ed"/><stop offset=".8" stop-color="#bcb5d3"/><stop offset="1" stop-color="#9a90ac"/>
+      </linearGradient>
+      <radialGradient id="ql-face" cx=".25" cy=".08" r="1.05">
+        <stop stop-color="#fff"/><stop offset=".53" stop-color="#fffdfd"/><stop offset=".86" stop-color="#f4f1f9"/><stop offset="1" stop-color="#e7e2f0"/>
+      </radialGradient>
+      <linearGradient id="ql-ink" x2=".26" y2="1">
+        <stop stop-color="#8077ae"/><stop offset=".42" stop-color="#544a84"/><stop offset="1" stop-color="#2f285b"/>
+      </linearGradient>
+      <linearGradient id="ql-scarlet" x2=".38" y2="1">
+        <stop stop-color="#ff9093"/><stop offset=".23" stop-color="#ff6269"/><stop offset=".65" stop-color="#f82c46"/><stop offset="1" stop-color="#da1737"/>
+      </linearGradient>
+      <linearGradient id="ql-rose" x2=".4" y2="1">
+        <stop stop-color="#fff0e8"/><stop offset="1" stop-color="#fa96a7"/>
+      </linearGradient>
+      <linearGradient id="ql-violet" x2=".15" y2="1"><stop stop-color="#c6b7ff"/><stop offset="1" stop-color="#7766c2"/></linearGradient>
+      <filter id="ql-cast" x="-45%" y="-45%" width="190%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="ql-soft" x="-50%" y="-70%" width="200%" height="250%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.7"/></filter>
+      <rect id="ql-tile" x="17" y="22" width="96" height="94" rx="21"/>
+      <path id="ql-letter" fill-rule="evenodd" d="M29 83 44 39Q45 36 48 36H55Q58 36 59 39L74 83H63L60 73H43L40 83ZM46 64H57L51.5 46ZM77 57C79 51 84 48 92 48Q106 48 106 61V83H97L96 79Q93 84 86 84C79 84 74 80 74 74Q74 63 87 62L96 61V60Q96 55 91 55Q86 55 86 59ZM96 67 89 68Q84 68 84 73C84 79 96 77 96 70Z"/>
+      <rect id="ql-swatch" width="78" height="25" rx="8"/>
+    </defs>
+    <g transform="rotate(-10 60 70)">
+      <use href="#ql-tile" y="12" x="1" fill="#312057" opacity=".21" filter="url(#ql-cast)"/>
+      <use href="#ql-tile" y="6" x="-1.5" fill="url(#ql-edge)"/>
+      <use href="#ql-tile" fill="url(#ql-face)" stroke="#dcd7ed" stroke-width="1.2"/>
+      <path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M21 58V43Q21 26 39 26H88" filter="url(#ql-soft)"/>
+      <use href="#ql-letter" y="2.6" fill="#181638" opacity=".36" filter="url(#ql-soft)"/>
+      <use href="#ql-letter" y="1.5" fill="#271e4a"/>
+      <use href="#ql-letter" fill="url(#ql-ink)" stroke="#aba2cf" stroke-width=".55"/>
+    </g>
+    <g class="language-fan">
+      <g transform="translate(54 87) rotate(13 35 14)">
+        <use href="#ql-swatch" y="7" fill="#341c5b" opacity=".3" filter="url(#ql-cast)"/>
+        <use href="#ql-swatch" y="4" fill="#b41230"/>
+        <use href="#ql-swatch" fill="url(#ql-scarlet)"/>
+        <path d="M26 0H52V25H26Z" fill="url(#ql-rose)"/>
+        <path d="M26 25H52V29H26Z" fill="#d87f9a"/>
+        <path d="M52 0H70Q78 0 78 8V17Q78 25 70 25H52Z" fill="url(#ql-violet)"/>
+        <path d="M52 25H70Q78 25 78 17V21Q78 29 70 29H52Z" fill="#534f91"/>
+        <use href="#ql-swatch" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".48"/>
+        <path d="M5 4H72" stroke="white" opacity=".36" stroke-width="2.2" stroke-linecap="round" filter="url(#ql-soft)"/>
+      </g>
+    </g>
+  </svg>
+</div><h4>起点设计语言</h4><p>用同一套色彩、字体和间距规则，生成不同模式的界面。</p><div class="skill-card-tags">视觉规范 · 双端一致</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" aria-hidden="true">
+    <defs>
+      <rect id="qc-block" x="-24" y="-23" width="48" height="46" rx="12"/>
+      <radialGradient id="qc-milk" cx=".28" cy=".13" r=".98">
+        <stop stop-color="#fff"/><stop offset=".61" stop-color="#f2edff"/><stop offset=".89" stop-color="#ede8f5"/><stop offset="1" stop-color="#dfd9ee"/>
+      </radialGradient>
+      <linearGradient id="qc-side" x1="0" y1="0" x2="1" y2=".23">
+        <stop stop-color="#bcb4cb"/><stop offset=".08" stop-color="#d9d3e6"/><stop offset=".78" stop-color="#b8b0d0"/><stop offset=".93" stop-color="#a093be"/><stop offset="1" stop-color="#c7bfd5"/>
+      </linearGradient>
+      <radialGradient id="qc-red" cx=".24" cy=".04" r="1.04">
+        <stop stop-color="#ff9897"/><stop offset=".36" stop-color="#ff6064"/><stop offset=".76" stop-color="#f52d49"/><stop offset="1" stop-color="#df1e37"/>
+      </radialGradient>
+      <linearGradient id="qc-red-side" x1="0" y1="0" x2="1" y2=".15">
+        <stop stop-color="#ed3845"/><stop offset=".17" stop-color="#d42439"/><stop offset=".72" stop-color="#ba152e"/><stop offset=".92" stop-color="#9e1635"/><stop offset="1" stop-color="#ee374b"/>
+      </linearGradient>
+      <radialGradient id="qc-deep" cx=".16" cy="0" r="1.12">
+        <stop stop-color="#9a91ce"/><stop offset=".38" stop-color="#7166ab"/><stop offset=".75" stop-color="#4c447b"/><stop offset="1" stop-color="#393063"/>
+      </radialGradient>
+      <linearGradient id="qc-night" x2="1" y2=".16"><stop stop-color="#554c8a"/><stop offset=".7" stop-color="#292546"/><stop offset="1" stop-color="#181530"/></linearGradient>
+      <linearGradient id="qc-rim" x2=".4" y2=".87"><stop stop-color="white" stop-opacity=".94"/><stop offset=".48" stop-color="white" stop-opacity=".14"/><stop offset="1" stop-color="#dbd7ff" stop-opacity=".32"/></linearGradient>
+      <filter id="qc-blur" x="-60%" y="-60%" width="220%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.4"/></filter>
+      <filter id="qc-soft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.5"/></filter>
+      <g id="qc-highlight">
+        <use href="#qc-block" fill="none" stroke="url(#qc-rim)" stroke-width="1.65"/>
+        <path d="M-20 -5V-10Q-20 -19 -11 -19H7" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" opacity=".55" filter="url(#qc-soft)"/>
+      </g>
+      <g id="qc-ivory">
+        <use href="#qc-block" y="11" x="-1" fill="#36254f" opacity=".26" filter="url(#qc-blur)"/>
+        <use href="#qc-block" y="7" x="-1" fill="url(#qc-side)"/>
+        <use href="#qc-block" fill="url(#qc-milk)" stroke="#d6cfe8"/>
+        <use href="#qc-highlight"/>
+      </g>
+    </defs>
+    <g transform="rotate(-9 70 72)">
+      <use href="#qc-ivory" x="42" y="42"/>
+      <g transform="translate(42 96)">
+        <use href="#qc-block" y="11" x="-1" fill="#392550" opacity=".3" filter="url(#qc-blur)"/>
+        <use href="#qc-block" y="7" x="-1" fill="url(#qc-night)"/>
+        <use href="#qc-block" fill="url(#qc-deep)"/>
+        <use href="#qc-highlight"/>
+      </g>
+      <use href="#qc-ivory" x="96" y="96"/>
+    </g>
+    <g class="component-lift">
+      <g transform="translate(100 36) rotate(12)">
+        <use href="#qc-block" y="13" fill="#6b2038" opacity=".22" filter="url(#qc-blur)"/>
+        <use href="#qc-block" y="7" x="1" fill="url(#qc-red-side)"/>
+        <use href="#qc-block" fill="url(#qc-red)"/>
+        <use href="#qc-highlight"/>
+        <path d="M-10 1H10M0 -9V11" fill="none" stroke="#a91338" stroke-opacity=".52" stroke-width="7" stroke-linecap="round" filter="url(#qc-soft)"/>
+        <path d="M-10 -1H10M0 -11V9" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+</div><h4>起点设计组件</h4><p>根据场景选择组件和状态，生成可供产品和交互评审的界面。</p><div class="skill-card-tags">组件规则 · 界面生成</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" aria-hidden="true">
+    <defs>
+      <rect id="qa-window" x="15" y="23" width="109" height="89" rx="18"/>
+      <linearGradient id="qa-depth" x1="0" y1=".2" x2=".96" y2=".55">
+        <stop stop-color="#8373b4"/><stop offset=".09" stop-color="#473b76"/><stop offset=".35" stop-color="#302852"/><stop offset=".89" stop-color="#211d41"/><stop offset="1" stop-color="#464172"/>
+      </linearGradient>
+      <radialGradient id="qa-ink" cx=".14" cy=".06" r="1.12">
+        <stop stop-color="#9286c7"/><stop offset=".37" stop-color="#655c9d"/><stop offset=".68" stop-color="#4c437d"/><stop offset="1" stop-color="#393063"/>
+      </radialGradient>
+      <linearGradient id="qa-glint" x2=".29" y2="1">
+        <stop stop-color="#d7cff5"/><stop offset=".14" stop-color="#d4c6fa" stop-opacity=".43"/><stop offset=".7" stop-color="#b4b0e5" stop-opacity=".17"/><stop offset="1" stop-color="#d6caff" stop-opacity=".38"/>
+      </linearGradient>
+      <linearGradient id="qa-bar" x2=".2" y2="1"><stop stop-color="#fffcff" stop-opacity=".32"/><stop offset="1" stop-color="#eee6ff" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="qa-export" cx=".26" cy=".12" r=".92"><stop stop-color="#ff9492"/><stop offset=".38" stop-color="#ff535d"/><stop offset=".77" stop-color="#f3324b"/><stop offset="1" stop-color="#d21d34"/></radialGradient>
+      <filter id="qa-shade" x="-50%" y="-55%" width="200%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.6"/></filter>
+      <filter id="qa-soft" x="-50%" y="-80%" width="200%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.45"/></filter>
+      <path id="qa-code" d="M45 60 32 73 45 86M66 57 55 89M76 60 89 73 76 86"/>
+      <path id="qa-arrow" d="M-10 9 9-10M-7-10H9V6"/>
+    </defs>
+    <g transform="rotate(-9 68 70)">
+      <use href="#qa-window" y="10" fill="#322254" opacity=".27" filter="url(#qa-shade)"/>
+      <use href="#qa-window" x="-1" y="6" fill="url(#qa-depth)"/>
+      <use href="#qa-window" fill="url(#qa-ink)" stroke="url(#qa-glint)" stroke-width="1.7"/>
+      <path d="M15 45V41Q15 23 33 23H106Q124 23 124 41V45Z" fill="url(#qa-bar)"/>
+      <path d="M20 38Q21 27 34 27H94" stroke="#fff" stroke-width="2" fill="none" opacity=".4" filter="url(#qa-soft)"/>
+      <circle cx="30" cy="35" r="4" fill="#ff7d83"/><circle cx="43" cy="35" r="4" fill="#ffe3b3"/><circle cx="56" cy="35" r="4" fill="#ede9ff"/>
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+        <use href="#qa-code" y="3" stroke="#201536" opacity=".5" filter="url(#qa-soft)"/>
+        <use href="#qa-code" y="1.8" stroke="#afa8d2"/>
+        <use href="#qa-code" stroke="#fff"/>
+      </g>
+    </g>
+    <g class="api-export">
+      <g transform="translate(110 103) scale(.91)">
+        <circle r="27" cy="6" fill="#391946" opacity=".38" filter="url(#qa-shade)"/>
+        <circle r="27" cy="3.5" fill="#b81c3d"/>
+        <circle r="27" fill="url(#qa-export)" stroke="#ff999d" stroke-width="1.1"/>
+        <path d="M-22 -8Q-16 -23 0 -23" fill="none" stroke="#ffd5ca" stroke-width="3" opacity=".64" stroke-linecap="round" filter="url(#qa-soft)"/>
+        <g fill="none" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#qa-arrow" y="2.5" stroke="#9b112d" opacity=".4" filter="url(#qa-soft)"/>
+          <use href="#qa-arrow" y="1" stroke="#f2d1de"/>
+          <use href="#qa-arrow" stroke="#fff"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div><h4>组件库 API 自动导出</h4><p>读取组件属性和变体，自动整理为研发和 AI 都能使用的接口文档。</p><div class="skill-card-tags">接口导出 · 结构化交付</div></article></div></div><aside class="skill-site" aria-labelledby="skill-site-title"><div class="skill-site-copy"><span class="small-label">组件交互预览</span><h4 id="skill-site-title">起点组件库</h4><p>我把起点组件做成可交互的网站，团队可以直接调节属性、对比不同状态。</p><div class="skill-site-tags"><span>结构探索</span><span>属性配置</span><span>实时预览</span></div></div><div class="skill-site-preview"><div class="skill-site-browser" aria-hidden="true"><i></i><i></i><i></i><span>QD Components / 组件探索</span></div><img src="assets/skills/components-site-preview-20261124.jpg" alt="起点组件网站：左侧组件目录、弹窗实时预览与配置入口" loading="lazy" width="1280" height="720"></div></aside><div class="skill-family"><div class="skill-family-heading"><span>02</span><h3>点娘角色与内容</h3></div><div class="skill-grid" style="--skill-columns:3"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-full.webp" alt="点娘 IP" loading="lazy" decoding="async"></div><h4>点娘 IP</h4><p>整合角色参考与一致性约束，支持头像、表情、动作、海报和场景创作。</p><div class="skill-card-tags">角色基准 · 应用延展</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-2d.webp" alt="二维点娘" loading="lazy" decoding="async"></div><h4>二维点娘</h4><p>保留线稿、分块阴影与原版服饰，扩展视角、表情、动作及应用插画。</p><div class="skill-card-tags">二维插画 · 风格一致</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/dianniang-q.webp" alt="点娘 Q 版" loading="lazy" decoding="async"></div><h4>点娘 Q 版</h4><p>锁定金色眼型、简化发束与母版比例，支持主题服饰、动作与场景变化。</p><div class="skill-card-tags">Q 版母版 · 主题创作</div></article></div></div><section class="skill-wardrobe" id="dianniang-wardrobe" aria-labelledby="skill-wardrobe-title"><header><p class="skill-wardrobe-kicker">THE WARDROBE</p><h2 id="skill-wardrobe-title">点娘 · 主题服饰<span class="wardrobe-skill-note">点娘 Skill 生成</span></h2><p>不同场景里的新装，延续熟悉的角色。</p></header><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>日常与出游</h3><p>轻装出发，走进生活。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/04-seaside.webp" data-caption="点娘等身 · 海边" aria-label="放大查看点娘等身海边服饰"><img src="assets/web-previews/skill-wardrobe/04-seaside.webp" alt="点娘等身 · 海边主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>海边</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/05-urban-corrected.webp" data-caption="点娘等身 · 都市修正版" aria-label="放大查看点娘等身都市修正版服饰"><img src="assets/web-previews/skill-wardrobe/05-urban-corrected.webp" alt="点娘等身 · 都市修正版主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>都市修正版</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/06-school-astronomy.webp" data-caption="点娘等身 · 校园天文馆" aria-label="放大查看点娘等身校园天文馆服饰"><img src="assets/web-previews/skill-wardrobe/06-school-astronomy.webp" alt="点娘等身 · 校园天文馆主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>校园天文馆</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/07-summer-strawhat.webp" data-caption="点娘等身 · 夏日草帽" aria-label="放大查看点娘等身夏日草帽服饰"><img src="assets/web-previews/skill-wardrobe/07-summer-strawhat.webp" alt="点娘等身 · 夏日草帽主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>夏日草帽</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/15-autumn-outing.webp" data-caption="点娘等身 · 秋游" aria-label="放大查看点娘等身秋游服饰"><img src="assets/web-previews/skill-wardrobe/15-autumn-outing.webp" alt="点娘等身 · 秋游主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>秋游</h3></figcaption></figure></div></section><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>节日与庆典</h3><p>把特别的日子，穿成故事。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/01-halloween.webp" data-caption="点娘等身 · 万圣节" aria-label="放大查看点娘等身万圣节服饰"><img src="assets/web-previews/skill-wardrobe/01-halloween.webp" alt="点娘等身 · 万圣节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>万圣节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/03-valentine.webp" data-caption="点娘等身 · 情人节" aria-label="放大查看点娘等身情人节服饰"><img src="assets/web-previews/skill-wardrobe/03-valentine.webp" alt="点娘等身 · 情人节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>情人节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/08-twentieth-anniversary.webp" data-caption="点娘等身 · 二十周年" aria-label="放大查看点娘等身二十周年服饰"><img src="assets/web-previews/skill-wardrobe/08-twentieth-anniversary.webp" alt="点娘等身 · 二十周年主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>二十周年</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/10-april-fools.webp" data-caption="点娘等身 · 愚人节" aria-label="放大查看点娘等身愚人节服饰"><img src="assets/web-previews/skill-wardrobe/10-april-fools.webp" alt="点娘等身 · 愚人节主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>愚人节</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/14-anniversary-redwhite-gown.webp" data-caption="点娘等身 · 周年庆红白礼服" aria-label="放大查看点娘等身周年庆红白礼服服饰"><img src="assets/web-previews/skill-wardrobe/14-anniversary-redwhite-gown.webp" alt="点娘等身 · 周年庆红白礼服主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>周年庆红白礼服</h3></figcaption></figure></div></section><section class="skill-wardrobe-collection"><div class="skill-wardrobe-heading"><h3>东方与创作</h3><p>从传统意趣，到自由表达。</p></div><div class="skill-wardrobe-grid"><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/02-night-hanfu.webp" data-caption="点娘等身 · 夜晚汉服" aria-label="放大查看点娘等身夜晚汉服服饰"><img src="assets/web-previews/skill-wardrobe/02-night-hanfu.webp" alt="点娘等身 · 夜晚汉服主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>夜晚汉服</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/09-orange-teal-festival.webp" data-caption="点娘等身 · 橙青祭典" aria-label="放大查看点娘等身橙青祭典服饰"><img src="assets/web-previews/skill-wardrobe/09-orange-teal-festival.webp" alt="点娘等身 · 橙青祭典主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>橙青祭典</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/11-midautumn-rabbit.webp" data-caption="点娘等身 · 中秋玉兔" aria-label="放大查看点娘等身中秋玉兔服饰"><img src="assets/web-previews/skill-wardrobe/11-midautumn-rabbit.webp" alt="点娘等身 · 中秋玉兔主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>中秋玉兔</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/12-osmanthus-fan.webp" data-caption="点娘等身 · 桂花团扇" aria-label="放大查看点娘等身桂花团扇服饰"><img src="assets/web-previews/skill-wardrobe/12-osmanthus-fan.webp" alt="点娘等身 · 桂花团扇主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>桂花团扇</h3></figcaption></figure><figure><button type="button" class="image skill-wardrobe-art" data-image="assets/web-previews/skill-wardrobe/13-painting.webp" data-caption="点娘等身 · 绘画" aria-label="放大查看点娘等身绘画服饰"><img src="assets/web-previews/skill-wardrobe/13-painting.webp" alt="点娘等身 · 绘画主题服饰原图" width="1024" height="1536" loading="lazy" decoding="async"></button><figcaption><h3>绘画</h3></figcaption></figure></div></section></section><div class="skill-family"><div class="skill-family-heading"><span>03</span><h3>白泽角色资产</h3></div><div class="skill-grid" style="--skill-columns:2"><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/baize-q.webp" alt="白泽 Q 版" loading="lazy" decoding="async"></div><h4>白泽 Q 版</h4><p>沉淀 3D 吉祥物参考，支持主形象、表情、动作、场景和角色设定表创作。</p><div class="skill-card-tags">Q 版形态 · 3D 视觉</div></article><article class="skill-card"><span class="skill-card-label">起点 Skill</span><div class="skill-art"><img src="assets/web-previews/skills/baize-full.webp" alt="白泽等身版" loading="lazy" decoding="async"></div><h4>白泽等身版</h4><p>以正比交付渲染为基准，约束轮廓、比例与角色特征，延展动作、表情和场景。</p><div class="skill-card-tags">正比形态 · 一致性检查</div></article></div></div><div class="skills-closing"><span>维护方式</span><p>整理参考素材，写明设计限制和使用方法，再用实际案例逐项校验、持续更新。</p></div></section>
 </main><footer class="site-footer wrap" aria-labelledby="footer-title"><div class="footer-brand-row"><img class="footer-logo" src="assets/qidian-logo-white.png" width="597" height="138" alt="起点读书"></div><div class="footer-finale"><div class="footer-copy"><h2 id="footer-title">让每一次设计，<br>成为下一次的起点。</h2><a class="footer-top" href="#top"><span class="footer-top-icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.29031 15.7026C3.90323 15.3061 3.90323 14.6632 4.29031 14.2667L10.9487 7.44608C11.5293 6.85131 12.4707 6.85131 13.0513 7.44608L19.7097 14.2667C20.0968 14.6632 20.0968 15.3061 19.7097 15.7026C19.3226 16.0991 18.695 16.0991 18.3079 15.7026L12 9.24098L5.69208 15.7026C5.30499 16.0991 4.6774 16.0991 4.29031 15.7026Z" fill="currentColor"/>
 </svg>

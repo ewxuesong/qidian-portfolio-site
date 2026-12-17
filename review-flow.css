@@ -119,14 +119,6 @@
 .route-art{height:var(--art);display:grid;grid-template-rows:minmax(0,1fr);place-items:center;position:relative;margin:0 auto 16px}
 .route-art>svg{display:block;overflow:visible;width:min(87%,var(--art));height:auto;max-height:100%}
 .route-stop:last-child .route-art>svg{width:min(94%,var(--art))}
-.route-planning{position:relative;width:min(92%,calc(var(--art) * 1.1));top:-2%}
-.route-planning img{display:block;width:100%;height:auto}
-.route-approval{
-  position:absolute;right:3%;top:47%;width:21%;aspect-ratio:1;
-  background:linear-gradient(145deg,#ff6874,#dc1f38 80%);border-radius:50%;border:2px solid white;
-  box-shadow:0 3px 8px #a4123129,inset 0 -2px 2px #9d183b30;
-}
-.route-approval::before{content:"";position:absolute;inset:15%;background:#fff;mask:url('assets/ui/qidian-icons/checkOutlined.svg') center/contain no-repeat}
 .route-options{display:grid;grid-template-rows:1fr 1fr;align-content:center;width:100%}
 .route-option{
   width:100%;height:calc(var(--art) * .425);gap:clamp(10px,1vw,16px);
@@ -190,14 +182,20 @@
    while the document, section or tab is out of sight. */
 .review-map[data-frame="running"] .route-on h4::after{animation:rv-hold var(--pace) linear both;transform-origin:left center}
 @keyframes rv-hold{from{transform:scaleX(.12)}to{transform:scaleX(1)}}
-.route-map :is(.route-on,.stage-now) .route-art :is(.msg-back,.msg-front,.msg-dot,.msg-love,.audit-sheet,.audit-lens,.audit-tick,.lift-ship,.lift-flame,.lift-cloud,.lift-spark){transform-box:fill-box;transform-origin:center}
+.route-map :is(.route-on,.stage-now) .route-art :is(.msg-back,.msg-front,.msg-dot,.msg-love,.plan-task,.plan-badge,.audit-sheet,.audit-lens,.audit-tick,.lift-ship,.lift-flame,.lift-cloud,.lift-spark){transform-box:fill-box;transform-origin:center}
 .route-map :is(.route-on,.stage-now) .msg-back{animation:rv-message .58s both}
 .route-map :is(.route-on,.stage-now) .msg-front{animation:rv-message .55s .32s both}
 .route-map :is(.route-on,.stage-now) .msg-dot{animation:rv-type .65s .8s ease-in-out 2}
 .route-map :is(.route-on,.stage-now) .msg-dot:nth-last-child(2){animation-delay:.95s}
 .route-map :is(.route-on,.stage-now) .msg-dot:last-child{animation-delay:1.1s}
 .route-map :is(.route-on,.stage-now) .msg-love{animation:rv-stamp .55s 1.1s both}
-.route-map :is(.route-on,.stage-now) .route-approval{animation:rv-stamp .54s .62s both}
+.route-map :is(.route-on,.stage-now) .plan-task{animation:rv-schedule .58s .2s both}
+.route-map :is(.route-on,.stage-now) .plan-badge{animation:rv-stamp .52s .92s both}
+@keyframes rv-schedule{
+  0%{transform:translate(20px,-17px) scale(.88);opacity:.15}
+  72%{transform:translate(-1px,2px) scale(1.04);opacity:1}
+  100%{transform:none;opacity:1}
+}
 .route-map :is(.route-on,.stage-now) .route-option{animation:rv-message .55s both}
 .route-map :is(.route-on,.stage-now) .route-option:nth-child(2){animation-delay:.42s}
 .route-map :is(.route-on,.stage-now) .route-device::before{animation:rv-stamp .58s .38s both}
@@ -252,7 +250,6 @@
   .review-map .route-stop p{align-self:start;font-size:13px;margin-top:4px;line-height:1.65}
   .review-map .route-stop h4::after{left:40%;bottom:1px;height:2px}
   .review-map .route-art{grid-column:1;grid-row:1/3;width:100%;margin:0;align-self:center}
-  .review-map .route-planning{width:min(100%,calc(var(--art)*1.02))}
   .review-map .route-art>svg{width:min(95%,var(--art))}
   .review-map .route-link{height:24px;margin:0;width:34%;display:grid;place-items:center}
   .review-map .route-link svg{display:none}
