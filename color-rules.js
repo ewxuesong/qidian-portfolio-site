@@ -1,0 +1,7 @@
+(function(root){
+const levels=[900,800,700,600,500,400,300,200,100,50];
+function hexToHsl(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))throw new Error('请输入六位十六进制颜色');let [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);let max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2,d=max-min,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break}h*=60;if(h<0)h+=360}return {h,s:s*100,l:l*100};}
+function hslToHex(h,s,l){s/=100;l/=100;let a=s*Math.min(l,1-l);const f=n=>{let k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function makePalette(hex,kind='fantasy',mode='light'){const c=hexToHsl(hex);let high=c.h>=91&&c.h<=210;let caps=high?[40,40,40,50,35,30,25,25,25,25]:[40,40,50,60,40,40,30,30,30,30];let targets=[...caps],ls=[15,20,30,40,50,60,70,80,90,95];if(kind==='font'&&mode==='light'){if(high){targets[2]=45;targets[6]=55}else targets[6]=35}if(kind==='font'&&mode==='dark'){caps=high?[40,26,25,30,25,20,25,25,25,15]:[40,26,30,40,30,30,30,30,30,20];targets=[...caps];ls=[95,90,80,70,60,50,40,30,20,15]}return {input:c,high,colors:levels.map((level,i)=>{const s=c.s<=5?c.s+6:c.s>=caps[i]?targets[i]:c.s;return {level,h:c.h,s,l:ls[i],hex:hslToHex(c.h,s,ls[i])}})}}
+const api={levels,hexToHsl,hslToHex,makePalette};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ColorRules=api;
+})(typeof window!=='undefined'?window:globalThis);

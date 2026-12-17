@@ -1,0 +1,115 @@
+/* The original SVG is the default, including for printing and no-script views. */
+.nflow { display: none; }
+
+@media screen {
+  .ops-compact.has-nflow {
+    container: project-flow / inline-size;
+    min-width: 0;
+  }
+  @container project-flow (width < 940px) {
+    .has-nflow > .ops-map { display: none; }
+
+    .has-nflow > .nflow {
+      --nf-inset: var(--qd-inset-base, 12px);
+      --nf-gap: 8px;
+      --nf-edge: var(--flow-edge, #e4e7ec);
+      --nf-line: var(--flow-line, #c9ccd4);
+      --nf-tip: var(--flow-tip, #7b8390);
+      --nf-label: var(--ink, #1d2433);
+      --nf-copy: #5b6578;
+      --nf-accent: #a3293c;
+      --nf-surface: var(--white, #fff);
+      --nf-highlight: #fff6f6;
+      --nf-fork-offset: calc(25% - var(--nf-gap) / 4);
+      display: block;
+      max-width: 600px;
+      margin: var(--qd-inset-lg, 16px) auto;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .nflow .nflow-node {
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      min-width: 0;
+      padding: var(--nf-inset);
+      background: var(--nf-surface);
+      color: var(--nf-label);
+      border: 1px solid var(--nf-edge);
+      border-radius: var(--qd-radius-12, 12px);
+    }
+    .nflow .nflow-accent {
+      color: var(--nf-accent);
+      background: var(--nf-highlight);
+      border-color: var(--flow-edge-accent, #eddee0);
+    }
+    .nflow strong { font-size: inherit; font-weight: 600; }
+    .nflow-copy {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--nf-copy);
+    }
+    .nflow-copy span { display: block; }
+    .nflow-operations > .nflow-node {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--nf-gap);
+      text-align: start;
+      padding-block: var(--nf-gap);
+    }
+    .nflow-operations > .nflow-node strong { flex-shrink: 0; max-width: 44%; }
+    .nflow-operations > .nflow-node .nflow-copy { text-align: end; }
+    .nflow-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--nf-gap);
+    }
+    .nflow-pair .nflow-node { padding-inline: var(--nf-gap); }
+    .nflow-lane { min-width: 0; }
+    .nflow-path {
+      position: relative;
+      height: 16px;
+      margin: 0;
+      pointer-events: none;
+    }
+    .nflow-path::before, .nflow-path::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border: 0 solid var(--nf-line);
+    }
+    .nflow-path::before { inset: 0 auto 4px 50%; border-left-width: 1px; }
+    /* arrowDownOutlined.svg, QD icon/size/lg, original viewBox and outline. */
+    .nflow .nflow-tip {
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 14px;
+      height: 14px;
+      transform: translateX(-50%);
+      background: var(--nf-tip);
+      mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19.7097 8.29739C20.0968 8.69391 20.0968 9.33679 19.7097 9.73331L13.0513 16.5539C12.4707 17.1487 11.5293 17.1487 10.9487 16.5539L4.29032 9.73331C3.90323 9.33679 3.90323 8.69391 4.29032 8.29739C4.6774 7.90087 5.30499 7.90087 5.69208 8.29739L12 14.759L18.3079 8.29739C18.695 7.90087 19.3226 7.90087 19.7097 8.29739Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .nflow-split, .nflow-merge { height: 28px; }
+    .nflow-split::before { bottom: 16px; }
+    .nflow-split::after {
+      inset: 12px var(--nf-fork-offset) 4px;
+      border-width: 1px 1px 0;
+      border-radius: 6px 6px 0 0;
+    }
+    .nflow-split .nflow-tip:first-child { left: var(--nf-fork-offset); }
+    .nflow-split .nflow-tip:last-child { left: calc(100% - var(--nf-fork-offset)); }
+    .nflow-merge::before::before { top: 12px; }
+    .nflow-merge::after {
+      inset: 0 var(--nf-fork-offset) 15px;
+      border-width: 0 1px 1px;
+      border-radius: 0 0 6px 6px;
+    }
+    .ops-board-head > strong { flex-shrink: 0; }
+    .ops-compact.has-nflow > .ops-role { gap: var(--qd-inset-base); }
+  }
+}
