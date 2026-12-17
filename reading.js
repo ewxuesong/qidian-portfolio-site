@@ -170,6 +170,20 @@
     selectCategory(index);
     document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
   }
+  // The process links land on the relevant category with the tabs in view.
+  $$('.map-result').forEach(link => {
+    const index = groups.findIndex(group => '#'+group.id === link.hash);
+    if(index < 0) return;
+    $('span',link).textContent = $$('.standard-card',groups[index]).length + ' 项';
+    link.addEventListener('click',event=>{
+      if(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      selectCategory(index);
+      if(location.hash!==link.hash) history.pushState(null,'',link.hash);
+      categories[index].focus({preventScroll:true});
+      catalog.closest('.standards-library').scrollIntoView({behavior:reduced()?'instant':'smooth'});
+    });
+  });
   selectCategory(0);
   window.addEventListener('hashchange',revealTarget);
   revealTarget();

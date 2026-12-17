@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=a9c8ab14baec"></script><link rel="stylesheet" href="reading.css?v=49eaafc78341">
-<link rel="stylesheet" href="flows-mobile.css?v=7bcdca09e3c6">
+<link rel="stylesheet" href="flows-mobile.css?v=c04ed476e264">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
-<script defer src="reading.js?v=4e154de6d3d0"></script>
-<script defer src="flows-mobile.js?v=0cd2485005da"></script>
+<script defer src="reading.js?v=a10963aad3ee"></script>
+<script defer src="flows-mobile.js?v=e242b21e7f8d"></script>
 <script defer src="ai-demo.js?v=13276913ae71"></script><link rel="stylesheet" href="asset-workbench.css?v=02a53250827a">
 <link rel="stylesheet" href="chapter-cases.css?v=46baaf68efb0">
 <script defer src="asset-workbench.js?v=5403c71a4eaf"></script>
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="redesign-view.css?v=4a9a9d8c6d83">
 <script defer src="redesign-view.js?v=7894ef91d1b0"></script>
 <link rel="stylesheet" href="review-flow.css?v=0e4d42b20d8f">
-<script defer src="review-flow.js?v=97f2bf8bd905"></script>
+<script defer src="review-flow.js?v=483fd25e4dba"></script>
 </head>
 <body><a class="skip" href="#redesign">跳转到项目内容</a><header class="site-header">
   <div class="nav-glass" aria-hidden="true"><div class="reading-progress"></div></div>
@@ -96,8 +96,62 @@
 <path d="M8.29739 4.29031C8.69391 3.90323 9.33679 3.90323 9.73331 4.29031L16.5539 10.9487C17.1487 11.5293 17.1487 12.4707 16.5539 13.0513L9.73331 19.7097C9.33679 20.0968 8.69391 20.0968 8.29739 19.7097C7.90087 19.3226 7.90087 18.695 8.29739 18.3079L14.759 12L8.29739 5.69208C7.90087 5.30499 7.90087 4.6774 8.29739 4.29031Z" fill="currentColor"/>
 </svg></span></footer></section><div class="design-details"><div><span>一致性</span><h3>统一圆角、间距和数字样式</h3><p>书架、发现和个人页共用一套尺寸和排版规则，减少跨页面的视觉偏差。</p></div><div><span>品牌感</span><h3>让等待和反馈有起点的辨识度</h3><p>把品牌元素放进加载动画、骨架屏、空状态和成功反馈，让这些短暂的画面也彼此呼应。</p></div></div></section>
 <section class="motion-feature wrap" id="book-motion"><div class="motion-copy"><span class="small-label">2026 改版方案 · 书详情</span><h3>书还没翻开，<br>故事已经开始。</h3><p>在书详情页，我把封面的光影和动效延伸到书名与简介背后。切换下方作品，看看五种不同的开场。</p><div class="video-selector" aria-label="选择设计演示视频"><button class="selected" data-video="0" aria-pressed="true">诡秘之主</button><button data-video="1" aria-pressed="false">宿命之环</button><button data-video="2" aria-pressed="false">玄鉴仙族</button><button data-video="3" aria-pressed="false">夜的命名术</button><button data-video="4" aria-pressed="false">牧神记</button></div></div><div class="phone-showcase"><div class="phone-device"><video id="book-video" muted playsinline preload="none" poster="assets/new-9.webp" aria-label="诡秘之主书详情设计演示"><source src="assets/book-motion.mp4" type="video/mp4">当前浏览器不支持视频播放。</video></div><div class="video-playback"><span id="video-position">01 / 05</span><span class="video-progress" aria-hidden="true"><span id="video-progress-fill"></span></span><button id="video-playback-toggle" type="button" aria-controls="book-video">播放</button></div></div></section>
-<section id="standards" class="chapter wrap" aria-labelledby="standards-title"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">02</span><span>设计规范</span></div><h2 id="standards-title">把设计决策写进规范</h2><p>我把走查中反复出现的问题写成组件规则，让团队设计、开发和验收时都有据可查。</p></div><section class="guide-case" aria-labelledby="guide-example">
+<section id="standards" class="chapter wrap" aria-labelledby="standards-title">
+  <div class="section-heading">
+    <div class="chapter-index"><span class="chapter-number">02</span><span>设计规范</span></div>
+    <h2 id="standards-title">建立团队共用的设计规范</h2>
+    <p>我主导建立了《2024 起点设计规范》，把走查中反复出现的问题写成组件规则，供设计、研发和测试一起核对。</p>
+  </div>
+  <figure class="case-map guide-map" aria-labelledby="standards-process-title">
+    <figcaption class="map-head">
+      <h3 id="standards-process-title">规范建立过程</h3>
+      <button class="map-launch" type="button" aria-haspopup="dialog" hidden>专注讲解</button>
+    </figcaption>
+    <div class="map-body guide-journey">
+      <section class="guide-phase" data-stage="发现与研究" data-note="同一个「加入书架」按钮，换个页面就要重新决定样式和状态。我先把不同页面放在一起比较，找出哪些差异来自场景，哪些可以统一。">
+        <div class="guide-art study-art" aria-hidden="true">
+          <div class="study-sheet"><i></i><i></i><span>加入书架</span></div>
+          <div class="study-sheet"><i></i><i></i><span>加入书架</span></div>
+          <div class="study-scope"></div>
+        </div>
+        <h4><span>01</span>找到共性问题</h4>
+        <dl>
+          <div><dt>梳理差异</dt><dd>对照历史界面，汇总走查和用户反馈中反复出现的问题。</dd></div>
+          <div><dt>专题研究</dt><dd>按使用场景研究按钮、红点、图标和阅读器，明确各自的适用范围。</dd></div>
+        </dl>
+        <a class="map-result" href="#guide-group-2">专题研究 <span>7 项</span></a>
+      </section>
+      <section class="guide-phase" data-stage="规则与组件" data-note="以批量选书为例，我把按钮状态和触发条件一起写进规范。没选书时禁用，选中后可用，提交时显示加载状态，防止重复添加。">
+        <div class="guide-art spec-art" aria-hidden="true">
+          <div class="spec-page">
+            <div><b>Aa</b><i></i><i></i><i></i></div>
+            <span>加入书架<i></i><i></i><i></i><i></i></span><em>40</em>
+          </div>
+        </div>
+        <h4><span>02</span>定义规则与组件</h4>
+        <dl>
+          <div><dt>写明规则</dt><dd>写清组件的样式、交互状态、触发条件和设备适配要求。</dd></div>
+          <div><dt>整理资产</dt><dd>按规则搭建基础组件，整理设计素材和 QD Helper 标注工具。</dd></div>
+        </dl>
+        <a class="map-result" href="#guide-group-1">设计规范 <span>6 项</span></a>
+      </section>
+      <section class="guide-phase" data-stage="落地与维护" data-note="交付时，设计和研发可以逐项核对同一组状态。走查发现新场景时，我会补充适用条件，更新组件和规范，保留旧版供团队查阅。">
+        <div class="guide-art apply-art" aria-hidden="true">
+          <div class="check-page"><b>书架</b><i></i><i></i><i></i></div>
+          <div class="check-list"><span>视觉样式</span><span>交互状态</span><span>设备适配</span></div>
+        </div>
+        <h4><span>03</span>推动应用与迭代</h4>
+        <dl>
+          <div><dt>协同交付</dt><dd>设计师复用组件，研发按规则实现，走查时逐项核对状态与反馈。</dd></div>
+          <div><dt>维护版本</dt><dd>把新场景带回专题研究，补充规范、更新组件，归档旧版本。</dd></div>
+        </dl>
+        <a class="map-result" href="#guide-group-3">协作资源 <span>2 项</span></a>
+      </section>
+    </div>
+  </figure>
+  <section class="guide-case" aria-labelledby="guide-example">
     <div class="guide-explain">
+      <span class="map-example-label">规范应用示例</span>
       <h3 id="guide-example">「加入书架」什么时候能点？</h3>
       <p>以批量选书为例。除了按钮的颜色和尺寸，我还把它在不同操作下的状态写进规范，方便设计和开发逐项核对。</p>
       <div class="guide-states" role="group" aria-label="试用不同按钮状态">
@@ -116,9 +170,52 @@
       <span class="guide-tip" role="status">交互示例 · 点击书封可更改选择</span>
     </div>
   </section>
-  <details class="case-more guide-flow-more"><summary>查看规范建立的完整流程<img src="assets/qidian-icons/arrowDownOutlined.svg" alt="" width="18" height="18"></summary><figure class="standards-process" aria-labelledby="standards-process-title"><figcaption><div><span class="small-label">规范建立过程</span><h3 id="standards-process-title">一条规范是怎样建立的？</h3></div><p>从走查和反馈中发现共性问题，<br class="desktop">用真实场景验证，再写入规范。</p></figcaption><div class="standards-process-phases"><section class="standards-process-phase"><header><span>01</span><div><h4>发现与研究</h4><p>从具体问题，找到共性</p></div></header><ol><li><span class="process-step-number">01</span><h5>发现共性问题</h5><p>从设计走查、用户反馈和历史界面中，归纳体验差异。</p><small>体验问题 · 场景梳理</small></li><li><span class="process-step-number">02</span><h5>开展专题研究</h5><p>围绕按钮、图标、红点与阅读器，梳理使用场景。</p><small>组件研究 · 场景研究</small></li></ol><svg class="process-row-link" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 760 0 V 9 Q 760 14 752 14 H 248 Q 240 14 240 19 V 27"/><path d="m 235 21 5 6 5-6"/></svg></section><section class="standards-process-phase"><header><span>02</span><div><h4>标准与资产</h4><p>把研究写成规则</p></div></header><ol><li><span class="process-step-number">03</span><h5>沉淀设计规则</h5><p>将风格、视觉细节与适配要求整理为可查阅的规范。</p><small>风格指南 · 视觉规范</small></li><li><span class="process-step-number">04</span><h5>建立复用资产</h5><p>沉淀基础组件、设计素材与 QD Helper，支持重复使用。</p><small>基础组件 · 素材工具</small></li></ol><svg class="process-row-link" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><path d="M 760 0 V 9 Q 760 14 752 14 H 248 Q 240 14 240 19 V 27"/><path d="m 235 21 5 6 5-6"/></svg></section><section class="standards-process-phase"><header><span>03</span><div><h4>应用与迭代</h4><p>让规范进入实际工作</p></div></header><ol><li><span class="process-step-number">05</span><h5>推动协作应用</h5><p>让规范用于方案设计与交付，并连接组件和开发实现。</p><small>设计交付 · 组件连接</small></li><li><span class="process-step-number">06</span><h5>持续维护更新</h5><p>根据新场景补充规则，保留历史规范并做好版本归档。</p><small>规范更新 · 历史归档</small></li></ol></section></div><div class="standards-process-loop"><span aria-hidden="true">↶</span><strong>在应用中发现新问题，再回到研究与规范更新。</strong><span>持续迭代</span></div></figure></details><div class="standards-library standards-catalog"><section class="catalog-switch" role="group" aria-label="设计资料分类"></section><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">01</span><h3>设计规范</h3><p>建立跨页面、跨设备的共同设计依据。</p></div><span class="standards-count">6 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2022.11</span></div><h4>风格指南</h4><p>设计风格与表达的基础指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2023</span></div><h4>视觉规范</h4><p>覆盖弹窗、卡片、图片与视频查看器、文本展示、Loading 等界面细节。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2024.8</span></div><h4>2024 起点设计规范</h4><p>全局基础、互动反馈、业务模式、基础组件、内容运营与文案指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2026.6</span></div><h4>宽屏适配规范</h4><p>面向宽屏与大屏场景的界面适配规范。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2025</span></div><h4>帮助中心文档规范</h4><p>统一帮助中心文档的设计表达。</p></article><article class="standard-card"><div class="standard-card-meta"><span>归档规范</span><span>已归档</span></div><h4>动画规范归档</h4><p>保留历史动画规范，作为后续设计的参考。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">02</span><h3>组件与场景研究</h3><p>围绕高频控件和阅读场景，沉淀设计依据。</p></div><span class="standards-count">7 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>基础组件</h4><p>基础组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>按钮研究</h4><p>按钮组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>专题研究</span></div><h4>图标研究</h4><p>图标表达与使用的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>红点研究</h4><p>红点提示的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>功能提示弹窗</h4><p>功能提示类弹窗的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>阅读器研究</h4><p>覆盖菜单、字号与行距、排版、皮肤映射、手势和横屏逻辑。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>业务相关研究</h4><p>围绕具体业务场景开展设计研究。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">03</span><h3>协作与资源</h3><p>让设计资料与交付辅助工具可以持续复用。</p></div><span class="standards-count">2 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>2025</span></div><h4>素材</h4><p>集中整理设计素材与资源。</p></article><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>协作工具</span></div><h4>QD Helper</h4><p>封面、注释、尺寸、动画、链接、箭头、间距与标题等辅助内容。</p></article></div></div></div></section>
-<section id="operations" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">03</span><span>设计走查</span></div><h2>从一条反馈跟到上线</h2><p>我汇总读者、作者和设计师发现的问题，安排设计排期并正式提需。开发完成后，再通过走查和测评团验证。</p></div>
-<div class="ops-board ops-compact"><div class="ops-board-head"><span>DESIGN OPERATIONS · 从反馈到上线</span><strong>重点节点：我负责</strong></div><svg class="ops-map" viewBox="10 0 1094 456" role="img" aria-labelledby="ops-map-title ops-map-desc"><title id="ops-map-title">设计需求从收集到上线的完整流程</title><desc id="ops-map-desc">需求收集、由我统筹并安排设计师与排期、产出方案、设计内审、产品负责人确认、由我正式提需。随后分为 Web 等非主线独立排期和客户端统一需求池两条路径，汇合进入研发测试、设计走查、测评团体验，最终正式上线。</desc><defs><marker id="ops-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M1 1l4 2.5L1 6" fill="none" stroke="#94a2b6" stroke-width="1.2" /></marker></defs><g class="ops-map-lines"><path d="M174 72h18" /><path d="M360 72h18" /><path d="M546 72h18" /><path d="M732 72h18" /><path d="M918 72h18" /><path d="M1022 120v18q0 12-12 12H708q-12 0-12 12v18" /><path d="M1022 138q0 12-12 12h-22q-12 0-12 12v18" /><path d="M696 280v18q0 12 12 12h302q12 0 12 12v18" /><path d="M976 280v18q0 12 12 12h22" /><path d="M936 392H798" /><path d="M626 392H488" /><path d="M316 392H178" /></g><g class="ops-map-node"><rect x="10" y="24" width="164" height="96" rx="12" /><text x="92.0" y="58" class="ops-map-title">需求收集</text><text x="92.0" y="83" class="ops-map-copy">核心用户群 · 回音壁</text><text x="92.0" y="101" class="ops-map-copy">核心作者 · 设计日常发现</text></g><g class="ops-map-node ops-map-own"><rect x="196" y="24" width="164" height="96" rx="12" /><text x="278.0" y="58" class="ops-map-title">需求统筹</text><text x="278.0" y="83" class="ops-map-copy">我负责</text><text x="278.0" y="101" class="ops-map-copy">安排设计师 · 设计排期</text></g><g class="ops-map-node"><rect x="382" y="24" width="164" height="96" rx="12" /><text x="464.0" y="67" class="ops-map-title">产出优化方案</text><text x="464.0" y="92" class="ops-map-copy">设计师对接需求</text></g><g class="ops-map-node"><rect x="568" y="24" width="164" height="96" rx="12" /><text x="650.0" y="67" class="ops-map-title">设计内审</text><text x="650.0" y="92" class="ops-map-copy">设计方案评审</text></g><g class="ops-map-node"><rect x="754" y="24" width="164" height="96" rx="12" /><text x="836.0" y="67" class="ops-map-title">产品负责人确认</text><text x="836.0" y="92" class="ops-map-copy">确认优化方案</text></g><g class="ops-map-node ops-map-own"><rect x="940" y="24" width="164" height="96" rx="12" /><text x="1022.0" y="67" class="ops-map-title">正式提需</text><text x="1022.0" y="92" class="ops-map-copy">我负责</text></g><g class="ops-map-node"><rect x="568" y="184" width="256" height="96" rx="12" /><text x="696.0" y="227" class="ops-map-title">Web 等非主线需求</text><text x="696.0" y="252" class="ops-map-copy">独立排期 · 独立上线</text></g><g class="ops-map-node"><rect x="848" y="184" width="256" height="96" rx="12" /><text x="976.0" y="218" class="ops-map-title">客户端需求</text><text x="976.0" y="243" class="ops-map-copy">进入统一需求池</text><text x="976.0" y="261" class="ops-map-copy">每版排入设计需求并上线</text></g><g class="ops-map-node"><rect x="940" y="344" width="164" height="96" rx="12" /><text x="1022.0" y="387" class="ops-map-title">研发与测试</text><text x="1022.0" y="412" class="ops-map-copy">排期并完成迭代</text></g><g class="ops-map-node"><rect x="630" y="344" width="164" height="96" rx="12" /><text x="712.0" y="387" class="ops-map-title">设计走查</text><text x="712.0" y="412" class="ops-map-copy">核对设计还原与体验</text></g><g class="ops-map-node"><rect x="320" y="344" width="164" height="96" rx="12" /><text x="402.0" y="387" class="ops-map-title">测评团体验</text><text x="402.0" y="412" class="ops-map-copy">体验验证</text></g><g class="ops-map-node"><rect x="10" y="344" width="164" height="96" rx="12" /><text x="92.0" y="387" class="ops-map-title">正式上线</text><text x="92.0" y="412" class="ops-map-copy">体验优化交付</text></g><text x="18" y="218" class="ops-map-aside">从反馈，到可持续推进的设计需求。</text><text x="18" y="248" class="ops-map-copy ops-map-aside-copy">两条排期路径，汇合到同一套验证与上线流程。</text></svg><div class="ops-role"><span>我的职责</span><p>资源争取 <i>/</i> 内部需求统筹 <i>/</i> 设计排期 <i>/</i> 正式提需</p><small>产品 × 研发 × 测试支持</small></div></div></section>
+  <div class="standards-library standards-catalog"><section class="catalog-switch" role="group" aria-label="设计资料分类"></section><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">01</span><h3>设计规范</h3><p>建立跨页面、跨设备的共同设计依据。</p></div><span class="standards-count">6 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2022.11</span></div><h4>风格指南</h4><p>设计风格与表达的基础指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2023</span></div><h4>视觉规范</h4><p>覆盖弹窗、卡片、图片与视频查看器、文本展示、Loading 等界面细节。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2024.8</span></div><h4>2024 起点设计规范</h4><p>全局基础、互动反馈、业务模式、基础组件、内容运营与文案指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2026.6</span></div><h4>宽屏适配规范</h4><p>面向宽屏与大屏场景的界面适配规范。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2025</span></div><h4>帮助中心文档规范</h4><p>统一帮助中心文档的设计表达。</p></article><article class="standard-card"><div class="standard-card-meta"><span>归档规范</span><span>已归档</span></div><h4>动画规范归档</h4><p>保留历史动画规范，作为后续设计的参考。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">02</span><h3>组件与场景研究</h3><p>围绕高频控件和阅读场景，沉淀设计依据。</p></div><span class="standards-count">7 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>基础组件</h4><p>基础组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>按钮研究</h4><p>按钮组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>专题研究</span></div><h4>图标研究</h4><p>图标表达与使用的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>红点研究</h4><p>红点提示的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>功能提示弹窗</h4><p>功能提示类弹窗的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>阅读器研究</h4><p>覆盖菜单、字号与行距、排版、皮肤映射、手势和横屏逻辑。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>业务相关研究</h4><p>围绕具体业务场景开展设计研究。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">03</span><h3>协作与资源</h3><p>让设计资料与交付辅助工具可以持续复用。</p></div><span class="standards-count">2 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>2025</span></div><h4>素材</h4><p>集中整理设计素材与资源。</p></article><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>协作工具</span></div><h4>QD Helper</h4><p>封面、注释、尺寸、动画、链接、箭头、间距与标题等辅助内容。</p></article></div></div></div></section>
+<section id="operations" class="chapter wrap" aria-labelledby="operations-title">
+  <div class="section-heading">
+    <div class="chapter-index"><span class="chapter-number">03</span><span>设计走查</span></div>
+    <h2 id="operations-title">让体验优化排进每个版本</h2>
+    <p>设计方案通过评审，仍要争取开发时间。我统筹设计排期、正式提需，协调研发和测试资源，跟进到验证上线。</p>
+  </div>
+  <figure class="case-map review-map" aria-labelledby="review-map-title">
+    <figcaption class="map-head">
+      <h3 id="review-map-title">从反馈到上线</h3>
+      <button class="map-launch" type="button" aria-haspopup="dialog" hidden>专注讲解</button>
+    </figcaption>
+    <div class="map-body review-journey">
+      <section class="review-lane" data-stage="统筹与提需" data-note="我把读者、作者和设计团队的反馈整理成需求，分配设计任务、安排排期。方案通过内审和产品确认后，由我正式提需，争取研发和测试资源。">
+        <h4><span>01</span>统筹与提需</h4>
+        <ol class="review-nodes">
+          <li><h5>收集反馈</h5><p>核心读者与作者<br><span class="map-comma">、</span>回音壁、日常走查</p></li>
+          <li class="review-owner"><h5>需求统筹</h5><p>分配设计任务<br><span class="map-comma">，</span>确定设计排期</p></li>
+          <li><h5>产出方案</h5><p>设计师对接需求<br><span class="map-comma">，</span>提出优化方案</p></li>
+          <li><h5>设计内审</h5><p>团队评审方案<br><span class="map-comma">，</span>核对体验细节</p></li>
+          <li><h5>产品确认</h5><p>产品负责人<br>确认优化方案</p></li>
+          <li class="review-owner"><h5>正式提需</h5><p>提交确认的方案<br><span class="map-comma">，</span>协调研发与测试</p></li>
+        </ol>
+      </section>
+      <div class="review-join review-split" aria-hidden="true"><i></i><i></i></div>
+      <section class="review-lane" data-stage="协调排期" data-note="我推动客户端把设计优化纳入统一需求池，每个版本都安排设计需求。Web 有自己的发布节奏，我单独协调研发和测试时间，避免互相等待。">
+        <h4><span>02</span>协调排期</h4>
+        <div class="review-branches">
+          <div><img src="assets/qidian-icons/cellphonefilled.svg" width="24" height="24" alt=""><div><h5>客户端</h5><p>进入统一需求池，每个版本安排设计优化需求。</p></div></div>
+          <div><img src="assets/qidian-icons/PCFilled.svg" width="24" height="24" alt=""><div><h5>Web 等非主线需求</h5><p>独立协调研发与测试排期，不必等待客户端发版。</p></div></div>
+        </div>
+      </section>
+      <div class="review-join review-merge" aria-hidden="true"><i></i><i></i></div>
+      <section class="review-lane" data-stage="验证与上线" data-note="两条路径共用同一套验证流程。我先核对界面和交互，再请测评团按读者原来的操作路径试用，确认当初反馈的问题是否解决。">
+        <h4><span>03</span>验证与上线</h4>
+        <ol class="review-nodes">
+          <li><h5>研发与测试</h5><p>实现方案，完成功能测试</p></li>
+          <li><h5>设计走查</h5><p>核对界面还原和操作反馈</p></li>
+          <li><h5>测评团体验</h5><p>按实际使用场景验证改动</p></li>
+          <li><h5>正式上线</h5><p>随客户端版本或 Web 独立发布</p></li>
+        </ol>
+      </section>
+    </div>
+    <div class="review-key"><b>我负责</b><span>资源争取、内部需求统筹、设计排期、正式提需</span><small>协作团队　产品 · 研发 · 测试</small></div>
+  </figure>
+</section>
 <section id="assets" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">04</span><span>素材治理</span></div><h2>一个箭头，三十多个文件</h2><p>我从一枚箭头开始，清理重复文件，<br>统一图标画法，再推动低频素材按需下载。</p></div><div class="asset-story"><div class="asset-problem"><div class="problem-numbers"><div><strong>4–5<span>种</span></strong><p>同类箭头样式</p></div><div><strong>30<span>+</span></strong><p>箭头素材文件</p></div></div><div class="legacy-icons" id="legacy-icons"></div><p class="asset-caption">整理前 · 来自历史版本的真实素材</p></div><div class="asset-solution"><div class="solution-head"><h3>统一常用图标的<br>线宽、轮廓与重心</h3><span>整理后</span></div><div class="unified-icons" id="unified-icons"></div><p class="asset-caption">统一的图标语言与可复用资源</p></div></div><details class="case-more asset-background"><summary>查看当年的走查难点与下载限制<img src="assets/qidian-icons/arrowDownOutlined.svg" alt="" width="18" height="18"></summary><section class="asset-context" aria-labelledby="asset-context-title">
 <div class="action-editorial action-assets"><div class="asset-context-head"><div><span class="asset-eyebrow">治理起点 · 约 2018 年</span><h3 id="asset-context-title">为什么从一枚箭头开始？</h3></div><p>走查时，每个页面的箭头都要单独核对。把这些文件放在一起后，我发现，同一套素材也在反复占用安装包空间。</p></div><figure class="action-scene action-sort" role="img" aria-label="梳理问题与统一素材"><div class="action-ground" aria-hidden="true"></div><img class="action-subject" src="assets/web-previews/design-actions/sort-subject.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div class="action-props" aria-hidden="true"><span class="action-float af-one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span class="action-float af-two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></figure></div>
 <div class="asset-cause-map" aria-label="素材重复分别导致走查维护成本和下载体积压力，再通过统一、轻量、按需三条路径治理">

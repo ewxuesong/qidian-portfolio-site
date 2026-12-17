@@ -1,8 +1,7 @@
-// One illustrative request, two release paths. The source process is still available in full.
+// Follow the full, permanently visible process with one interactive example.
 (() => {
-  const board = document.querySelector('#operations .ops-compact');
+  const board = document.querySelector('#operations .review-map');
   const reel = document.createElement('section');
-  const more = document.createElement('details');
   const icons = 'assets/ui/qidian-icons/';
   const icon = name => '<img src="'+icons+name+'.svg" alt="" width="16" height="16">';
   const steps = ['收集反馈','统筹评审','提需排期','走查验证','正式上线'];
@@ -30,10 +29,7 @@
     <div class="ar-bottom"><div class="ar-tabs" role="group" aria-label="选择需求推进阶段">
       ${steps.map((text,i)=>'<button type="button"><span>0'+(i+1)+'</span>'+text+'<i></i></button>').join('')}
     </div><button type="button" class="ar-play"><img width="16" height="16" alt=""><span></span></button></div>`;
-  more.className='case-more ops-all';
-  more.innerHTML='<summary>查看完整流程与分工'+icon('arrowDownOutlined')+'</summary>';
-  board.before(reel,more);
-  more.append(board);
+  board.after(reel);
   const find = selector => reel.querySelector(selector);
   const selectors = [...reel.querySelectorAll('.edition-switch button')];
   const controls = [...reel.querySelectorAll('.ar-tabs button')];
@@ -41,8 +37,8 @@
   let route=0,current=0,paused=false,visible=false;
   function sync(){
     const end = current===steps.length-1;
-    const label = end?'重播':paused?'继续':'暂停';
-    reel.toggleAttribute('data-stop',document.hidden||!visible||paused);
+    const label = end?'重播':paused?(current===0?'播放':'继续'):'暂停';
+    reel.toggleAttribute('data-stop',document.hidden||!visible||paused||!!document.querySelector('.map-dialog[open]'));
     play.hidden=reduced();
     play.toggleAttribute('data-playing',!end&&!paused);
     play.lastElementChild.textContent=label;
@@ -55,7 +51,7 @@
     paused=hold;
     const [platform,location,plan,publish]=paths[route];
     const notes=[
-      ['需求示例 · 读者反馈','“筛选藏在哪里？”','读者想在'+location+'里筛选作品，却找不到入口。我按读者的操作走了一遍，发现筛选藏在「更多」菜单里。','调整前 · 入口藏在更多菜单'],
+      ['需求示例 · 读者反馈','读者找不到筛选入口','读者想在'+location+'里筛选作品，却找不到入口。沿着操作路径检查，发现筛选藏在「更多」菜单里。','调整前 · 入口藏在更多菜单'],
       ['我负责统筹与设计排期','让筛选出现在书单旁边','我分配设计任务，确定排期。方案将筛选移到列表上方，先由设计团队评审，再交给产品负责人确认。','设计方案 · 筛选直接可见'],
       ['我负责正式提需',route?'单独排期，独立发布':'排进客户端版本',plan,platform+' · '+(route?'独立排期':'统一需求池')],
       ['研发与测试 · 设计走查','再走一遍读者的操作路径','开发和测试完成后，我对照设计稿核对位置和点击反馈，再请测评团试用，验证能否直接找到筛选。','走查要点 · 位置与操作反馈'],
@@ -90,6 +86,7 @@
     sync();
   },{threshold:[0,.45]}).observe(reel);
   document.addEventListener('visibilitychange',sync);
-  new MutationObserver(()=>{if(play.hidden!==reduced())show(reduced()?4:0)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  show(reduced()?4:0);
+  document.addEventListener('mapfocus',sync);
+  new MutationObserver(()=>{if(play.hidden!==reduced())show(0,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  show(0,reduced());
 })();

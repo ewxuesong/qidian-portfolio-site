@@ -1,64 +1,71 @@
-// Keep the narrow layout in sync with the text and emphasis of the original diagrams.
+// Both full maps are in the document without JavaScript. Presentation mode
+// uses the same stages and keeps the speaker in charge of the pace.
 (() => {
-  const element = (type, className, content) => {
-    const el = document.createElement(type);
-    el.className = className;
-    if (content) el.textContent = content;
-    return el;
-  };
-
-  function node(title, lines, accent) {
-    const item = element('div', 'nflow-node' + (accent ? ' nflow-accent' : ''));
-    const copy = element('div', 'nflow-copy');
-    lines.forEach(line => copy.append(element('span', '', line)));
-    item.append(element('strong', '', title), copy);
-    return item;
+  const maps = [...document.querySelectorAll('.case-map')];
+  const viewer = document.createElement('dialog');
+  if (!maps.length || !viewer.showModal) return;
+  viewer.className = 'map-dialog';
+  viewer.setAttribute('aria-labelledby','map-dialog-title');
+  viewer.innerHTML = `
+    <div class="map-dialog-shell">
+      <header class="map-dialog-head">
+        <div><span></span><h3 id="map-dialog-title"></h3></div>
+        <button class="map-exit" type="button" autofocus>退出讲解</button>
+      </header>
+      <div class="map-presentation"></div>
+      <footer class="map-dialog-foot">
+        <div aria-live="polite" aria-atomic="true"><div class="map-dialog-status"></div><p></p></div>
+        <div class="map-control">
+          <button type="button" aria-keyshortcuts="ArrowLeft">上一步</button>
+          <button type="button" aria-keyshortcuts="ArrowRight">下一步</button>
+        </div>
+      </footer>
+    </div>`;
+  document.body.append(viewer);
+  const target = viewer.querySelector('.map-presentation');
+  const [back, next] = viewer.querySelectorAll('.map-control button');
+  const exit = viewer.querySelector('.map-exit');
+  let stages = [], current = 0;
+  function step(index) {
+    current = Math.max(0,Math.min(stages.length - 1,index));
+    stages.forEach((stage,i) => stage.classList.toggle('stage-now',i===current));
+    const {stage, note} = stages[current].dataset;
+    viewer.querySelector('.map-dialog-status').textContent = (current+1)+' / '+stages.length+'　'+stage;
+    viewer.querySelector('.map-dialog-foot p').textContent = note;
+    back.disabled = current === 0;
+    next.textContent = current === stages.length-1 ? '完成讲解' : '下一步';
+    viewer.scrollTop = 0;
   }
-
-  function connector(kind = 'next') {
-    const path = element('div', 'nflow-path nflow-' + kind);
-    path.setAttribute('aria-hidden', 'true');
-    path.append(element('i', 'nflow-tip'));
-    if (kind === 'split') path.append(element('i', 'nflow-tip'));
-    return path;
-  }
-
-  function group(className, ...items) {
-    const el = element('div', className);
-    el.append(...items);
-    return el;
-  }
-
-  function sequence(...items) {
-    return items.flatMap((item, i) => i ? [connector(), item] : [item]);
-  }
-
-  function insert(svg, flow, target) {
-    flow.setAttribute('role', 'group');
-    flow.setAttribute('aria-label', svg.querySelector('title').textContent);
-    target.after(flow);
-    target.parentElement.classList.add('has-nflow');
-  }
-
-  function operations(svg) {
-    const items = Array.from(svg.querySelectorAll('.ops-map-node'), part => {
-      const [title, ...lines] = Array.from(part.querySelectorAll('text'), t => t.textContent);
-      return node(title, lines, part.classList.contains('ops-map-own'));
+  const sync = () => document.dispatchEvent(new Event('mapfocus'));
+  maps.forEach(map => {
+    const open = map.querySelector('.map-launch');
+    open.hidden = false;
+    open.addEventListener('click', () => {
+      viewer.querySelector('h3').textContent = map.querySelector('h3').textContent;
+      viewer.querySelector('.map-dialog-head span').textContent = map.closest('.chapter').querySelector('.chapter-index span:last-child').textContent;
+      const content = map.querySelector('.map-body').cloneNode(true);
+      content.querySelectorAll('.map-result').forEach(item=>item.remove());
+      target.replaceChildren(content);
+      stages = [...content.querySelectorAll('[data-stage]')];
+      step(0);
+      viewer.showModal();
+      sync();
     });
-    if (items.length !== 12) return;
-    const flow = group('nflow nflow-operations',
-      ...sequence(...items.slice(0, 6)),
-      connector('split'),
-      group('nflow-pair', items[6], items[7]),
-      connector('merge'),
-      ...sequence(...items.slice(8))
-    );
-    insert(svg, flow, svg);
-  }
-
-  function init() {
-    document.querySelectorAll('#operations .ops-compact:not(.has-nflow) .ops-map').forEach(operations);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
-  else init();
+  });
+  back.addEventListener('click', () => step(current-1));
+  next.addEventListener('click', () => current===stages.length-1 ? viewer.close() : step(current+1));
+  exit.addEventListener('click',()=>viewer.close());
+  viewer.addEventListener('close', () => { target.replaceChildren(); stages=[]; sync(); });
+  viewer.addEventListener('keydown',e => {
+    if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+      e.preventDefault();
+      step(current + (e.key==='ArrowRight' ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('click',e => {
+    if(e.target !== viewer) return;
+    const r=viewer.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) viewer.close();
+  });
 })();
