@@ -1,19 +1,11 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const data=window.QIDIAN_ASSETS;let version='new',activeImages=[],activeImage=0,baseColor='#458b96',theme='light',paletteKind='fantasy';
-const byId=id=>data.screens.find(s=>s.id===id);
-function renderGallery(){
- renderRedesignStory(version);
- const edition=version==='new'?'2026 改版方案':'2021 年版本';
- $('#screen-gallery').innerHTML=data.editionPairs.map(page=>{
-  const s=byId(page[version]);
-  return `<figure><button class="screen-button" data-image="${s.src}" data-caption="${page.name} · ${edition}"><img src="${s.src}" width="${s.width}" height="${s.height}" alt="${page.name} ${page.detail}" loading="lazy"></button><figcaption>${page.name}<span>${page.detail}</span></figcaption></figure>`;
- }).join('');
- renderPoster();
-}
+const data=window.QIDIAN_ASSETS;let activeImages=[],activeImage=0,baseColor='#458b96',theme='light',paletteKind='fantasy';
 function imageOpen(trigger) {
  const group=trigger.closest('.ui-plane, #edition-compare, #poster-grid, #screen-gallery, .standards-detail-montage, #font-scene-grid, .skill-wardrobe');
- const triggers=group?$$('[data-image]',group).filter(item=>item.dataset.pair===trigger.dataset.pair):[trigger];
+ const triggers=trigger.closest('[data-edition=old] .edition-prior')
+  ? $$('.edition-prior [data-image]',group)
+  : group?$$('[data-image]',group).filter(item=>item.dataset.pair===trigger.dataset.pair):[trigger];
  activeImages=triggers.map(item=>{
   const src=item.dataset.image;
   const screen=data.screens.find(s=>s.src===src);
@@ -38,7 +30,7 @@ function imageUpdate() {
 }
 $('#prev-image').onclick=()=>{activeImage=(activeImage-1+activeImages.length)%activeImages.length;imageUpdate()};$('#next-image').onclick=()=>{activeImage=(activeImage+1)%activeImages.length;imageUpdate()};
 document.addEventListener('keydown',e=>{if($('#image-dialog').open&&activeImages.length>1){if(e.key==='ArrowLeft')$('#prev-image').click();if(e.key==='ArrowRight')$('#next-image').click()}});
-document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.matches('.timeline-entry.selected'))return;if(b.dataset.history){renderRedesignStory('archive')}if(b.dataset.version){version=b.dataset.version;renderGallery()}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
+document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.matches('.timeline-entry.selected'))return;if(b.dataset.history){renderRedesignStory('archive')}if(b.dataset.version){renderRedesignStory(b.dataset.version)}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $('#legacy-icons').innerHTML=data.legacy.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');$('#unified-icons').innerHTML=data.icons.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');
 function setFont(font){$('#font-display img').src='assets/specimen/'+font+'.png';renderFontScenes(font);const names={regular:'yuewen-font Regular',medium:'yuewen-font Medium',pixel:'yuewen-pixel'};$$('[data-font]').forEach(b=>{b.classList.toggle('selected',b.dataset.font===font);b.setAttribute('aria-pressed',String(b.dataset.font===font))});$('#font-name').textContent=names[font];[$('#font-display'),...$$('.live-numeral')].forEach(el=>{el.classList.remove('medium','pixel');if(font!=='regular')el.classList.add(font)});if(window.gsap&&!reduced())gsap.fromTo('#font-display',{autoAlpha:.4,y:8},{autoAlpha:1,y:0,duration:.35})}
@@ -125,17 +117,6 @@ function updateColorDiagram(result){
   const output=$('#code-output-palette'); if(output)output.innerHTML=result.colors.map(c=>`<div><span style="background:${c.hex}"></span><small>${c.level}</small></div>`).join('');
 }
 
-function renderPoster(){
- const screens=data.screens.filter(s=>s.version===version);
- $('#poster-grid').innerHTML=screens.map(s=>`<button class="poster-screen" data-image="${s.src}" data-caption="${s.title}" aria-label="放大查看${s.title}"><img src="${s.src}" width="${s.width}" height="${s.height}" alt="${s.title}" loading="lazy"></button>`).join('');
- $('#poster-count').textContent=screens.length;
- $('#poster-edition').textContent=version==='new'?'QIDIAN · 2026 DESIGN COLLECTION':'QIDIAN · 2021 DESIGN COLLECTION';
- $('#poster-status').textContent=version==='new'?'2026 改版方案 · 已获业务认可，暂未上线':'2021 年版本 · 界面回顾';
- $('#poster-grid').classList.toggle('poster-grid-previous',version==='old');
- decorateDesignScreens();
-
-}
-
 // Annotations are paraphrased from the user's Figma comparison boards.
 
 const designAnnotations={
@@ -199,9 +180,8 @@ function addDesignPins(wrapper,id,compact){
   b.addEventListener('click',e=>{e.stopPropagation();showDesignCallout(b,note,e.pointerType==='touch')});wrapper.append(b);
  });
 }
-function decorateDesignScreens(){
- closeDesignCallout();
- $$('#screen-gallery .screen-button,#poster-grid .poster-screen').forEach(button=>{
+function decorateDesignScreens(root, selector){
+ $$(selector,root).forEach(button=>{
   if(button.parentElement.classList.contains('annotated-screen'))return;
   const item=data.screens.find(s=>s.src===button.dataset.image);
   if(!item||!designAnnotations[item.id])return;
@@ -217,7 +197,7 @@ $('#image-dialog').addEventListener('close',()=>{
  closeDesignCallout();
  if(callout.parentElement!==document.body)document.body.append(callout);
 });
-decorateDesignScreens();
+decorateDesignScreens($('#poster-grid'),'.poster-screen');
 
 const fontSceneData={
  regular:{title:'常规信息，融入阅读节奏。',description:'时间、数量与辅助标记保持清晰，和中文自然地排在一起。',items:[
@@ -280,12 +260,12 @@ const editionStories = {
   ]
  },
  new: {
-  year:'2026', label:'业务已认可，暂未上线', title:['四个核心页面，','一套设计语言'],
-  summary:'我统一了灰阶、图标和工具栏，把阅读、发帖等常用操作放到更顺手的位置。',
+  year:'2026',
+  summary:'我统一了四个页面的灰阶、图标和工具栏，让读者更容易找到阅读、发帖和回复入口。',
   steps:[
    ['设计筹备','我统一了圆角、间距和数字样式，在加载、空状态和成功反馈里加入起点的品牌元素。'],
    ['业务认可','我向业务负责人展示四个核心页面的方案，确认了整体改版方向。'],
-   ['争取排期','受项目优先级影响，方案仍在等排期。我负责协调研发和测试资源。'],
+   ['争取排期','方案已获业务认可，因项目优先级暂未上线。我在协调研发和测试资源，争取版本排期。'],
    ['进入版本','待排期确定后，再跟进开发、走查和上线。']
   ]
  }
@@ -296,11 +276,16 @@ function renderRedesignStory(key){
  window.dispatchEvent(new Event('qidian:story-reset'));
  $('#edition-story').dataset.edition=key;
  panel.dataset.year=story.year;
+ const title=latest ? `<h3 class="edition-overview" aria-label="从 2021 年版本到 2026 年方案">
+      <span class="edition-from"><b>2021</b> 版本</span>
+      <span class="edition-arrow" aria-hidden="true"></span>
+      <span class="edition-to"><b>2026</b> 方案</span>
+    </h3>` : `<span class="effort-edition">${story.year} 年 · ${story.label}</span>
+      <h3>${story.title.join('<br>')}</h3>`;
  panel.innerHTML=`
   <div class="effort-visual">
     <div class="effort-copy" aria-live="polite" aria-atomic="true">
-      <span class="effort-edition">${story.year} 年 · ${story.label}</span>
-      <h3>${story.title.join('<br>')}</h3>
+      ${title}
       <p class="effort-summary">${story.summary}</p>
     </div>
     <div class="effort-path" role="group" aria-label="改版推进过程"></div>
@@ -336,7 +321,7 @@ function renderRedesignStory(key){
  $('.redesign-results').hidden=!archive;
  $('.edition-collection').hidden=archive;
  $('.gallery-footer').hidden=!latest;
- $('#screen-gallery').setAttribute('aria-label',latest?'2026 年方案':'2021 年界面');
+ $('#screen-gallery').setAttribute('aria-label',latest?'新旧界面对比':'2021 年界面');
  $('#interface-poster').hidden=true;
  $('#show-screens').setAttribute('aria-expanded','false');
  $('#show-screens span').textContent='查看全部 20 个界面';
@@ -349,7 +334,7 @@ function renderRedesignStory(key){
 }
 
 // Initialize the layered illustration for the default timeline selection.
-renderRedesignStory(version);
+renderRedesignStory('new');
 
 // Mount the Spline export only while this study is visible and motion is enabled.
 (()=>{
