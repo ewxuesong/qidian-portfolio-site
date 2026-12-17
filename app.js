@@ -31,7 +31,7 @@ function imageUpdate() {
 }
 $('#prev-image').onclick=()=>{activeImage=(activeImage-1+activeImages.length)%activeImages.length;imageUpdate()};$('#next-image').onclick=()=>{activeImage=(activeImage+1)%activeImages.length;imageUpdate()};
 document.addEventListener('keydown',e=>{if($('#image-dialog').open&&activeImages.length>1){if(e.key==='ArrowLeft')$('#prev-image').click();if(e.key==='ArrowRight')$('#next-image').click()}});
-document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.dataset.history){renderRedesignStory('archive')}if(b.dataset.version){version=b.dataset.version;renderGallery()}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
+document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.matches('.timeline-entry.selected'))return;if(b.dataset.history){renderRedesignStory('archive')}if(b.dataset.version){version=b.dataset.version;renderGallery()}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $('#legacy-icons').innerHTML=data.legacy.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');$('#unified-icons').innerHTML=data.icons.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');
 function setFont(font){$('#font-display img').src='assets/specimen/'+font+'.png';renderFontScenes(font);const names={regular:'yuewen-font Regular',medium:'yuewen-font Medium',pixel:'yuewen-pixel'};$$('[data-font]').forEach(b=>{b.classList.toggle('selected',b.dataset.font===font);b.setAttribute('aria-pressed',String(b.dataset.font===font))});$('#font-name').textContent=names[font];[$('#font-display'),...$$('.live-numeral')].forEach(el=>{el.classList.remove('medium','pixel');if(font!=='regular')el.classList.add(font)});if(window.gsap&&!reduced())gsap.fromTo('#font-display',{autoAlpha:.4,y:8},{autoAlpha:1,y:0,duration:.35})}
@@ -248,54 +248,95 @@ $$('[data-cover]').forEach(b=>b.addEventListener('click',()=>{selectColorCover(N
 $('#base-color').addEventListener('input',()=>{$('#cover-extraction-label').textContent='手动调整基础色 · 保留当前书封作对照'});
 selectColorCover(0);
 
+// Each edition pairs a short account of the work with evidence from that year.
+const editionStories = {
+ archive: {
+  year:'2017', label:'独立推进并落地', title:['由设计发起的第一次改版'],
+  summary:'同一功能在不同页面、不同设备上的表现各不相同。我梳理问题、提出改版方案，并争取开发资源。',
+  steps:[
+   ['梳理问题','我逐页梳理体验问题，找出样式和交互不一致的控件。'],
+   ['提出方案','我确定改版方向，把基础组件、双端体验和深色模式列为三项重点。'],
+   ['争取资源','我带着具体的页面问题和设计方案，争取研发资源。'],
+   ['推进落地','我跟进每个版本的实现，逐步补齐基础组件和深色模式，并推动双端版本对齐。']
+  ]
+ },
+ old: {
+  year:'2021', label:'设计与产品共同推进', title:['从精选到书架，','逐页推进改版'],
+  summary:'我和产品团队把界面改版与转化目标结合起来，先改精选页，再回应读者对书架功能的需求。',
+  steps:[
+   ['明确目标','我和产品团队把转化需求与界面改版放在一起讨论，选定精选页作为起点。'],
+   ['改版精选','我围绕用户转化目标，先在精选页推进第一轮调整。'],
+   ['优化书架','根据读者的反馈，我重新梳理了单本书的操作和书架管理菜单。'],
+   ['逐页迭代','我把每个页面作为一次独立迭代，逐步完成改版。']
+  ]
+ },
+ new: {
+  year:'2026', label:'业务已认可，暂未上线', title:['四个核心页面，','一套设计语言'],
+  summary:'我统一了灰阶、图标和工具栏，把阅读、发帖等常用操作放到更顺手的位置。',
+  steps:[
+   ['设计筹备','我统一了圆角、间距和数字样式，在加载、空状态和成功反馈里加入起点的品牌元素。'],
+   ['业务认可','我向业务负责人展示四个核心页面的方案，确认了整体改版方向。'],
+   ['争取排期','受项目优先级影响，方案仍在等排期。我负责协调研发和测试资源。'],
+   ['进入版本','待排期确定后，再跟进开发、走查和上线。']
+  ]
+ }
+};
 function renderRedesignStory(key){
- const story={
-  archive:{title:'从零散的页面问题开始，推动第一次改版'},
-  old:{title:'先改精选页，再改书架'},
-  new:{title:'统一四个核心页面的设计语言'}
- }[key];
- const panel=$('.redesign-effort');panel.setAttribute('aria-live','polite');
- const paths={
- archive:[['发现问题','梳理积累已久的体验问题，设计主动发起改版。'],['设计主导','明确改版方向，产出并持续推进设计方案。'],['争取资源','由设计承担协调工作，争取落地所需资源。'],['推进落地','推动改版实现，再循序渐进地优化体验。']],
- old:[['目标共识','产品团队希望提高用户转化，设计团队希望改善界面，双方把精选页定为改版起点。'],['精选页切入','先回应用户转化需求，推动首个页面更新。'],['书架页推进','根据读者对书架功能的反馈，继续调整书架操作与菜单。'],['逐页迭代','以单个页面为单位，循序渐进地改善整体体验。']],
- new:[['设计筹备','将页面、组件与细节统一到设计语言中。'],['业务认可','方案已获得业务负责人认可。'],['争取排期','方案已获业务负责人认可。受项目优先级影响，我还需要协调研发与测试资源，争取版本排期。'],['进入版本','待排期与资源落实后，推动方案进入版本。']]
- };
- const steps=paths[key],initial=key==='new'?2:3;
+ const story=editionStories[key], archive=key==='archive', latest=key==='new';
+ const panel=$('.redesign-effort');
  window.dispatchEvent(new Event('qidian:story-reset'));
- panel.dataset.year={archive:'2017',old:'2021',new:'2026'}[key];
- panel.innerHTML='<span>改版背后的推进</span><div class="effort-visual"><h3></h3><p class="effort-summary"></p><div class="effort-path" role="group" aria-label="改版推进节点"></div><div class="effort-detail"><span class="effort-status"></span><p></p></div></div>';
- panel.querySelector('h3').textContent=story.title;
- panel.querySelector('.effort-summary').textContent={archive:'我从积累多年的界面问题入手，争取开发资源，逐步推进组件复用、双端对齐和深色模式适配。',old:'精选页先解决产品关注的用户转化问题，再把改版扩展到读者每天使用的书架。',new:'我统一了四个核心页面的灰阶、图标和工具栏，并把阅读、发帖等高频操作放在更容易触达的位置。'}[key];
+ $('#edition-story').dataset.edition=key;
+ panel.dataset.year=story.year;
+ panel.innerHTML=`
+  <div class="effort-visual">
+    <div class="effort-copy" aria-live="polite" aria-atomic="true">
+      <span class="effort-edition">${story.year} 年 · ${story.label}</span>
+      <h3>${story.title.join('<br>')}</h3>
+      <p class="effort-summary">${story.summary}</p>
+    </div>
+    <div class="effort-path" role="group" aria-label="改版推进过程"></div>
+    <div class="effort-detail"><p aria-live="polite"></p></div>
+  </div>`;
  const track=panel.querySelector('.effort-path');
- steps.forEach((step,i)=>{
-  const button=document.createElement('button');button.type='button';button.className='effort-step'+(key==='new'&&i===3?' is-pending':'');button.style.setProperty('--step',i);
-  button.innerHTML='<span class="effort-node">'+String(i+1).padStart(2,'0')+'</span><b></b><small></small>';
-  button.querySelector('b').textContent=step[0];button.querySelector('small').textContent=key==='new'?(i<2?'已完成':i===2?'推进中':'待推进'):'已完成';
-  button.onclick=()=>select(i);track.append(button);
- });
+ const note=panel.querySelector('.effort-detail p');
  function select(index){
-  track.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('is-selected',i===index);b.setAttribute('aria-pressed',String(i===index));});
-  panel.querySelector('.effort-status').textContent=key==='new'?'当前进展 · 尚未上线':key==='old'?'推进关键 · 单页逐步落地':'推进关键 · 设计主导与资源争取';
-  panel.querySelector('.effort-detail p').textContent=steps[index][1];
+  Array.from(track.children).forEach((b,i)=>{
+   b.classList.toggle('is-selected',i===index);
+   b.setAttribute('aria-pressed',String(i===index));
+  });
+  note.textContent=story.steps[index][1];
  }
- select(initial);
- panel.querySelector('.effort-visual').insertAdjacentHTML('beforeend',"<figure class=\"action-scene action-delivery\" role=\"img\" aria-label=\"为设计争取资源与排期\"><div class=\"action-ground\" aria-hidden=\"true\"></div><img class=\"action-subject\" src=\"assets/web-previews/design-actions/delivery-subject.webp\" alt=\"\" width=\"1254\" height=\"1254\" loading=\"lazy\" decoding=\"async\"><div class=\"action-props\" aria-hidden=\"true\"><span class=\"action-float af-one action-tag\">资源协调</span><span class=\"action-float af-two action-tag\">设计排期</span></div></figure>");
+ story.steps.forEach(([label],i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='effort-step'+(latest&&i===3?' is-pending':'');
+  button.setAttribute('aria-label',label+'，'+(latest&&i>=2?(i===2?'推进中':'待推进'):'已完成'));
+  button.innerHTML='<span class="effort-node" aria-hidden="true"></span><b>'+label+'</b>';
+  button.addEventListener('click',()=>select(i));
+  track.append(button);
+ });
+ select(archive?3:2);
+ if(archive){
+  panel.querySelector('.effort-visual').insertAdjacentHTML('beforeend',`
+    <figure class="action-scene action-delivery" role="img" aria-label="争取改版资源与排期">
+      <div class="action-ground" aria-hidden="true"></div>
+      <img class="action-subject" src="assets/web-previews/design-actions/delivery-subject.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+    </figure>`);
+ }
+ closeDesignCallout();
+ $('.redesign-results').hidden=!archive;
+ $('.edition-collection').hidden=archive;
+ $('.gallery-footer').hidden=!latest;
+ $('#screen-gallery').setAttribute('aria-label',latest?'2026 年方案':'2021 年界面');
+ $('#interface-poster').hidden=true;
+ $('#show-screens').setAttribute('aria-expanded','false');
+ $('#show-screens span').textContent='查看全部 20 个界面';
+ $$('.timeline-entry').forEach(b=>{
+  const active=archive?b.dataset.history==='2017':b.dataset.version===key;
+  b.classList.toggle('selected',active);
+  b.setAttribute('aria-pressed',String(active));
+ });
  window.dispatchEvent(new Event('qidian:story-ready'));
- if(panel._observer)panel._observer.disconnect();
- panel.classList.remove('effort-visible');
- panel._observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){panel.classList.add('effort-visible');panel._observer.disconnect();}},{threshold:.2});panel._observer.observe(panel);
-
- const archive=key==='archive';
- const results=$('.redesign-results');if(results)results.hidden=!archive;
- let sibling=$('.redesign-history').nextElementSibling;
- while(sibling){
-  const newOnly=sibling.matches('.annotation-guide, .gallery-footer, .interface-poster, .design-details');
-  if(sibling!==results)sibling.classList.toggle('history-concealed',archive||(newOnly&&key!=='new'));
-  sibling=sibling.nextElementSibling;
- }
- $('#screen-gallery').setAttribute('aria-label',key==='old'?'2021 年界面':'2026 年方案');
- $$('[data-history],[data-version]').forEach(b=>{const active=archive?b.dataset.history==='2017':b.dataset.version===key;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
-
 }
 
 // Initialize the layered illustration for the default timeline selection.
@@ -324,7 +365,9 @@ renderRedesignStory(version);
   if(!entries.some(e=>e.isIntersecting))return;
   observer.disconnect();
   desktop.removeEventListener('change',observe);
+  window.removeEventListener('qidian:story-ready',observe);
   import('./vendor/remotion-motion.js?v=1216').catch(()=>{});
  },{rootMargin:'250px'});
- function observe(){if(desktop.matches)observer.observe(panel);else observer.disconnect()}
+ function observe(){if(desktop.matches&&panel.dataset.year==='2017')observer.observe(panel);else observer.disconnect()}
+ window.addEventListener('qidian:story-ready',observe);
  desktop.addEventListener('change',observe);observe();})();
