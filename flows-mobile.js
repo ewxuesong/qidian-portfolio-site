@@ -44,7 +44,9 @@
       viewer.querySelector('h3').textContent = map.querySelector('h3').textContent;
       viewer.querySelector('.map-dialog-head span').textContent = map.closest('.chapter').querySelector('.chapter-index span:last-child').textContent;
       const content = map.querySelector('.map-body').cloneNode(true);
-      content.querySelectorAll('.map-result').forEach(item=>item.remove());
+      // The original SVG definitions remain available to the copied artwork.
+      content.querySelectorAll('.map-result, .route-pick, svg defs').forEach(item=>item.remove());
+      content.querySelectorAll('.route-on').forEach(item=>item.classList.remove('route-on'));
       target.replaceChildren(content);
       stages = [...content.querySelectorAll('[data-stage]')];
       step(0);

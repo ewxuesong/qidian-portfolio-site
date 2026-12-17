@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=a9c8ab14baec"></script><link rel="stylesheet" href="reading.css?v=49eaafc78341">
-<link rel="stylesheet" href="flows-mobile.css?v=195faa17d51e">
+<link rel="stylesheet" href="flows-mobile.css?v=572c5b4c116a">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
 <script defer src="reading.js?v=a10963aad3ee"></script>
-<script defer src="flows-mobile.js?v=e242b21e7f8d"></script>
+<script defer src="flows-mobile.js?v=f0aeb77086f4"></script>
 <script defer src="ai-demo.js?v=13276913ae71"></script><link rel="stylesheet" href="asset-workbench.css?v=02a53250827a">
 <link rel="stylesheet" href="chapter-cases.css?v=03e47d53e524">
 <script defer src="asset-workbench.js?v=5403c71a4eaf"></script>
@@ -12,8 +12,8 @@
 <script defer src="labs-view.js?v=45dfbed46512"></script>
 <link rel="stylesheet" href="redesign-view.css?v=4a9a9d8c6d83">
 <script defer src="redesign-view.js?v=7894ef91d1b0"></script>
-<link rel="stylesheet" href="review-flow.css?v=0e4d42b20d8f">
-<script defer src="review-flow.js?v=483fd25e4dba"></script>
+<link rel="stylesheet" href="review-flow.css?v=9203d70f57ef">
+<script defer src="review-flow.js?v=ae66ccd99bb7"></script>
 </head>
 <body><a class="skip" href="#redesign">跳转到项目内容</a><header class="site-header">
   <div class="nav-glass" aria-hidden="true"><div class="reading-progress"></div></div>
@@ -156,43 +156,301 @@
     <h2 id="operations-title">让体验优化排进每个版本</h2>
     <p>设计方案通过评审，仍要争取开发时间。我统筹设计排期、正式提需，协调研发和测试资源，跟进到验证上线。</p>
   </div>
-  <figure class="case-map review-map" aria-labelledby="review-map-title">
+  <figure class="case-map review-map" aria-labelledby="review-map-title" data-frame="static">
     <figcaption class="map-head">
       <h3 id="review-map-title">从反馈到上线</h3>
-      <button class="map-launch" type="button" aria-haspopup="dialog" hidden>专注讲解</button>
+      <div class="route-tools">
+        <button type="button" class="route-play" hidden><i aria-hidden="true"></i><span>播放</span></button>
+        <button class="map-launch" type="button" aria-haspopup="dialog" hidden>专注讲解</button>
+      </div>
     </figcaption>
-    <div class="map-body review-journey">
-      <section class="review-lane" data-stage="统筹与提需" data-note="我把读者、作者和设计团队的反馈整理成需求，分配设计任务、安排排期。方案通过内审和产品确认后，由我正式提需，争取研发和测试资源。">
-        <h4><span>01</span>统筹与提需</h4>
-        <ol class="review-nodes">
-          <li><h5>收集反馈</h5><p>核心读者与作者<br><span class="map-comma">、</span>回音壁、日常走查</p></li>
-          <li class="review-owner"><h5>需求统筹</h5><p>分配设计任务<br><span class="map-comma">，</span>确定设计排期</p></li>
-          <li><h5>产出方案</h5><p>设计师对接需求<br><span class="map-comma">，</span>提出优化方案</p></li>
-          <li><h5>设计内审</h5><p>团队评审方案<br><span class="map-comma">，</span>核对体验细节</p></li>
-          <li><h5>产品确认</h5><p>产品负责人<br>确认优化方案</p></li>
-          <li class="review-owner"><h5>正式提需</h5><p>提交确认的方案<br><span class="map-comma">，</span>协调研发与测试</p></li>
-        </ol>
-      </section>
-      <div class="review-join review-split" aria-hidden="true"><i></i><i></i></div>
-      <section class="review-lane" data-stage="协调排期" data-note="我推动客户端把设计优化纳入统一需求池，每个版本都安排设计需求。Web 有自己的发布节奏，我单独协调研发和测试时间，避免互相等待。">
-        <h4><span>02</span>协调排期</h4>
-        <div class="review-branches">
-          <div><img src="assets/qidian-icons/cellphonefilled.svg" width="24" height="24" alt=""><div><h5>客户端</h5><p>进入统一需求池，每个版本安排设计优化需求。</p></div></div>
-          <div><img src="assets/qidian-icons/PCFilled.svg" width="24" height="24" alt=""><div><h5>Web 等非主线需求</h5><p>独立协调研发与测试排期，不必等待客户端发版。</p></div></div>
+    <div class="map-body route-map">
+      <section class="route-stop" data-stage="收集反馈" data-action="我汇总核心读者、作者和设计师的反馈，沿着实际操作路径复现问题。" data-note="反馈来自核心读者、作者、回音壁和日常走查。我会先回到读者的操作场景，把指向同一个问题的反馈整理到一起。">
+        <div class="route-art" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" aria-hidden="true">
+            <defs>
+              <path id="rv-msg-paper" d="M41 20H93C110 20 118 28 118 45V59C118 75 110 83 93 83H58L37 98Q31 102 31 95V82C19 80 14 72 14 59V45C14 28 23 20 41 20Z"/>
+              <path id="rv-msg-reply" d="M79 57H136C154 57 163 66 163 83V99C163 112 158 119 146 122V136Q146 143 140 139L116 123H79C62 123 53 115 53 98V83C53 66 62 57 79 57Z"/>
+              <linearGradient id="rv-msg-depth" x2=".14" y2="1">
+                <stop stop-color="#fdfafa"/><stop offset=".53" stop-color="#e9e4ed"/><stop offset=".9" stop-color="#b8b0c8"/><stop offset="1" stop-color="#cfc8dc"/>
+              </linearGradient>
+              <radialGradient id="rv-msg-white" cx=".29" cy=".15" r=".92">
+                <stop stop-color="#fff"/><stop offset=".57" stop-color="#fdfafd"/><stop offset=".88" stop-color="#f0ebf4"/><stop offset="1" stop-color="#e4deed"/>
+              </radialGradient>
+              <linearGradient id="rv-msg-pearl" x1=".28" y1="0" x2=".63" y2="1">
+                <stop stop-color="#fff"/><stop offset=".37" stop-color="#f8f5fd"/><stop offset="1" stop-color="#e7e0ef"/>
+              </linearGradient>
+              <linearGradient id="rv-msg-line" x2=".08" y2="1">
+                <stop stop-color="#928aa5"/><stop offset=".23" stop-color="#a59eb9"/><stop offset="1" stop-color="#c4bdd3"/>
+              </linearGradient>
+              <linearGradient id="rv-msg-side" x1="0" x2="1" y1=".36" y2=".67">
+                <stop stop-color="#f7525c"/><stop offset=".14" stop-color="#d53542"/><stop offset=".62" stop-color="#b81b35"/><stop offset=".86" stop-color="#aa1e34"/><stop offset="1" stop-color="#d3243c"/>
+              </linearGradient>
+              <radialGradient id="rv-msg-red" cx=".27" cy=".02" r=".99">
+                <stop stop-color="#ff6970"/><stop offset=".42" stop-color="#f74450"/><stop offset=".8" stop-color="#ee3144"/><stop offset="1" stop-color="#cf2239"/>
+              </radialGradient>
+              <linearGradient id="rv-msg-rim" x1=".28" y1="0" x2=".59" y2=".83">
+                <stop stop-color="#fff" stop-opacity=".58"/><stop offset=".24" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ff9fa1" stop-opacity=".12"/>
+              </linearGradient>
+              <linearGradient id="rv-msg-dot-side" x2=".16" y2="1"><stop stop-color="#ffedee"/><stop offset="1" stop-color="#d9bac4"/></linearGradient>
+              <filter id="rv-msg-soft" x="-45%" y="-45%" width="190%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.2"/></filter>
+              <filter id="rv-msg-edge" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.4"/></filter>
+              <g id="rv-msg-dot">
+                <circle cy="3" r="6.2" fill="#75102c" opacity=".35" filter="url(#rv-msg-edge)"/>
+                <circle cy="1.4" r="6" fill="url(#rv-msg-dot-side)"/>
+                <circle r="6" fill="url(#rv-msg-white)"/>
+              </g>
+              <path id="rv-msg-heart" d="M0-6C-6-13-15-6-10 2Q-7 6 0 11Q7 6 10 2C15-6 6-13 0-6Z"/>
+            </defs>
+            <g class="msg-back">
+              <g transform="rotate(-11 66 54)">
+                <use href="#rv-msg-paper" y="9" fill="#54426f" opacity=".18" filter="url(#rv-msg-soft)"/>
+                <use href="#rv-msg-paper" y="5" fill="url(#rv-msg-depth)"/>
+                <use href="#rv-msg-paper" fill="url(#rv-msg-white)" stroke="url(#rv-msg-pearl)" stroke-width="1.6"/>
+                <path d="M18 46Q18 24 40 24H91" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" filter="url(#rv-msg-edge)"/>
+                <rect x="33" y="38" width="65" height="8" rx="4" fill="url(#rv-msg-line)"/>
+                <rect x="33" y="55" width="40" height="8" rx="4" fill="url(#rv-msg-line)" opacity=".78"/>
+              </g>
+            </g>
+            <g class="msg-front">
+              <g transform="rotate(8 108 92)">
+                <use href="#rv-msg-reply" x="-1" y="8" fill="#78243f" opacity=".2" filter="url(#rv-msg-soft)"/>
+                <use href="#rv-msg-reply" x=".8" y="5" fill="url(#rv-msg-side)"/>
+                <use href="#rv-msg-reply" fill="url(#rv-msg-red)" stroke="url(#rv-msg-rim)" stroke-width="1.5"/>
+                <path d="M57 88Q56 60 80 60H132Q148 60 154 67L143 64Q137 62 126 62H81Q62 62 57 88Z" fill="#ffcbc5" opacity=".59" filter="url(#rv-msg-edge)"/>
+                <path d="M59 105Q65 118 83 118L114 120H83Q63 120 59 105Z" fill="#ff8c88" opacity=".4" filter="url(#rv-msg-edge)"/>
+                <g class="msg-dot"><use href="#rv-msg-dot" x="85" y="89"/></g>
+                <g class="msg-dot"><use href="#rv-msg-dot" x="108" y="89"/></g>
+                <g class="msg-dot"><use href="#rv-msg-dot" x="131" y="89"/></g>
+              </g>
+            </g>
+            <g class="msg-love">
+              <g transform="translate(138 33) rotate(13)">
+                <circle cy="6" r="19" fill="#6f456d" opacity=".17" filter="url(#rv-msg-soft)"/>
+                <circle cy="3" r="19" fill="url(#rv-msg-depth)"/>
+                <circle r="19" fill="url(#rv-msg-white)" stroke="url(#rv-msg-pearl)" stroke-width="1.3"/>
+                <use href="#rv-msg-heart" y=".5" fill="url(#rv-msg-side)"/>
+                <use href="#rv-msg-heart" y="-1" fill="url(#rv-msg-red)" stroke="url(#rv-msg-rim)"/>
+              </g>
+            </g>
+          </svg>
         </div>
+        <h4><span>01</span>收集反馈</h4>
+        <p>读者与作者反馈<br>回音壁、日常走查</p>
       </section>
-      <div class="review-join review-merge" aria-hidden="true"><i></i><i></i></div>
-      <section class="review-lane" data-stage="验证与上线" data-note="两条路径共用同一套验证流程。我先核对界面和交互，再请测评团按读者原来的操作路径试用，确认当初反馈的问题是否解决。">
-        <h4><span>03</span>验证与上线</h4>
-        <ol class="review-nodes">
-          <li><h5>研发与测试</h5><p>实现方案，完成功能测试</p></li>
-          <li><h5>设计走查</h5><p>核对界面还原和操作反馈</p></li>
-          <li><h5>测评团体验</h5><p>按实际使用场景验证改动</p></li>
-          <li><h5>正式上线</h5><p>随客户端版本或 Web 独立发布</p></li>
-        </ol>
+      <div class="route-link route-forward" aria-hidden="true"><svg viewBox="0 0 100 160" preserveAspectRatio="none" fill="none"><path class="route-line" pathLength="100" d="M1 80H96"/><path class="route-trace" pathLength="100" d="M1 80H96"/><path class="route-tip" d="M84 76L96 80L84 84"/></svg></div>
+      <section class="route-stop" data-stage="统筹与提需" data-action="我分配设计任务、确定排期。方案经内审和产品负责人确认后，由我正式提需。" data-note="我把零散的反馈整理成需求，安排设计师和排期。设计师提出方案后，先由团队内审，再请产品负责人确认。最后由我正式提需，争取研发和测试时间。">
+        <div class="route-art" aria-hidden="true">
+          <div class="route-planning">
+            <img src="assets/web-previews/design-actions/delivery-subject.webp" alt="" width="840" height="840" loading="lazy" decoding="async">
+            <i class="route-approval"></i>
+          </div>
+        </div>
+        <h4><span>02</span>统筹与提需</h4>
+        <p>安排设计、产出方案<br>内审和产品确认后提需</p>
+      </section>
+      <div class="route-link route-diverge" aria-hidden="true"><svg viewBox="0 0 100 160" preserveAspectRatio="none" fill="none"><path class="route-line" pathLength="100" d="M1 80H18Q43 80 43 63V57Q43 40 68 40H96"/><path class="route-line" pathLength="100" d="M1 80H18Q43 80 43 97V103Q43 120 68 120H96"/><path class="route-trace" pathLength="100" d="M1 80H18Q43 80 43 63V57Q43 40 68 40H96"/><path class="route-trace" pathLength="100" d="M1 80H18Q43 80 43 97V103Q43 120 68 120H96"/><path class="route-tip" d="M84 36L96 40L84 44"/><path class="route-tip" d="M84 116L96 120L84 124"/></svg></div>
+      <section class="route-stop route-platforms" data-stage="分端排期" data-action="我协调研发和测试资源，让客户端每版都安排体验优化，为 Web 单独争取排期。" data-note="方案通过评审后，还得争取研发和测试时间。我推动客户端把设计优化纳入统一需求池，每个版本都安排体验优化。Web 单独排期，不必等待客户端发版。">
+        <div class="route-art route-options">
+          <div class="route-option">
+            <span class="route-device" aria-hidden="true"></span>
+            <div><strong>客户端</strong><span>统一需求池</span></div>
+          </div>
+          <div class="route-option">
+            <span class="route-device" aria-hidden="true"></span>
+            <div><strong>Web</strong><span>独立排期</span></div>
+          </div>
+        </div>
+        <h4><span>03</span>分端排期</h4>
+        <p>协调研发和测试资源<br>按平台安排交付时间</p>
+      </section>
+      <div class="route-link route-converge" aria-hidden="true"><svg viewBox="0 0 100 160" preserveAspectRatio="none" fill="none"><path class="route-line" pathLength="100" d="M1 40H27Q55 40 55 57V63Q55 80 82 80H96"/><path class="route-line" pathLength="100" d="M1 120H27Q55 120 55 103V97Q55 80 82 80H96"/><path class="route-trace" pathLength="100" d="M1 40H27Q55 40 55 57V63Q55 80 82 80H96"/><path class="route-trace" pathLength="100" d="M1 120H27Q55 120 55 103V97Q55 80 82 80H96"/><path class="route-tip" d="M84 76L96 80L84 84"/></svg></div>
+      <section class="route-stop" data-stage="走查验证" data-action="我对照设计稿核查界面和交互，再请测评团按原路径试用，确认问题是否解决。" data-note="两条排期路径共用一套验证流程。研发实现、测试通过后，我核对界面还原和交互反馈，再让测评团按原来的场景试用，确认改动解决了最初的问题。">
+        <div class="route-art" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="rv-audit-edge" x1="0" y1=".15" x2=".25" y2="1">
+                <stop stop-color="#ede9f4"/><stop offset=".42" stop-color="#c7c0d8"/><stop offset=".93" stop-color="#aca4c3"/><stop offset="1" stop-color="#c8c1d7"/>
+              </linearGradient>
+              <radialGradient id="rv-audit-paper" cx=".21" cy=".14" r="1.02">
+                <stop stop-color="#fff"/><stop offset=".57" stop-color="#fdfbfc"/><stop offset="1" stop-color="#e9e4f0"/>
+              </radialGradient>
+              <linearGradient id="rv-audit-bevel" x1=".15" y1="0" x2=".7" y2="1">
+                <stop stop-color="#fff"/><stop offset=".48" stop-color="#f9f6ff"/><stop offset="1" stop-color="#d8d2e5"/>
+              </linearGradient>
+              <linearGradient id="rv-audit-ink" x1=".25" y1=".1" x2=".58" y2=".94">
+                <stop stop-color="#a39ab9"/><stop offset=".28" stop-color="#b4adc6"/><stop offset="1" stop-color="#c5bfd4"/>
+              </linearGradient>
+              <linearGradient id="rv-audit-clip" x1=".1" y1="0" x2=".24" y2="1">
+                <stop stop-color="#aca5d5"/><stop offset=".25" stop-color="#827bab"/><stop offset=".63" stop-color="#5d5888"/><stop offset="1" stop-color="#423e70"/>
+              </linearGradient>
+              <linearGradient id="rv-audit-red" x1=".15" y1="0" x2=".6" y2="1">
+                <stop stop-color="#ff747a"/><stop offset=".35" stop-color="#fa4755"/><stop offset="1" stop-color="#dc223a"/>
+              </linearGradient>
+              <linearGradient id="rv-audit-rim" x1=".25" y1="0" x2=".67" y2="1">
+                <stop stop-color="#a198da"/><stop offset=".18" stop-color="#8076bf"/><stop offset=".48" stop-color="#565294"/><stop offset=".85" stop-color="#423c75"/><stop offset="1" stop-color="#625b9d"/>
+              </linearGradient>
+              <radialGradient id="rv-audit-glass" cx=".5" cy=".45" r=".57">
+                <stop stop-color="#f3fcff" stop-opacity=".2"/><stop offset=".72" stop-color="#c6dbff" stop-opacity=".37"/><stop offset=".91" stop-color="#b9c1f4" stop-opacity=".61"/><stop offset="1" stop-color="#8e97d6" stop-opacity=".7"/>
+              </radialGradient>
+              <linearGradient id="rv-audit-grip" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#4e477a"/><stop offset=".16" stop-color="#8077b7"/><stop offset=".32" stop-color="#6862a3"/><stop offset=".72" stop-color="#403a73"/><stop offset="1" stop-color="#28264d"/>
+              </linearGradient>
+              <filter id="rv-audit-soft" x="-60%" y="-60%" width="220%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+              <filter id="rv-audit-near" x="-50%" y="-55%" width="200%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.4"/></filter>
+              <path id="rv-audit-mark" d="M0 1 5.5 6.5 16-5"/>
+              <g id="rv-audit-check" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#rv-audit-mark" y="3" stroke="#a72b47" stroke-width="6" opacity=".19" filter="url(#rv-audit-near)"/>
+                <use href="#rv-audit-mark" y="1.5" stroke="#bb1d38" stroke-width="5.8"/>
+                <use href="#rv-audit-mark" stroke="url(#rv-audit-red)" stroke-width="6"/>
+                <use href="#rv-audit-mark" y="-1" stroke="#ffbbba" stroke-width="1" opacity=".56"/>
+              </g>
+            </defs>
+            <g class="audit-sheet">
+              <g transform="rotate(-10 76 76)">
+                <rect x="29" y="26" width="97" height="114" rx="17" fill="#463954" opacity=".19" filter="url(#rv-audit-soft)"/>
+                <rect x="29" y="21" width="98" height="115" rx="17" fill="url(#rv-audit-edge)"/>
+                <rect x="27" y="16" width="98" height="115" rx="17" fill="url(#rv-audit-paper)" stroke="url(#rv-audit-bevel)" stroke-width="2"/>
+                <path d="M31 52V35Q31 20 46 20H105" stroke="white" stroke-width="4" fill="none" filter="url(#rv-audit-near)"/>
+                <rect x="52" y="15" width="48" height="18" rx="7" fill="#3a325c" opacity=".23" filter="url(#rv-audit-soft)"/>
+                <rect x="52" y="13" width="48" height="18" rx="7" fill="#393661"/>
+                <rect x="51" y="10" width="48" height="18" rx="7" fill="url(#rv-audit-clip)"/>
+                <path d="M55 16Q56 12 61 12H90" fill="none" stroke="#d1c9f7" stroke-width="1.5" stroke-linecap="round" opacity=".74"/>
+                <rect x="64" y="17" width="22" height="4.5" rx="2.25" fill="#3b3760" stroke="#9b93c2" stroke-width=".8"/>
+                <g fill="url(#rv-audit-ink)">
+                  <rect x="70" y="46" width="40" height="7.5" rx="3.75"/>
+                  <rect x="70" y="73" width="34" height="7.5" rx="3.75"/>
+                  <rect x="70" y="100" width="40" height="7.5" rx="3.75"/>
+                </g>
+                <g class="audit-tick"><use href="#rv-audit-check" x="43" y="48"/></g>
+                <g class="audit-tick"><use href="#rv-audit-check" x="43" y="75"/></g>
+                <g class="audit-tick"><use href="#rv-audit-check" x="43" y="102"/></g>
+              </g>
+            </g>
+            <g class="audit-lens">
+              <g fill="none" stroke="#352955" opacity=".23" filter="url(#rv-audit-soft)">
+                <circle cx="109" cy="92" r="31" stroke-width="10"/>
+                <path d="m133 114 24 26" stroke-width="16" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(110 84) rotate(45)">
+                <rect x="31" y="-5.5" width="18" height="11" rx="4" fill="url(#rv-audit-edge)"/>
+                <rect x="40" y="-9.5" width="41" height="19" rx="9.5" fill="url(#rv-audit-grip)"/>
+                <path d="M46-5Q48-6 52-6H72" fill="none" stroke="#d0c6ff" stroke-width="2.4" opacity=".6" stroke-linecap="round" filter="url(#rv-audit-near)"/>
+              </g>
+              <circle cx="110" cy="84" r="28.5" fill="url(#rv-audit-glass)"/>
+              <circle cx="110" cy="87" r="31" fill="none" stroke="#302c5d" stroke-width="8.5"/>
+              <circle cx="110" cy="84" r="31" fill="none" stroke="url(#rv-audit-rim)" stroke-width="8.5"/>
+              <circle cx="110" cy="84" r="26.1" fill="none" stroke="#eeeaff" stroke-width="1.6" opacity=".82"/>
+              <path d="M77 82A33.2 33.2 0 0 1 126 55" fill="none" stroke="#ded9ff" stroke-width="1.65" stroke-linecap="round" opacity=".75"/>
+              <path d="M90 78A21 21 0 0 1 107 63" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".91"/>
+              <path d="M127 91Q124 98 119 100" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            </g>
+          </svg>
+        </div>
+        <h4><span>04</span>走查验证</h4>
+        <p>研发与测试完成后<br>设计走查、测评团体验</p>
+      </section>
+      <div class="route-link route-forward" aria-hidden="true"><svg viewBox="0 0 100 160" preserveAspectRatio="none" fill="none"><path class="route-line" pathLength="100" d="M1 80H96"/><path class="route-trace" pathLength="100" d="M1 80H96"/><path class="route-tip" d="M84 76L96 80L84 84"/></svg></div>
+      <section class="route-stop" data-stage="正式上线" data-action="我跟进两端按各自节奏上线，再把读者的新反馈带回下一轮走查。" data-note="验证通过后，客户端的优化随版本上线，Web 可以独立发布。我继续收集读者反馈，把新发现的问题带回下一轮走查。">
+        <div class="route-art" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="rv-lift-hull" x2="1" y2=".08">
+                <stop stop-color="#d6cfe3"/><stop offset=".1" stop-color="#faf7fc"/><stop offset=".33" stop-color="#fffefd"/><stop offset=".56" stop-color="#fbf7fa"/><stop offset=".8" stop-color="#e7deea"/><stop offset=".95" stop-color="#b9adc6"/><stop offset="1" stop-color="#cfc4d6"/>
+              </linearGradient>
+              <radialGradient id="rv-lift-cap" cx=".28" cy=".23" r=".83">
+                <stop stop-color="#ff8884"/><stop offset=".36" stop-color="#ff555f"/><stop offset=".68" stop-color="#ef384b"/><stop offset=".94" stop-color="#c82539"/><stop offset="1" stop-color="#b72240"/>
+              </radialGradient>
+              <linearGradient id="rv-lift-fin" x2="1" y2=".3">
+                <stop stop-color="#ffb4a8"/><stop offset=".14" stop-color="#ff6569"/><stop offset=".47" stop-color="#f4384a"/><stop offset=".84" stop-color="#cc233d"/><stop offset="1" stop-color="#941e39"/>
+              </linearGradient>
+              <linearGradient id="rv-lift-nozzle" x2="1" y2="0">
+                <stop stop-color="#645575"/><stop offset=".26" stop-color="#a597b7"/><stop offset=".62" stop-color="#726789"/><stop offset="1" stop-color="#433654"/>
+              </linearGradient>
+              <linearGradient id="rv-lift-rim" x1=".16" y1=".12" x2=".8" y2=".9">
+                <stop stop-color="#fff"/><stop offset=".22" stop-color="#f7f3ff"/><stop offset=".63" stop-color="#c9c3d8"/><stop offset="1" stop-color="#a69cb9"/>
+              </linearGradient>
+              <radialGradient id="rv-lift-glass" cx=".28" cy=".16" r=".89">
+                <stop stop-color="#a89bff"/><stop offset=".36" stop-color="#6865b3"/><stop offset=".77" stop-color="#302e61"/><stop offset=".93" stop-color="#292949"/><stop offset="1" stop-color="#565484"/>
+              </radialGradient>
+              <linearGradient id="rv-lift-fire" x1=".4" y1="0" x2=".57" y2="1">
+                <stop stop-color="#ff7431"/><stop offset=".48" stop-color="#ffac3b"/><stop offset="1" stop-color="#ffd87f"/>
+              </linearGradient>
+              <radialGradient id="rv-lift-mist" cx=".38" cy=".22" r=".84">
+                <stop stop-color="#fff"/><stop offset=".58" stop-color="#f6f3fb"/><stop offset="1" stop-color="#d7d0e8"/>
+              </radialGradient>
+              <filter id="rv-lift-soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.2"/></filter>
+              <filter id="rv-lift-glint" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.15"/></filter>
+              <path id="rv-lift-body" d="M-5-68Q0-72 5-68C24-50 32-28 30-3Q29 18 20 34Q18 38 13 39Q0 42-13 39Q-18 38-20 34Q-29 18-30-3C-32-28-24-50-5-68Z"/>
+              <path id="rv-lift-star" d="M0-9C1-3 2-1 8 0C2 1 1 3 0 9C-1 3-2 1-8 0C-2-1-1-3 0-9Z"/>
+            </defs>
+            <g class="lift-cloud">
+              <path d="M16 140Q11 127 26 123Q28 109 43 113Q51 105 58 116Q72 116 74 128Q84 128 86 137Q87 148 70 148H29Q18 147 16 140Z" fill="#9987bf" opacity=".22" filter="url(#rv-lift-soft)"/>
+              <circle cx="58" cy="125" r="16" fill="url(#rv-lift-mist)"/>
+              <circle cx="39" cy="129" r="18" fill="url(#rv-lift-mist)"/>
+              <circle cx="24" cy="135" r="12" fill="url(#rv-lift-mist)"/>
+              <circle cx="74" cy="137" r="10" fill="url(#rv-lift-mist)"/>
+              <ellipse cx="52" cy="139" rx="19" ry="12" fill="url(#rv-lift-mist)"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke-width="3">
+              <path d="M32 93L45 76M42 99L49 90M98 137L108 124" stroke="#c2b9e0" opacity=".7"/>
+              <path d="M94 127L105 112M25 86L30 79" stroke="#f5a2a7" opacity=".68"/>
+            </g>
+            <g class="lift-spark">
+              <use href="#rv-lift-star" x="48" y="38" fill="#ffb743"/>
+              <use href="#rv-lift-star" x="151" y="89" fill="#ef5264"/>
+              <circle cx="64" cy="19" r="2.5" fill="#c2b4ea"/>
+              <circle cx="149" cy="103" r="2.1" fill="#f5ae42"/>
+            </g>
+            <g class="lift-ship">
+              <g transform="translate(100 66) rotate(36)">
+                <g class="lift-flame">
+                  <path d="M-14 48Q-15 65-3 84Q0 89 3 84Q15 65 14 48Z" fill="url(#rv-lift-fire)"/>
+                  <path d="M-8 49Q-8 62 0 75Q8 62 8 49Z" fill="#fff1ac"/>
+                  <path d="M-4 50L0 66L4 50Z" fill="#fff9da"/>
+                </g>
+                <path d="M-14 32L-18 47Q-19 52-14 53Q0 56 14 53Q19 52 18 47L14 32Z" fill="url(#rv-lift-nozzle)"/>
+                <path d="M-17 49Q0 53 17 49" stroke="#d8c7e0" stroke-opacity=".63" stroke-width="2" fill="none"/>
+                <use href="#rv-lift-body" x="4" y="5" fill="#553562" opacity=".22" filter="url(#rv-lift-soft)"/>
+                <path d="M-24-4C-46 6-49 28-45 45Q-44 50-40 46Q-28 33-16 34Z" fill="url(#rv-lift-fin)"/>
+                <path d="M23-4C45 5 49 29 44 45Q43 50 39 46Q28 33 15 34Z" fill="url(#rv-lift-fin)"/>
+                <path d="M29 2Q47 19 41 41Q29 30 19 30Z" fill="#9f1935" opacity=".66"/>
+                <use href="#rv-lift-body" fill="url(#rv-lift-hull)" stroke="#ae95b2" stroke-width=".65" stroke-opacity=".42"/>
+                <path d="M-24-39Q0-31 24-39L25-36Q0-27-25-36Z" fill="#9e7e93" opacity=".24"/>
+                <path d="M-24-39Q-19-54-5-68Q0-72 5-68Q19-54 24-39Q0-30-24-39Z" fill="url(#rv-lift-cap)"/>
+                <path d="M-18-43Q-13-57-3-65" fill="none" stroke="#ffdbce" stroke-width="3.6" stroke-linecap="round" opacity=".62" filter="url(#rv-lift-glint)"/>
+                <path d="M-23 26Q0 34 23 26L20 34Q18 38 13 39Q0 42-13 39Q-18 38-20 34Z" fill="url(#rv-lift-fin)"/>
+                <path d="M-22 28Q-9 32 7 31" fill="none" stroke="#ff9395" stroke-width="1.2"/>
+                <g transform="translate(-3 -8)">
+                  <circle cx="1.5" cy="3" r="18.5" fill="#675576" opacity=".29" filter="url(#rv-lift-glint)"/>
+                  <circle cy="1.8" r="18.5" fill="#988ca9"/>
+                  <circle r="18.5" fill="url(#rv-lift-rim)" stroke="#f9f6ff" stroke-width="1"/>
+                  <circle r="14.4" fill="#48415f"/>
+                  <circle cy=".7" r="13.5" fill="url(#rv-lift-glass)"/>
+                  <ellipse cx="-5" cy="-6.5" rx="5.4" ry="2.8" fill="#fcfaff" transform="rotate(-25 -5 -6.5)" opacity=".86"/>
+                  <circle cx="3.4" cy="-8" r="1.8" fill="#fff" opacity=".82"/>
+                  <path d="M1 11Q8 10 10 4" stroke="#b0abe3" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".69"/>
+                </g>
+                <path d="M-4 17Q0 13 4 18Q10 32 4 48Q0 53-4 48Q-10 32-4 17Z" fill="#832139" opacity=".22" filter="url(#rv-lift-soft)"/>
+                <path d="M-7 19Q-4 11-1 19C3 27 2 43-2 49Q-4 53-7 49C-11 43-12 27-7 19Z" fill="url(#rv-lift-fin)"/>
+                <path d="M-7 23Q-9 32-7 40" fill="none" stroke="#ffc0b9" stroke-width="1.35" stroke-linecap="round" opacity=".7"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h4><span>05</span>正式上线</h4>
+        <p>客户端随版本上线<br>Web 独立发布</p>
       </section>
     </div>
-    <div class="review-key"><b>我负责</b><span>资源争取、内部需求统筹、设计排期、正式提需</span><small>协作团队　产品 · 研发 · 测试</small></div>
+    <div class="route-caption">
+      <strong>我的职责</strong>
+      <p>我统筹需求和设计排期，正式提需后争取研发与测试资源，跟进走查和上线。</p>
+      <div class="route-dial" role="group" aria-label="选择流程阶段" hidden>
+        <button type="button" aria-label="上一个流程阶段"></button>
+        <span></span>
+        <button type="button" aria-label="下一个流程阶段"></button>
+      </div>
+    </div>
   </figure>
 </section>
 <section id="assets" class="chapter wrap"><div class="section-heading"><div class="chapter-index"><span class="chapter-number">04</span><span>素材治理</span></div><h2>一个箭头，三十多个文件</h2><p>我从一枚箭头开始，清理重复文件，<br>统一图标画法，再推动低频素材按需下载。</p></div><div class="asset-story"><div class="asset-problem"><div class="problem-numbers"><div><strong>4–5<span>种</span></strong><p>同类箭头样式</p></div><div><strong>30<span>+</span></strong><p>箭头素材文件</p></div></div><div class="legacy-icons" id="legacy-icons"></div><p class="asset-caption">整理前 · 来自历史版本的真实素材</p></div><div class="asset-solution"><div class="solution-head"><h3>统一常用图标的<br>线宽、轮廓与重心</h3><span>整理后</span></div><div class="unified-icons" id="unified-icons"></div><p class="asset-caption">统一的图标语言与可复用资源</p></div></div><details class="case-more asset-background"><summary>查看当年的走查难点与下载限制<img src="assets/qidian-icons/arrowDownOutlined.svg" alt="" width="18" height="18"></summary><section class="asset-context" aria-labelledby="asset-context-title">

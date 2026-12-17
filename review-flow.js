@@ -90,3 +90,105 @@
   new MutationObserver(()=>{if(play.hidden!==reduced())show(0,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   show(0,reduced());
 })();
+
+// A single pass follows a piece of feedback. The visible diagram never
+// depends on playback; choosing a stop holds it for discussion.
+(() => {
+  const figure = document.querySelector('#operations .review-map');
+  if (!figure) return;
+  const stops = [...figure.querySelectorAll('.route-stop')];
+  const play = figure.querySelector('.route-play');
+  const group = figure.querySelector('.route-dial');
+  const [prev,next] = group.querySelectorAll('button');
+  const count = group.querySelector('span');
+  const detail = figure.querySelector('.route-caption p');
+  const overview = detail.textContent;
+  const chapter = figure.querySelector('.route-map');
+  const staticPage = new URLSearchParams(location.search).get('motion') === 'static';
+  let visible = false, mode = 'idle', index = -1;
+  const frozen = () => document.hidden || !visible || !!document.querySelector('dialog[open]');
+  const noMotion = () => reduced() || staticPage;
+  chapter.classList.toggle('route-static',staticPage);
+  const entries = stops.map((stop,i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'route-pick';
+    btn.setAttribute('aria-label','讲解'+stop.dataset.stage);
+    btn.addEventListener('click',()=>{
+      if(mode==='manual' && index===i)select(-1,'end');
+      else select(i,'manual');
+    });
+    stop.append(btn);
+    return btn;
+  });
+  function update(){
+    const playing = mode==='running';
+    const last = index===stops.length-1;
+    const label = playing?'暂停':mode==='end'||(mode==='manual'&&last)?'重播':mode==='paused'||mode==='manual'?'继续':'播放';
+    figure.dataset.frame = playing||mode==='paused'?'running':mode;
+    figure.toggleAttribute('data-hold', frozen()||mode==='paused');
+    play.hidden = noMotion();
+    play.dataset.mode = playing?'pause':label==='重播'?'replay':'play';
+    play.setAttribute('aria-label',label+'流程动画');
+    play.querySelector('span').textContent = label;
+    group.hidden = false;
+    count.textContent = (index<0?'全程':(index+1)+' / '+stops.length);
+    prev.disabled = index<=0;
+    next.disabled = last;
+  }
+  function select(i,state){
+    index = Math.max(-1,Math.min(i,stops.length-1));
+    mode = state;
+    stops.forEach((stop,n)=>{
+      const current = index===n;
+      stop.classList.toggle('route-on',current);
+      entries[n].setAttribute('aria-pressed',String(current));
+    });
+    detail.setAttribute('aria-live',mode==='manual'?'polite':'off');
+    detail.textContent = index<0 ? overview : stops[index].dataset.action;
+    update();
+  }
+  function toggle(){
+    if(noMotion())return;
+    if(mode==='running'||mode==='paused'){
+      mode = mode==='running'?'paused':'running';
+      update();
+    }else{
+      select(index<0||index===stops.length-1?0:index+1,'running');
+    }
+  }
+  function sync(){
+    if(noMotion()){
+      if(mode!=='manual'&&mode!=='static')select(-1,'static');
+      else update();
+    }else if(!frozen() && (mode==='idle'||mode==='static')){
+      select(0,'running');
+    }else update();
+  }
+  chapter.addEventListener('animationend',event=>{
+    if(event.animationName!=='rv-hold'||event.target.closest('.route-stop')!==stops[index]||mode!=='running')return;
+    if(index===stops.length-1)select(-1,'end');
+    else select(index+1,'running');
+  });
+  play.addEventListener('click',toggle);
+  prev.addEventListener('click',()=>select(index-1,'manual'));
+  next.addEventListener('click',()=>select(index+1,'manual'));
+  figure.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('.map-launch'))return;
+    const where = {ArrowLeft:Math.max(0,index-1),ArrowRight:index+1,Home:0,End:stops.length-1};
+    if(e.key==='r'&&!noMotion()){e.preventDefault();select(0,'running');return}
+    if(!Object.hasOwn(where,e.key))return;
+    e.preventDefault();
+    select(where[e.key],'manual');
+    if(e.target.matches('.route-pick'))entries[index].focus({preventScroll:true});
+  });
+  new IntersectionObserver(([item])=>{
+    visible=item.isIntersecting&&item.intersectionRatio>=.35;
+    sync();
+  },{threshold:[0,.35]}).observe(figure);
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('mapfocus',sync);
+  document.addEventListener('toggle',e=>{if(e.target.tagName==='DIALOG')sync()},true);
+  select(-1,'idle');
+})();
