@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fffb33cbf5a2"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=df113900ee46"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=8fa62cf36049"></script><link rel="stylesheet" href="reading.css?v=841879de59cc">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fffb33cbf5a2"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=df113900ee46"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=8fa62cf36049"></script><link rel="stylesheet" href="reading.css?v=211367b05bc9">
 <link rel="stylesheet" href="flows-mobile.css?v=572c5b4c116a">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
 <script defer src="reading.js?v=a10963aad3ee"></script>
@@ -71,136 +71,133 @@
     </div>
   </div>
 </section>
-<section id="overview" class="case-intro wrap" aria-label="项目概览">
-  <div class="intro-summary"><h2>我在项目中的职责</h2>
-  <p>我负责界面改版、视觉风格制定和设计审核。从按钮中文字的对齐，到双端版本同步，我都和产品、研发、测试一起跟进。</p>
-  <div class="scope"><a href="#redesign">设计改版</a><a href="#standards">风格规范</a><a href="#operations">审核落地</a></div></div>
-  <figure class="overview-illustration" role="img" aria-label="界面设计画板、配色色卡和选中的按钮">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" aria-hidden="true">
+<section id="overview" class="case-intro wrap" aria-labelledby="role-title">
+  <div class="intro-summary">
+    <h2 id="role-title">我在项目中的职责</h2>
+    <a href="#redesign" class="role-link role-redesign">
+      <strong>设计改版</strong><span>推动三轮改版，根据读者反馈调整书架布局和续读入口。</span>
+    </a>
+    <a href="#standards" class="role-link role-standards">
+      <strong>风格规范</strong><span>主导制定《起点设计规范》，统一组件样式和交互规则。</span>
+    </a>
+    <a href="#operations" class="role-link role-review">
+      <strong>审核落地</strong><span>组织设计评审和走查，争取研发和测试资源，跟进上线。</span>
+    </a>
+  </div>
+  <figure class="role-art" role="img" aria-label="起点读书设计规范手册、书架按钮设计稿与审核标记的示意插画">
+    <svg viewBox="0 0 500 310" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <filter id="qd-role-blur" x="-45%" y="-55%" width="200%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.5"/></filter>
-        <filter id="qd-role-glow" x="-45%" y="-55%" width="200%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
-        <linearGradient id="qd-role-depth" x1="0" y1=".25" x2=".95" y2=".75">
-          <stop stop-color="#f2edf6"/><stop offset=".18" stop-color="#cdc3dc"/><stop offset=".52" stop-color="#bcb4cf"/><stop offset=".91" stop-color="#d8d1e5"/><stop offset="1" stop-color="#a79fbf"/>
+        <linearGradient id="role-cloth" x1="0" y1="0" x2=".9" y2="1">
+          <stop stop-color="#ff6861"/><stop offset=".45" stop-color="#ed3443"/><stop offset="1" stop-color="#b60b2c"/>
         </linearGradient>
-        <radialGradient id="qd-role-paper" cx=".24" cy=".12" r=".97">
-          <stop stop-color="#fff"/><stop offset=".61" stop-color="#fffcfd"/><stop offset=".89" stop-color="#f1ebf5"/><stop offset="1" stop-color="#e7e1ef"/>
-        </radialGradient>
-        <linearGradient id="qd-role-rim" x1=".23" y1="0" x2=".7" y2="1">
-          <stop stop-color="#fff"/><stop offset=".48" stop-color="#faf7fc"/><stop offset="1" stop-color="#d6cfe3"/>
+        <linearGradient id="role-spine">
+          <stop stop-color="#9d1227"/><stop offset=".15" stop-color="#d92b3b"/><stop offset=".42" stop-color="#ff9994"/>
+          <stop offset=".66" stop-color="#ed3442"/><stop offset=".81" stop-color="#a31b30"/><stop offset="1" stop-color="#ff7471"/>
         </linearGradient>
-        <linearGradient id="qd-role-sky" x1=".28" y1="0" x2=".62" y2="1">
-          <stop stop-color="#ec4a61"/><stop offset=".35" stop-color="#ff8e7c"/><stop offset=".6" stop-color="#ffd9a3"/><stop offset="1" stop-color="#fc96a0"/>
+        <linearGradient id="role-edges" x2="0" y2="1">
+          <stop stop-color="#c6a4ac"/><stop offset=".55" stop-color="#fff7ed"/><stop offset="1" stop-color="#d6c1bd"/>
         </linearGradient>
-        <linearGradient id="qd-role-hills" x1=".3" y1=".1" x2=".55" y2=".95">
-          <stop stop-color="#c26489"/><stop offset=".5" stop-color="#955984"/><stop offset="1" stop-color="#594678"/>
+        <linearGradient id="role-paper" x1=".2" y1="0" x2=".8" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#f7f7ff"/>
         </linearGradient>
-        <linearGradient id="qd-role-far" x2=".2" y2="1">
-          <stop stop-color="#e77f87"/><stop offset="1" stop-color="#ffb49d"/>
+        <linearGradient id="role-gloss" x2=".5" y2="1">
+          <stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/>
         </linearGradient>
-        <linearGradient id="qd-role-grey" x2=".05" y2="1">
-          <stop stop-color="#a59cba"/><stop offset=".3" stop-color="#b7afc9"/><stop offset="1" stop-color="#d3cde1"/>
+        <linearGradient id="role-indicator" x1=".12" y1="0" x2=".85" y2="1">
+          <stop stop-color="#b4abff"/><stop offset=".4" stop-color="#6353bf"/><stop offset="1" stop-color="#302555"/>
         </linearGradient>
-        <radialGradient id="qd-role-red" cx=".29" cy="0" r="1">
-          <stop stop-color="#ff7876"/><stop offset=".47" stop-color="#ff4a58"/><stop offset=".8" stop-color="#ef3143"/><stop offset="1" stop-color="#ce1d36"/>
-        </radialGradient>
-        <linearGradient id="qd-role-plum" x1=".16" y1="0" x2=".82" y2="1">
-          <stop stop-color="#b9acfa"/><stop offset=".22" stop-color="#867bce"/><stop offset=".56" stop-color="#594f9d"/><stop offset=".9" stop-color="#393667"/><stop offset="1" stop-color="#5e538e"/>
-        </linearGradient>
-        <linearGradient id="qd-role-violet" x1=".06" y1=".3" x2=".81" y2=".61">
-          <stop stop-color="#4e4974"/><stop offset=".35" stop-color="#2a294d"/><stop offset=".7" stop-color="#463469"/><stop offset="1" stop-color="#282748"/>
-        </linearGradient>
-        <linearGradient id="qd-role-flare" x1=".1" y1=".08" x2=".5" y2=".9">
-          <stop stop-color="#e0d3ff"/><stop offset=".54" stop-color="#8d80c9"/><stop offset="1" stop-color="#5e528d"/>
-        </linearGradient>
-        <rect id="qd-role-frame" x="53" y="29" width="214" height="142" rx="23"/>
+        <filter id="role-shadow" x="-50%" y="-50%" width="200%" height="230%" color-interpolation-filters="sRGB">
+          <feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#35234b" flood-opacity=".16"/>
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#282049" flood-opacity=".1"/>
+        </filter>
+        <filter id="role-short" x="-60%" y="-60%" width="230%" height="240%" color-interpolation-filters="sRGB">
+          <feDropShadow dx="1" dy="5" stdDeviation="4" flood-color="#291f4e" flood-opacity=".22"/>
+        </filter>
+        <clipPath id="role-crop"><rect width="192" height="237" rx="8"/></clipPath>
+        <clipPath id="role-cover"><rect x="20" y="20" width="49" height="66" rx="5"/></clipPath>
+        <rect id="role-point" width="6" height="6" x="-3" y="-3" rx="1" fill="#fff" stroke="#8067dc" stroke-width="1.6"/>
         <path id="qd-role-arrow" d="M222 116Q217 112 218 120L231 180Q233 188 239 182L252 166L269 187Q273 192 278 188L285 182Q290 178 285 173L268 153L288 147Q296 144 288 140Z"/>
-        <rect id="qd-role-chip" x="-18" y="-82" width="36" height="101" rx="10"/>
-        <g id="qd-role-base">
-          <use href="#qd-role-chip" x="2" y="4" fill="#382345" opacity=".24" filter="url(#qd-role-blur)"/>
-          <use href="#qd-role-chip" x="-1.5" y="3" fill="url(#qd-role-depth)"/>
-          <use href="#qd-role-chip" fill="url(#qd-role-paper)" stroke="url(#qd-role-rim)" stroke-width="1.6"/>
-        </g>
-        <rect id="qd-role-handle" x="-3.4" y="-3.4" width="6.8" height="6.8" rx="1.6" fill="white" stroke="#8174cb" stroke-width="1.8"/>
-        <clipPath id="qd-role-picture"><rect x="71" y="65" width="65" height="86" rx="9"/></clipPath>
       </defs>
-      <g transform="rotate(-7 160 100)">
-        <use href="#qd-role-frame" x="3" y="12" fill="#443568" opacity=".19" filter="url(#qd-role-blur)"/>
-        <use href="#qd-role-frame" x="2.5" y="6" fill="url(#qd-role-depth)" stroke="#bdb6ce" stroke-width=".65"/>
-        <use href="#qd-role-frame" fill="url(#qd-role-paper)" stroke="#d8d2e6" stroke-width="1.35"/>
-        <path d="M57 64V52Q57 33 76 33H237" fill="none" stroke="#fff" stroke-width="4" filter="url(#qd-role-glow)"/>
-        <circle cx="77" cy="47" r="4.7" fill="url(#qd-role-red)"/>
-        <circle cx="92" cy="47" r="4.7" fill="#ffb973"/>
-        <circle cx="107" cy="47" r="4.7" fill="#b6aadd"/>
-        <rect x="207" y="44" width="39" height="5" rx="2.5" fill="#dfd9e8"/>
-        <rect x="71" y="67" width="66" height="87" rx="9" fill="#654373" opacity=".2" filter="url(#qd-role-glow)"/>
-        <g clip-path="url(#qd-role-picture)">
-          <path d="M70 64H137V153H70Z" fill="url(#qd-role-sky)"/>
-          <circle cx="111" cy="89" r="13" fill="#ffddad" opacity=".72" filter="url(#qd-role-blur)"/>
-          <circle cx="111" cy="89" r="10.5" fill="#fff3ce"/>
-          <path d="M69 102L87 91 104 104 120 92 139 104V124H69Z" fill="url(#qd-role-far)"/>
-          <path d="M70 101L79 98 96 112 102 109 111 113 131 97 138 102V122H70Z" fill="url(#qd-role-hills)"/>
-          <path d="M70 115H138V151H70Z" fill="#f69e96"/>
-          <path d="M79 117H127L109 119 115 120 96 122 108 124 92 126 96 123 87 122 101 120Z" fill="#ffe2b2"/>
-          <path d="M138 109L131 112 126 111 116 120 110 121 103 127 95 130 78 125 70 128V153H138Z" fill="url(#qd-role-hills)"/>
-          <path d="M138 123L125 130 118 131 112 136 96 139 84 147 70 143V155H138Z" fill="#463967"/>
-          <path d="M121 134L126 126H124L128 119 132 126H130L135 134Z" fill="#493665"/>
-          <path d="M73 73Q75 67 82 67H124" fill="none" stroke="#ffd1bf" stroke-linecap="round" stroke-width="2" opacity=".67"/>
+      <g class="role-manual">
+        <g transform="translate(53 40) rotate(-10 96 119)" filter="url(#role-shadow)">
+          <rect x="-1" y="8" width="193" height="242" rx="9" fill="#a3102b"/>
+          <path d="M5 227H189V244Q189 247 185 247H9Q2 247 2 240Z" fill="url(#role-edges)"/>
+          <path d="M8 241H189M7 244H189" fill="none" stroke="#805e5c" opacity=".16"/>
+          <path d="M41 242H59V265L50 259 41 265Z" fill="#ab1736"/>
+          <rect width="192" height="237" rx="8" fill="url(#role-cloth)"/>
+          <g clip-path="url(#role-crop)" stroke="#ffd6cc" stroke-width=".85" fill="none" opacity=".55">
+            <path d="M-28 253Q12 163 92 153T217 64"/>
+            <path d="M-23 253Q16.5 165 95 156T218.1 69.5"/>
+            <path d="M-18 253Q21 167 98 159T219.2 75"/>
+            <path d="M-13 253Q25.5 169 101 162T220.3 80.5"/>
+            <path d="M-8 253Q30 171 104 165T221.4 86"/>
+            <path d="M-3 253Q34.5 173 107 168T222.5 91.5"/>
+            <path d="M2 253Q39 175 110 171T223.6 97"/>
+            <path d="M7 253Q43.5 177 113 174T224.7 102.5"/>
+            <path d="M12 253Q48 179 116 177T225.8 108"/>
+            <path d="M17 253Q52.5 181 119 180T226.9 113.5"/>
+            <path d="M22 253Q57 183 122 183T228 119"/>
+            <path d="M27 253Q61.5 185 125 186T229.1 124.5"/>
+            <path d="M32 253Q66 187 128 189T230.2 130"/>
+            <path d="M37 253Q70.5 189 131 192T231.3 135.5"/>
+            <path d="M42 253Q75 191 134 195T232.4 141"/>
+            <path d="M47 253Q79.5 193 137 198T233.5 146.5"/>
+            <path d="M52 253Q84 195 140 201T234.6 152"/>
+          </g>
+          <rect x=".5" y=".5" width="191" height="236" rx="7.5" fill="none" stroke="url(#role-gloss)" stroke-width="1.5"/>
+          <path d="M14 0H8Q0 0 0 10V240Q2 235 9 237H14Z" fill="url(#role-spine)" opacity=".85"/>
+          <image href="assets/qidian-logo-white.png" x="28" y="23" width="85" height="19.55"/>
+          <g fill="white">
+            <text x="27" y="95" font-size="33" font-weight="650">设计规范</text>
+            <text x="29" y="114" font-size="9" font-weight="500" letter-spacing="1.2">DESIGN GUIDELINES</text>
+            <text x="29" y="214" font-size="17" font-weight="600" letter-spacing=".6">2024</text>
+          </g>
         </g>
-        <rect x="151" y="69" width="80" height="10" rx="5" fill="url(#qd-role-violet)" opacity=".87"/>
-        <rect x="151" y="88" width="94" height="7" rx="3.5" fill="url(#qd-role-grey)"/>
-        <rect x="151" y="101" width="61" height="7" rx="3.5" fill="url(#qd-role-grey)"/>
-        <rect x="155" y="127" width="79" height="23" rx="11.5" fill="#ad233e" opacity=".24" filter="url(#qd-role-glow)"/>
-        <rect x="155" y="125" width="79" height="23" rx="11.5" fill="#b91f39"/>
-        <rect x="155" y="122" width="79" height="23" rx="11.5" fill="url(#qd-role-red)"/>
-        <path d="M160 128Q162 124 168 124H212" fill="none" stroke="#ffaba1" stroke-width="1.6" stroke-linecap="round" opacity=".76"/>
-        <path d="M179 134H209" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/>
-        <rect x="148" y="116" width="93" height="36" fill="none" stroke="#8a7bd7" stroke-width="1.6"/>
-        <use href="#qd-role-handle" x="148" y="116"/><use href="#qd-role-handle" x="241" y="116"/>
-        <use href="#qd-role-handle" x="148" y="152"/><use href="#qd-role-handle" x="241" y="152"/>
       </g>
-      <g class="role-swatches">
-        <g transform="translate(47 174)">
-          <g transform="rotate(-6)">
-            <use href="#qd-role-base"/>
-            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="url(#qd-role-plum)"/>
-            <rect x="-14" y="-51" width="28" height="22" rx="3" fill="#ac9fe0"/>
-          </g>
-          <g transform="rotate(25)">
-            <use href="#qd-role-base"/>
-            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="#ffb270"/>
-            <rect x="-14" y="-51" width="28" height="22" rx="3" fill="#ffcf9e"/>
-          </g>
-          <g transform="rotate(59)">
-            <use href="#qd-role-base"/>
-            <rect x="-14" y="-78" width="28" height="25" rx="6" fill="url(#qd-role-red)"/>
-            <rect x="-14" y="-51" width="28" height="20" rx="2.5" fill="#ff7983"/>
-            <rect x="-14" y="-29" width="28" height="17" rx="2.5" fill="#ffc6ce"/>
-            <circle cy="3" r="6.5" fill="#9b92b3"/>
-            <circle cy="1.5" r="5.5" fill="url(#qd-role-rim)" stroke="#fff" stroke-width=".85"/>
-            <circle cy="1" r="2.5" fill="#79708e"/>
-          </g>
+      <g class="role-tokens">
+        <g transform="translate(251 32) rotate(7 88 26)" filter="url(#role-shadow)">
+          <rect width="178" height="54" rx="14" fill="url(#role-paper)" stroke="white" stroke-width="2"/>
+          <text x="16" y="36" font-size="26" font-weight="600" fill="#272945">Aa</text>
+          <path d="M61 14V40" stroke="#dedfeb"/>
+          <circle cx="87" cy="27" r="12" fill="#ef3845"/><circle cx="119" cy="27" r="12" fill="#ffac9f"/>
+          <circle cx="151" cy="27" r="12" fill="#bbb5f6"/>
+        </g>
+      </g>
+      <g class="role-ui">
+        <g transform="translate(208 103) rotate(5 119 80)" filter="url(#role-shadow)">
+          <rect y="4" width="238" height="160" rx="20" fill="#d5d5ea"/>
+          <rect width="238" height="160" rx="20" fill="url(#role-paper)" stroke="white" stroke-width="2"/>
+          <image href="assets/web-previews/color-cover-2.webp" x="20" y="20" width="49" height="66" preserveAspectRatio="xMidYMid slice" clip-path="url(#role-cover)"/>
+          <text x="83" y="47" font-weight="600" font-size="21" fill="#22273b">宿命之环</text>
+          <text x="83" y="71" font-size="13" fill="#687187">爱潜水的乌贼</text>
+          <rect x="22" y="104" width="194" height="36" rx="18" fill="url(#role-cloth)"/>
+          <text x="119" y="127.5" text-anchor="middle" font-weight="500" font-size="15" fill="#fff">加入书架</text>
+          <rect x="17" y="99" width="204" height="46" fill="none" stroke="#8067dc" stroke-width="1.5"/>
+          <use href="#role-point" x="17" y="99"/><use href="#role-point" x="221" y="99"/>
+          <use href="#role-point" x="17" y="145"/><use href="#role-point" x="221" y="145"/>
         </g>
       </g>
       <g class="role-pointer">
-        <use href="#qd-role-arrow" x="1" y="9" fill="#39284c" opacity=".28" filter="url(#qd-role-blur)"/>
-        <use href="#qd-role-arrow" x="1" y="5" fill="url(#qd-role-violet)" stroke="#312a54" stroke-width="1"/>
-        <use href="#qd-role-arrow" fill="url(#qd-role-plum)" stroke="url(#qd-role-flare)" stroke-width="1.7"/>
-        <path d="M227 145L221 120 275 140 234 129Q227 126 227 132Z" fill="#ded3ff" opacity=".56" filter="url(#qd-role-glow)"/>
-        <path d="M253 166L270 186Q273 189 276 187" stroke="#b1a5ee" stroke-width="1.5" opacity=".58" fill="none"/>
+        <g transform="translate(382 237) scale(.73) translate(-218 -116)" filter="url(#role-short)">
+          <use href="#qd-role-arrow" y="5" fill="#29224c" stroke="#312a54" stroke-width="2"/>
+          <use href="#qd-role-arrow" fill="url(#role-indicator)" stroke="#ccc1ff" stroke-width="2"/>
+          <path d="M228 147L221 120 275 140 234 129Q227 126 227 132Z" fill="#ded3ff" opacity=".5"/>
+        </g>
+      </g>
+      <g class="role-proof">
+        <g transform="translate(437 118) rotate(10)" filter="url(#role-short)">
+          <circle cy="3" r="27" fill="#cbc7e1"/>
+          <circle r="27" fill="#fff"/>
+          <circle r="23" fill="url(#role-indicator)"/>
+          <g transform="translate(-22 -22) scale(1.84)"><path d="M18.6402 7.2318C19.0645 7.58537 19.1218 8.21593 18.7682 8.64021L12.0523 16.6994C11.2422 17.6714 9.7445 17.6564 8.95408 16.6684L5.71914 12.6247C5.37413 12.1935 5.44405 11.5642 5.87531 11.2192C6.30657 10.8741 6.93587 10.9441 7.28088 11.3753L10.4393 15.3234C10.4788 15.3728 10.5537 15.3735 10.5942 15.3249L17.2318 7.35984C17.5853 6.93556 18.2159 6.87824 18.6402 7.2318Z" fill="#fff"/></g>
+        </g>
       </g>
     </svg>
   </figure>
-  <div class="intro-highlights" aria-label="项目成果">
-    <a href="#redesign" data-intro-year="2017"><span>2017 年基础组件覆盖率</span><strong>70<small>%</small></strong><svg aria-hidden="true" class="qd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8.29739 4.29031C8.69391 3.90323 9.33679 3.90323 9.73331 4.29031L16.5539 10.9487C17.1487 11.5293 17.1487 12.4707 16.5539 13.0513L9.73331 19.7097C9.33679 20.0968 8.69391 20.0968 8.29739 19.7097C7.90087 19.3226 7.90087 18.695 8.29739 18.3079L14.759 12L8.29739 5.69208C7.90087 5.30499 7.90087 4.6774 8.29739 4.29031Z" fill="currentColor"/>
-</svg></a>
-    <a href="#android"><span>安卓字体体积</span><strong>10 <small>MB</small> → 1 <small>MB 以内</small></strong><svg aria-hidden="true" class="qd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8.29739 4.29031C8.69391 3.90323 9.33679 3.90323 9.73331 4.29031L16.5539 10.9487C17.1487 11.5293 17.1487 12.4707 16.5539 13.0513L9.73331 19.7097C9.33679 20.0968 8.69391 20.0968 8.29739 19.7097C7.90087 19.3226 7.90087 18.695 8.29739 18.3079L14.759 12L8.29739 5.69208C7.90087 5.30499 7.90087 4.6774 8.29739 4.29031Z" fill="currentColor"/>
-</svg></a>
-    <a href="#skills"><span>起点设计与角色 Skill</span><strong>8 <small>个</small></strong><svg aria-hidden="true" class="qd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8.29739 4.29031C8.69391 3.90323 9.33679 3.90323 9.73331 4.29031L16.5539 10.9487C17.1487 11.5293 17.1487 12.4707 16.5539 13.0513L9.73331 19.7097C9.33679 20.0968 8.69391 20.0968 8.29739 19.7097C7.90087 19.3226 7.90087 18.695 8.29739 18.3079L14.759 12L8.29739 5.69208C7.90087 5.30499 7.90087 4.6774 8.29739 4.29031Z" fill="currentColor"/>
-</svg></a>
+  <div class="intro-highlights" role="group" aria-label="项目成果">
+    <a href="#redesign" data-intro-year="2017"><strong>70<small>%</small></strong><span>2017 <span class="metric-unit">年</span>基础组件覆盖率</span></a>
+    <a href="#android" aria-label="安卓字体体积从 10 MB 压缩到 1 MB 以内"><strong>10 <small class="metric-unit">MB</small> → 1 <small>MB 以内</small></strong><span>安卓字体体积</span></a>
+    <a href="#skills"><strong>8 <small>个</small></strong><span>设计与角色 Skill</span></a>
   </div>
 </section>
 <section id="redesign" class="chapter wrap" aria-labelledby="redesign-title">
