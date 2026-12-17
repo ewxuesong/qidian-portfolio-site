@@ -139,7 +139,6 @@
     galleryToggle.setAttribute('aria-expanded',String(!panel.hidden));
     $('span',galleryToggle).textContent = panel.hidden ? '查看全部 20 个界面' : '收起界面总览';
   });
-  $('[data-intro-year]').addEventListener('click', () => $('[data-history="2017"]').click());
   const catalog = $('.catalog-switch');
   const groups = $$('.standards-group');
   const categories = groups.map((group, i) => {

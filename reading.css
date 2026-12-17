@@ -252,10 +252,10 @@ html:has(dialog[open]){overscroll-behavior:none}
  .ui-shelf{order:1;--offset:-.55}
  .ui-community{order:-1;--offset:-.18}
 }
-/* Role links lead into the three case studies. Outcomes have separate sources. */
+/* Role links lead into the three case studies. */
 .case-intro{
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;
-  gap:28px 5%;padding-block:40px 48px
+  column-gap:5%;padding-block:40px
 }
 .intro-summary h2{font-size:clamp(28px,2.5vw,36px);line-height:1.4;letter-spacing:-.035em;font-weight:600;margin:0 0 12px}
 .role-link{
@@ -265,13 +265,13 @@ html:has(dialog[open]){overscroll-behavior:none}
 .role-link+.role-link{border-top:1px solid var(--line)}
 .role-link strong{font-size:18px;line-height:26px;font-weight:600}
 .role-link span{font-size:15px;line-height:26px;color:var(--muted);text-wrap:pretty}
-.role-link:after,.intro-highlights a>span:after{
+.role-link:after{
   content:"";display:block;width:16px;height:16px;background:currentColor;color:var(--muted);
   mask:url("assets/qidian-icons/arrowRightOutlined.svg") center/contain no-repeat;
   opacity:.7;transition:transform .2s ease
 }
 .case-intro a:is(:hover,:focus-visible) strong{color:var(--accent-text)}
-.role-link:is(:hover,:focus-visible):after,.intro-highlights a:is(:hover,:focus-visible)>span:after{opacity:1;color:var(--red);transform:translateX(3px)}
+.role-link:is(:hover,:focus-visible):after{opacity:1;color:var(--red);transform:translateX(3px)}
 .role-art{margin:0;position:relative;width:100%;max-width:500px;justify-self:center;isolation:isolate}
 .role-art:before{
   content:"";position:absolute;inset:0;z-index:-1;
@@ -280,18 +280,6 @@ html:has(dialog[open]){overscroll-behavior:none}
 }
 .role-art svg,.type-pieces svg{display:block;width:100%;height:auto;overflow:visible}
 .role-art svg>g{transition:transform .4s cubic-bezier(.2,.8,.24,1);transform-box:fill-box;transform-origin:center}
-.intro-highlights{
-  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  background:linear-gradient(110deg,#f2f5fa,#f3f3fb 56%,#fbf4f6);border-radius:16px;padding-block:20px
-}
-.intro-highlights a{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  min-height:48px;position:relative;white-space:nowrap;color:var(--muted);font-size:14px;line-height:22px
-}
-.intro-highlights a+a:before{content:"";position:absolute;left:0;height:40px;width:1px;background:#d7dce6}
-.intro-highlights strong{font:600 28px/36px Yuewen,"PingFang SC",sans-serif;color:var(--ink);letter-spacing:-.035em}
-.intro-highlights small{font:500 14px/1.5 -apple-system,"PingFang SC",sans-serif;letter-spacing:0}
-.intro-highlights a>span:after{display:inline-block;vertical-align:-2px;width:14px;height:14px;margin-left:4px}
 #type .type-pieces{aspect-ratio:4/3}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   html:not(.motion-off) .intro-summary:has(.role-redesign:is(:hover,:focus-visible))+.role-art .role-ui{transform:translateY(-6px) rotate(-3deg)}
@@ -309,23 +297,17 @@ html:has(dialog[open]){overscroll-behavior:none}
   .role-link{gap:12px}
   .role-link strong{font-size:16px}
   .role-link span{font-size:14px}
-  .intro-highlights a{font-size:13px}
-  .intro-highlights strong{font-size:24px}
 }
 @media(max-width:940px){
   .role-link{padding-block:12px}
   .role-link span{text-wrap:balance;line-height:22px}
 }
 @media(max-width:760px){
-  .case-intro{grid-template-columns:minmax(0,1fr);gap:0;padding-block:28px 32px}
+  .case-intro{grid-template-columns:minmax(0,1fr);padding-block:28px 20px}
   .intro-summary{display:contents}
   .intro-summary h2{grid-area:1/1;align-self:center;font-size:24px;margin:0}
   .role-art{grid-area:1/1;width:min(40%,184px);justify-self:end}
   .role-link{gap:16px;min-height:72px}
-  .intro-highlights{padding:16px 4px;grid-template-columns:1.07fr 1.18fr .9fr;margin-top:16px}
-  .intro-highlights a{gap:4px;font-size:12px;line-height:18px}
-  .intro-highlights strong{font-size:20px;line-height:28px}
-  .intro-highlights small{font-size:12px}
 }
 @media(max-width:540px){
   .case-intro{padding-top:24px}
@@ -334,11 +316,6 @@ html:has(dialog[open]){overscroll-behavior:none}
   .role-link{gap:12px;min-height:76px}
   .role-link strong{font-size:15px}
   .role-link span{font-size:13px}
-  .intro-highlights{grid-template-columns:1.18fr 1.18fr .9fr;padding-inline:0}
-  .intro-highlights a{font-size:11px}
-  .intro-highlights a>span:after,.intro-highlights .metric-unit{display:none}
-  .intro-highlights small{font-size:11px}
-  .intro-highlights strong{font-size:18px}
 }
 
 /* Chapter openers share a baseline with the case summary. */
@@ -629,10 +606,6 @@ html:has(dialog[open]){overscroll-behavior:none}
   .intro-summary h2{font-size:20px}
   .role-art{width:36%}
   .role-link{gap:8px}
-  .intro-highlights{margin-inline:-8px;grid-template-columns:1.15fr 1.1fr .9fr}
-  .intro-highlights a{font-size:10px;letter-spacing:-.025em}
-  .intro-highlights small{font-size:10px}
-  .intro-highlights strong{font-size:16px}
   .cover-copy h1{font-size:37px}
   .cover-intro{font-size:14px}
   .demo-list button{padding:6px 8px}
