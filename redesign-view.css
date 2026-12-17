@@ -115,13 +115,12 @@
 [data-edition=old] .edition-captions{margin-top:12px}
 .edition-compare:not([data-phase=after]) .edition-latest .design-pin{visibility:hidden}
 
-/* The mask and counter move in opposite directions to keep the artwork aligned. */
+/* Keep the four pairs on a fixed grid throughout the change of edition. */
 .edition-compare{
-  --hold:1.35s;--sweep:3s;--curve:cubic-bezier(.32,.12,.53,.94);
+  --hold:1.55s;--step:290ms;--settle:640ms;
   --phone-max:clamp(150px,(100svh - var(--bar) - 478px) / 2.164,254px);
   --gap:clamp(16px,2.2vw,36px);
   --row-width:min(100%,4 * var(--phone-max) + 3 * var(--gap));
-  --beam-coral:#ff929c;--beam-lilac:#aca5ff;
   isolation:isolate;overflow:hidden;position:relative
 }
 .edition-compare[data-edition=new]:before{
@@ -139,7 +138,7 @@
 .edition-to{color:var(--accent-text)}
 .edition-to b{color:var(--red)}
 .edition-arrow{position:relative;width:clamp(52px,6vw,96px);height:2px;background:#b9bfd0;border-radius:4px}
-.edition-arrow:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#b9bfd0,var(--red));transform-origin:left}
+.edition-arrow:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#b9bfd0,var(--red))}
 .edition-arrow:after{content:"";position:absolute;right:0;width:8px;height:8px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .edition-tools{margin-right:auto;gap:14px;color:var(--muted);font-size:13px}
 .edition-play{
@@ -151,74 +150,52 @@
 .edition-play[data-mode=pause] i{mask:none;background:linear-gradient(90deg,currentColor 30%,transparent 30% 70%,currentColor 70%) center / 10px 12px no-repeat}
 .edition-play:hover{color:var(--accent-text);background:#fff}
 .edition-stage,.edition-captions{position:relative;width:var(--row-width);margin-inline:auto}
-.edition-phones,.edition-captions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.edition-phones [data-image]{
-  display:block;position:relative;padding:0;width:100%;min-width:0;border:0;cursor:zoom-in;
-  background:var(--bg);border-radius:10% / 4.62%;box-shadow:0 0 0 1px #24396412,0 8px 24px #29345e1a;
+.edition-stage,.edition-captions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.edition-phone{
+  position:relative;min-width:0;aspect-ratio:390/844;
+  border-radius:10% / 4.62%;box-shadow:0 0 0 1px #24396412,0 8px 24px #29345e1a
 }
-.edition-phones img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:contain;border-radius:inherit}
-.edition-curtain,.edition-beam{position:absolute;inset:0 -12.5%}
-.edition-counter{height:100%;position:relative}
-.edition-latest{position:absolute;inset:0 10%}
-.edition-beam{pointer-events:none;display:none}
-.edition-beam i{
-  display:block;position:absolute;right:0;top:-6%;bottom:-6%;width:2px;
-  background:linear-gradient(transparent,#fff 12%,white 86%,transparent);
-  box-shadow:0 0 5px white,-2px 0 12px 2px var(--beam-coral),3px 0 15px 2px var(--beam-lilac);
-}
-.edition-beam i:before,.edition-beam i:after{
-  content:"";position:absolute;inset:0 -4vw 0 -9vw;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 37%,#ff96a744 58%,#fff9 67%,#fff 69%,#a896ff4d 73%,transparent 92%);
-  mask:linear-gradient(transparent,#000 12%,#000 90%,transparent)
-}
-.edition-beam i:after{
-  inset:0 -4vw 0 -4vw;
-  background:radial-gradient(ellipse 49% 20% at 50% 22%,#fffc,transparent),radial-gradient(ellipse 35% 16% at 48% 78%,#fff9,transparent)
-}
+.edition-phone :is(.edition-prior,.edition-latest){position:absolute;inset:0;border-radius:inherit}
+.edition-phone :is(.annotated-screen,[data-image],img){display:block;width:100%;height:100%;border-radius:inherit}
+.edition-phone [data-image]{padding:0;border:0;cursor:zoom-in;background:var(--bg)}
+.edition-phone img{object-fit:contain}
+.edition-phone [inert]{pointer-events:none}
 .edition-captions{text-align:center;margin-top:14px}
 .edition-captions h4{margin:0;color:var(--ink);font-size:clamp(16px,1.35vw,20px);font-weight:600;line-height:1.4}
 .edition-captions p{margin:6px 0 0;color:var(--muted);font-size:clamp(13px,1.06vw,15px);line-height:1.65}
 .edition-captions p span+span{display:none}
-.edition-compare[data-phase=before] :is(.edition-curtain,.edition-captions p),
+/* Only the screenshot changes while its frame is slightly recessed. */
+.edition-compare[data-phase=before] :is(.edition-latest,.edition-captions p),
 .edition-compare[data-phase=after] .edition-prior{visibility:hidden}
-.edition-compare[data-phase=before]:before{opacity:0}
+.edition-compare[data-phase=before] .edition-to{opacity:.48}
 .edition-compare[data-phase=before] .edition-from{color:var(--ink)}
-.edition-compare[data-phase=before] .edition-to{opacity:.46}
-.edition-compare[data-phase=before] .edition-arrow:before{transform:scaleX(0)}
-.edition-compare[data-phase=before] .edition-arrow:after{border-color:#b9bfd0}
-.edition-compare[data-phase=sweeping] .edition-curtain{overflow:hidden}
-.edition-compare[data-phase=sweeping] .edition-latest [data-image]{box-shadow:none}
-.edition-compare[data-phase=sweeping] .edition-beam{display:block}
-@keyframes edition-sweep{
-  from{transform:translate3d(-100%,0,0) skewX(-11deg)}
-  to{transform:translate3d(0,0,0) skewX(-11deg)}
+.edition-phone,.edition-captions>div{--start:calc(var(--hold) + var(--order) * var(--step))}
+@keyframes edition-settle{
+  0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  28%{transform:translateY(2px) scale(.973);animation-timing-function:cubic-bezier(.17,.8,.25,1)}
+  100%{transform:none}
 }
-@keyframes edition-still{
-  from{transform:skewX(11deg) translate3d(100%,0,0)}
-  to{transform:skewX(11deg) translate3d(0,0,0)}
+@keyframes edition-replace{from{opacity:0}to{opacity:1}}
+@keyframes edition-note{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes edition-year{from{opacity:.48}to{opacity:1}}
+@keyframes edition-retire{from{color:var(--ink)}to{color:var(--muted)}}
+.edition-compare[data-phase=changing] .edition-phone{
+  animation:edition-settle var(--settle) both var(--start)
 }
-@keyframes edition-glow{0%,100%{opacity:0}10%,87%{opacity:1}}
-@keyframes edition-tint{from{opacity:0}to{opacity:1}}
-@keyframes edition-brighten{0%,30%{opacity:.46}75%,100%{opacity:1}}
-@keyframes edition-trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes edition-tip{0%,60%{border-color:#b9bfd0}80%,100%{border-color:var(--red)}}
-@keyframes edition-retire{0%,24%{color:var(--ink)}65%,100%{color:var(--muted)}}
-@keyframes edition-note{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.edition-compare[data-phase=sweeping] :is(.edition-curtain,.edition-beam){animation:edition-sweep var(--sweep) var(--curve) var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-counter{animation:edition-still var(--sweep) var(--curve) var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-beam i{animation:edition-glow var(--sweep) linear var(--hold) both}
-.edition-compare[data-phase=sweeping]:before{animation:edition-tint var(--sweep) var(--curve) var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-from{animation:edition-retire var(--sweep) linear var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-to{animation:edition-brighten var(--sweep) linear var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-arrow:before{animation:edition-trace 1.9s ease-in-out calc(var(--hold) + .4s) both}
-.edition-compare[data-phase=sweeping] .edition-arrow:after{animation:edition-tip var(--sweep) linear var(--hold) both}
-.edition-compare[data-phase=sweeping] .edition-captions p{animation:edition-note .45s ease-out calc(var(--hold) + var(--cue)) both}
-.edition-captions>div:nth-child(1){--cue:.84s}
-.edition-captions>div:nth-child(2){--cue:1.24s}
-.edition-captions>div:nth-child(3){--cue:1.65s}
-.edition-captions>div:nth-child(4){--cue:2.21s}
-.edition-compare.is-stopped:before,.edition-compare.is-stopped #screen-gallery *,.edition-compare.is-stopped .edition-overview>span,
-.edition-compare.is-stopped .edition-arrow:before,.edition-compare.is-stopped .edition-arrow:after{animation-play-state:paused!important}
+.edition-compare[data-phase=changing] .edition-latest{
+  animation:edition-replace 110ms ease-in-out calc(var(--start) + 125ms) both
+}
+.edition-compare[data-phase=changing] .edition-captions p{
+  animation:edition-note 360ms ease-out calc(var(--start) + 260ms) both
+}
+.edition-compare[data-phase=changing] .edition-from{animation:edition-retire .45s ease var(--hold) both}
+.edition-compare[data-phase=changing] .edition-to{animation:edition-year .6s ease calc(var(--hold) + var(--step)) both}
+.edition-compare[data-phase=after] .edition-latest .design-pin{animation:edition-replace .24s ease-out .1s backwards}
+.edition-compare.is-paused .edition-phone:not(.has-started),
+.edition-compare.is-paused .edition-phone:not(.has-started) .edition-latest,
+.edition-compare.is-paused .edition-captions>div:not(.has-started) p,
+.edition-compare:is(.is-paused,.is-stopped) .edition-overview>span,
+.edition-compare.is-stopped #screen-gallery *{animation-play-state:paused!important}
 @media(min-width:981px) and (max-height:870px), (min-width:981px) and (min-aspect-ratio:4/3){
   /* A shallow presentation screen has more room beside the phones than above them. */
   #edition-story[data-edition=new]{grid-template-columns:minmax(266px,28%) minmax(0,1fr);gap:3%;--gap:var(--edition-gap)}
@@ -231,7 +208,6 @@
   .edition-arrow{width:44px}
   .edition-compare{--phone-max:clamp(115px,(100svh - var(--bar) - 345px) / 2.164,215px)}
   .edition-captions p{font-size:clamp(12px,1vw,14px)}
-  #edition-story[data-edition=new] .edition-collection{clip-path:inset(-32px -30px)}
 }
 @media(max-width:800px),(max-height:680px){
   .edition-compare{--gap:14px}
@@ -270,10 +246,9 @@
 }
 @media print{
   .edition-compare{break-inside:avoid}
-  .edition-compare *,.edition-compare:before{animation:none!important}
-  .edition-compare[data-edition=new] .edition-prior,.edition-compare .gallery-footer,.edition-compare .edition-beam{display:none}
-  .edition-compare .edition-stage{aspect-ratio:2/1}
-  .edition-compare[data-edition=new] :is(.edition-curtain,.edition-captions p){visibility:visible!important}
+  .edition-compare *{animation:none!important}
+  .edition-compare[data-edition=new] .edition-prior,.edition-compare .gallery-footer{display:none}
+  .edition-compare[data-edition=new] :is(.edition-latest,.edition-captions p){visibility:visible!important}
 }
 
 @media(min-width:981px) and (max-height:800px){
