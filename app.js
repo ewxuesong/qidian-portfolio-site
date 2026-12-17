@@ -12,8 +12,8 @@ function renderGallery(){
  renderPoster();
 }
 function imageOpen(trigger) {
- const group=trigger.closest('.ui-plane, .edition-originals, #poster-grid, #screen-gallery, .standards-detail-montage, #font-scene-grid, .skill-wardrobe');
- const triggers=group?$$('[data-image]',group):[trigger];
+ const group=trigger.closest('.ui-plane, #edition-compare, #poster-grid, #screen-gallery, .standards-detail-montage, #font-scene-grid, .skill-wardrobe');
+ const triggers=group?$$('[data-image]',group).filter(item=>item.dataset.pair===trigger.dataset.pair):[trigger];
  activeImages=triggers.map(item=>{
   const src=item.dataset.image;
   const screen=data.screens.find(s=>s.src===src);
