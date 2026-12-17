@@ -45,12 +45,12 @@
 #type .font-brand-list{margin-top:12px;background:#ffffffb0}
 #type .font-brand-list li{gap:8px}
 #type .font-brand-list img{width:50px;height:50px}
-.labs-reveal .font-scene,.labs-detail-change .labs-lens{animation:labs-show .38s cubic-bezier(.22,.74,.22,1) both}
+.labs-reveal .font-scene{animation:labs-show .38s cubic-bezier(.22,.74,.22,1) both}
 .labs-reveal .font-scene:nth-child(2){animation-delay:45ms}
 .labs-reveal .font-scene:nth-child(3){animation-delay:90ms}
 @keyframes labs-show{from{opacity:.25;transform:translateY(6px)}}
 
-/* The two views are cropped from the same Figma export. */
+/* Original screenshots paired with a live baseline diagram. */
 #android{grid-template-columns:1.15fr 1fr;gap:20px 7%;padding-top:52px}
 #android p{font-size:15px;line-height:1.9;max-width:37em}
 .labs-compression{color:var(--muted);font-size:13px}
@@ -72,10 +72,59 @@
 #android .android-font-preview{display:grid;grid-template-columns:44% 46%;gap:7%;align-items:center;justify-content:center;max-width:494px;overflow:visible}
 #android .screenshot-slot figcaption{margin:0;font-size:15px;color:var(--ink);font-weight:500}
 #android .screenshot-slot:last-child figcaption{color:var(--accent-text)}
+#android .labs-target{fill:none;stroke:var(--red);stroke-width:4;opacity:.82}
 #android .labs-lens{
-  width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#ebedf4;
+  display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;
+  background:radial-gradient(circle at 48% 32%,#fff 42%,#f6f8fc 100%);
   box-shadow:0 0 0 1px #8695ad36,0 4px 8px #2932580a,0 18px 30px #29325814
 }
+.labs-sample rect{fill:#fff;stroke:#cbd2de;stroke-width:1.5}
+.labs-sample text{fill:#363e50;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:400}
+.labs-sample .labs-control-icon{fill:#697489}
+.labs-search rect{fill:#f1f4f8;stroke:none}
+.labs-search .labs-control-icon{fill:#8793a6}
+.labs-tag rect{fill:#ffe8ea;stroke:none}
+.labs-tag text{fill:#c4313e}
+.labs-read rect{fill:#f1f8ed;stroke:#dbe9d6}
+.labs-read text{fill:#33713a}
+.labs-guide{stroke:#75839a;stroke-width:1.6;stroke-dasharray:5 4}
+.labs-ink-line{fill:var(--red)}
+.labs-ink-line path{stroke:var(--red);stroke-width:1.6}
+#android .screenshot-slot:first-child .labs-ink-line{
+  transform:translateY(-9px);transition:transform .58s cubic-bezier(.45,0,.2,1)
+}
+#android .labs-offset-low .screenshot-slot:first-child .labs-ink-line{transform:translateY(9px)}
+.labs-position{
+  position:absolute;inset:74% 0 auto;transform:translateY(-50%);
+  display:flex;justify-content:center;align-items:center;gap:5px;
+  font-size:clamp(12px,1.12vw,15px);line-height:1.5;font-weight:500;color:var(--accent-text);
+  transition:opacity .16s .25s
+}
+.labs-position:before,.labs-baseline-play:before{
+  content:"";display:inline-block;width:1.15em;height:1.15em;background:currentColor;
+  mask:url("assets/ui/qidian-icons/arrowDownOutlined.svg") center/contain no-repeat
+}
+.labs-high:before{transform:rotate(180deg)}
+.labs-low,.labs-offset-low .labs-high{opacity:0;transition-delay:.08s}
+.labs-offset-low .labs-low{opacity:1;transition-delay:.25s}
+.labs-aligned{color:var(--muted)}
+.labs-aligned:before{mask-image:url("assets/ui/qidian-icons/checkOutlined.svg")}
+.labs-baseline-key{
+  grid-column:1/-1;display:flex;align-items:center;gap:22px;margin-block:-8px;
+  font-size:13px;line-height:20px;color:var(--muted)
+}
+.labs-baseline-key span{display:inline-flex;align-items:center;gap:8px}
+.labs-baseline-key span:nth-child(-n+2):before{content:"";width:24px;border-top:2px solid var(--red)}
+.labs-baseline-key span:nth-child(2):before{border-top:1.5px dashed #75839a}
+.labs-baseline-key span:nth-child(3){padding-left:20px;border-left:1px solid #d8deea}
+.labs-baseline-play{
+  margin-left:auto;border:0;background:none;min-height:44px;display:inline-flex;
+  align-items:center;gap:6px;font:inherit;color:inherit;padding:0
+}
+.labs-baseline-play:hover{color:var(--accent-text)}
+.labs-baseline-play[data-state=playing]:before{mask:none;width:10px;height:11px;background:none;border-inline:3px solid}
+.labs-baseline-play[data-state=paused]:before{mask-image:url("assets/ui/qidian-icons/playFilled.svg")}
+.labs-baseline-play[data-state=manual]:before{mask-image:url("assets/ui/qidian-icons/exchangeOutline.svg")}
 
 /* Book → representative color → palette → interface. */
 #color .color-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:var(--labs-gap);margin-bottom:12px}
@@ -203,15 +252,22 @@
   .labs-compression strong{font-size:40px}
   .labs-compression small{font-size:14px}
   .labs-compare-bar{display:contents}
-  .labs-original{grid-column:1/-1;grid-row:5;justify-self:center;font-size:13px}
+  .labs-original{grid-column:1/-1;grid-row:6;justify-self:end;font-size:13px}
   .labs-controls{justify-content:space-between}
   .labs-controls button{padding-inline:4px;white-space:nowrap}
   #android .android-screenshot-pair{gap:12px}
   #android .screenshot-slot{padding:16px 10px;gap:12px}
   #android .screenshot-slot figcaption{font-size:13px}
   #android .android-font-preview{grid-template-columns:minmax(0,1fr);max-width:188px}
-  #android .android-font-preview svg:first-child{display:none}
-  #android .labs-lens{width:88%;margin-inline:auto}
+  #android .android-font-preview>svg:first-child{display:none}
+  #android .labs-lens{width:96%;margin-inline:auto}
+  .labs-position{font-size:12px;gap:3px}
+  .labs-baseline-key{display:contents}
+  .labs-baseline-key span{grid-row:5;grid-column:1;gap:5px;font-size:11px}
+  .labs-baseline-key span:nth-child(-n+2):before{width:16px}
+  .labs-baseline-key span:nth-child(2){justify-self:center}
+  .labs-baseline-key span:nth-child(3){justify-self:end;padding:0;border:0}
+  .labs-baseline-play{grid-row:6;grid-column:1;justify-self:start;margin:0;font-size:13px;color:var(--muted)}
   .labs-roles b{font-size:11px}
   #color .labs-disclosure #rule-readout{font-size:11px;padding:12px}
 }
