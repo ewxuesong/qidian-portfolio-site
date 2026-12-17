@@ -255,7 +255,7 @@ html:has(dialog[open]){overscroll-behavior:none}
 /* Role links lead into the three case studies. */
 .case-intro{
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;
-  column-gap:5%;padding-block:40px
+  column-gap:5%;padding-block:40px 24px
 }
 .intro-summary h2{font-size:clamp(28px,2.5vw,36px);line-height:1.4;letter-spacing:-.035em;font-weight:600;margin:0 0 12px}
 .role-link{
@@ -303,7 +303,7 @@ html:has(dialog[open]){overscroll-behavior:none}
   .role-link span{text-wrap:balance;line-height:22px}
 }
 @media(max-width:760px){
-  .case-intro{grid-template-columns:minmax(0,1fr);padding-block:28px 20px}
+  .case-intro{grid-template-columns:minmax(0,1fr);padding-block:28px 12px}
   .intro-summary{display:contents}
   .intro-summary h2{grid-area:1/1;align-self:center;font-size:24px;margin:0}
   .role-art{grid-area:1/1;width:min(40%,184px);justify-self:end}
@@ -321,6 +321,10 @@ html:has(dialog[open]){overscroll-behavior:none}
 /* Chapter openers share a baseline with the case summary. */
 .chapter,#operations.chapter{scroll-margin:0;border-top:1px solid var(--line);padding:36px 0 0;margin-top:96px}
 #redesign{margin-top:0}
+/* Keep the first chapter title at its presentation position under the fixed nav. */
+@media(min-width:861px){
+  #redesign{scroll-margin-top:-16px}
+}
 .chapter .section-heading{display:grid;grid-template-columns:1.12fr 1fr;gap:12px 5%;align-items:center;margin:0 0 36px}
 .chapter-index{display:flex;align-items:center;gap:12px;grid-column:1/-1;font-size:14px;font-weight:500;line-height:22px;color:var(--accent-text);letter-spacing:.06em}
 .chapter-index .chapter-number{margin:0;color:var(--red);display:inline-flex;align-items:center;gap:12px;font-size:18px}
