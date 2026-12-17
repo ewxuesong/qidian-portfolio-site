@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=4402a3f14656"></script><link rel="stylesheet" href="reading.css?v=66808f519b02">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=7b259d6d4394"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=19edd28e0432"></script><link rel="stylesheet" href="reading.css?v=66808f519b02">
 <link rel="stylesheet" href="flows-mobile.css?v=572c5b4c116a">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
 <script defer src="reading.js?v=a10963aad3ee"></script>
@@ -10,8 +10,8 @@
 <script defer src="chapter-cases.js?v=ad9fe8fd53bf"></script>
 <link rel="stylesheet" href="labs-view.css?v=3d4b23c5237a">
 <script defer src="labs-view.js?v=45dfbed46512"></script>
-<link rel="stylesheet" href="redesign-view.css?v=9fcb3d57b036">
-<script defer src="redesign-view.js?v=8ee7730cf1a4"></script>
+<link rel="stylesheet" href="redesign-view.css?v=792c43af104b">
+<script defer src="redesign-view.js?v=e29ac1b12745"></script>
 <link rel="stylesheet" href="review-flow.css?v=07de38113f75">
 <script defer src="review-flow.js?v=ae66ccd99bb7"></script>
 </head>
@@ -214,9 +214,9 @@
     </ol>
   </header>
   <div class="redesign-history" id="edition-story" data-edition="new">
-    <div class="redesign-effort"><div class="effort-visual"><h3>四个核心页面，一套设计语言</h3><p>我统一了书架、书详情、发现和我的页面的灰阶、图标和工具栏。</p></div></div>
+    <div class="redesign-effort"><div class="effort-visual"><h3>四个核心页面，一套设计语言</h3><p>我统一了书架、书详情、书友圈和评论详情的灰阶、图标和工具栏。</p></div></div>
     <div class="edition-collection">
-      <div id="screen-gallery" class="screen-gallery"><figure><button class="screen-button" data-image="assets/new-7.webp" data-caption="书架 · 2026 改版方案"><img src="assets/new-7.webp" width="1000" height="2164" alt="书架改版方案"></button><figcaption>书架<span>内容与阅读进度</span></figcaption></figure><figure><button class="screen-button" data-image="assets/new-9.webp" data-caption="书详情 · 2026 改版方案"><img src="assets/new-9.webp" width="1000" height="2164" alt="书详情改版方案"></button><figcaption>书详情<span>故事氛围与内容层级</span></figcaption></figure><figure><button class="screen-button" data-image="assets/new-14.webp?v=2a24a70563" data-caption="发现 · 2026 改版方案"><img src="assets/new-14.webp?v=2a24a70563" width="1000" height="2164" alt="发现改版方案"></button><figcaption>发现<span>社区内容与交流</span></figcaption></figure><figure><button class="screen-button" data-image="assets/new-19.webp" data-caption="我的 · 2026 改版方案"><img src="assets/new-19.webp" width="1000" height="2164" alt="我的改版方案"></button><figcaption>我的<span>个人信息与服务</span></figcaption></figure></div>
+      <div id="screen-gallery" class="screen-gallery"><figure><button class="screen-button" data-image="assets/new-7.webp" data-caption="书架 · 2026 改版方案"><img src="assets/new-7.webp" width="1000" height="2164" alt="书架 阅读记录与书单导航" loading="lazy"></button><figcaption>书架<span>阅读记录与书单导航</span></figcaption></figure><figure><button class="screen-button" data-image="assets/web-previews/edition-book-2026.webp" data-caption="书详情 · 2026 改版方案"><img src="assets/web-previews/edition-book-2026.webp" width="840" height="1818" alt="书详情 书籍信息与阅读入口" loading="lazy"></button><figcaption>书详情<span>书籍信息与阅读入口</span></figcaption></figure><figure><button class="screen-button" data-image="assets/new-0.webp" data-caption="书友圈 · 2026 改版方案"><img src="assets/new-0.webp" width="1000" height="2164" alt="书友圈 圈内动态与发帖入口" loading="lazy"></button><figcaption>书友圈<span>圈内动态与发帖入口</span></figcaption></figure><figure><button class="screen-button" data-image="assets/web-previews/edition-comments-2026.webp" data-caption="评论详情 · 2026 改版方案"><img src="assets/web-previews/edition-comments-2026.webp" width="680" height="1472" alt="评论详情 帖子正文与评论工具栏" loading="lazy"></button><figcaption>评论详情<span>帖子正文与评论工具栏</span></figcaption></figure></div>
       <div class="gallery-footer">
         <button type="button" id="annotation-toggle" aria-pressed="true" aria-controls="screen-gallery interface-poster">隐藏标注</button>
         <button type="button" id="show-screens" aria-expanded="false" aria-controls="interface-poster"><span>查看全部 20 个界面</span><svg aria-hidden="true" class="qd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

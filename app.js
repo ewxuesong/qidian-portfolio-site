@@ -1,9 +1,16 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const data=window.QIDIAN_ASSETS;let version='new',activeImages=[],activeImage=0,baseColor='#458b96',theme='light',paletteKind='fantasy';
-const galleryData={new:[['new-7','书架','内容与阅读进度'],['new-9','书详情','故事氛围与内容层级'],['new-14','发现','社区内容与交流'],['new-19','我的','个人信息与服务']],old:[['old-2','书架','阅读记录与藏书'],['old-0','书架操作','单本图书的操作面板'],['old-1','书架菜单','书架管理入口'],['old-3','发现','广场与社区入口']]};
 const byId=id=>data.screens.find(s=>s.id===id);
-function renderGallery(){renderRedesignStory(version);const g=$('#screen-gallery');g.innerHTML=galleryData[version].map(([id,title,sub])=>{const s=byId(id);return `<figure><button class="screen-button" data-image="${s.src}" data-caption="${title} · ${version==='new'?'2026 改版方案':'2021 年版本'}"><img src="${s.src}" width="${s.width}" height="${s.height}" alt="${title} ${sub}" loading="lazy"></button><figcaption>${title}<span>${sub}</span></figcaption></figure>`}).join('');renderPoster();$$('[data-version]').forEach(b=>{b.classList.toggle('selected',b.dataset.version===version);b.setAttribute('aria-pressed',String(b.dataset.version===version))});}
+function renderGallery(){
+ renderRedesignStory(version);
+ const edition=version==='new'?'2026 改版方案':'2021 年版本';
+ $('#screen-gallery').innerHTML=data.editionPairs.map(page=>{
+  const s=byId(page[version]);
+  return `<figure><button class="screen-button" data-image="${s.src}" data-caption="${page.name} · ${edition}"><img src="${s.src}" width="${s.width}" height="${s.height}" alt="${page.name} ${page.detail}" loading="lazy"></button><figcaption>${page.name}<span>${page.detail}</span></figcaption></figure>`;
+ }).join('');
+ renderPoster();
+}
 function imageOpen(trigger) {
  const group=trigger.closest('.ui-plane, .edition-originals, #poster-grid, #screen-gallery, .standards-detail-montage, #font-scene-grid, .skill-wardrobe');
  const triggers=group?$$('[data-image]',group):[trigger];
@@ -136,6 +143,8 @@ const designAnnotations={
   {x:70,y:38,title:'灰阶也有色相',category:'颜色体系',source:'color',body:'将接近无色相的中性灰，调整为带蓝色倾向的冷灰蓝。变化不只是明暗：文字、分隔和背景保持层次，同时让整页的阅读气质更统一。'},
   {x:73,y:94,title:'工具栏更轻',category:'工具栏',source:'tools',body:'以轻盈、悬浮的工具栏承载导航，让高频入口清晰可见，同时减少对书架内容的视觉干扰。汇报同时强调保留各平台自身的表达特性。'}],
  'new-9':[{x:62,y:95,title:'阅读操作聚焦',category:'工具栏',source:'tools',body:'把阅读作为底部主操作，将辅助入口收拢到同一工具栏中。通过减少功能堆叠，让书籍内容与阅读行动更突出。'}],
+ 'book-2026':[{x:74,y:94,title:'突出立即阅读',category:'工具栏',source:'tools',body:'把加入书架和听书收成两个图标，给「立即阅读」留出更多宽度。读者翻到书友圈和推荐区时，仍能直接开始阅读。'}],
+ 'comments-2026':[{x:74,y:94,title:'给正文留出空间',category:'工具栏',source:'tools',body:'让评论框与收藏、分享和点赞按钮悬浮在正文上，随时可以回应，也能看到页面底部的内容。'}],
  'new-8':[{x:75,y:7,title:'上滑后仍清晰',category:'工具栏',source:'tools',body:'上滑后的顶部工具栏收拢导航与信息，底部保留阅读主操作，让内容浏览与下一步行动保持清楚的层级。'}],
  'new-19':[
   {x:80,y:6,title:'图标统一语气',category:'图标体系',source:'icons',body:'统一线宽、圆角、重心和结构比例，让顶部功能入口更轻，也更容易识别。图标与页面的冷灰蓝配色、按钮和文字共同形成一致的视觉语言。'},

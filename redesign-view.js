@@ -1,23 +1,37 @@
 // A dedicated, full-screen comparison follows the evidence for either recent edition.
 (() => {
   const story = document.querySelector('.redesign-effort');
-  const screens = window.QIDIAN_ASSETS.screens;
-  const cases = [
-    {
-      name:'书架', ids:['old-2','new-7'], title:'让读者先找到正在读的书',
+  const {screens, editionPairs} = window.QIDIAN_ASSETS;
+  const decisions = {
+    书架:{
+      title:'让读者先找到正在读的书',
       notes:[
-        ['顶部层级','把书架和浏览记录移到顶部。阅读时长、排序和筛选紧挨书单，找书时不用来回切换。'],
-        ['底部导航','把通栏导航改成悬浮工具栏，让书单延伸到屏幕底部，用浅红色标出当前页面。']
+        ['顶部导航','我把书架和浏览记录移到顶部，将阅读时长、排序和筛选放在书单上方。'],
+        ['底部导航','把通栏导航改为悬浮栏，让书单延伸到屏幕底部，用浅色底标出当前频道。']
       ]
     },
-    {
-      name:'发现', ids:['old-3','new-14'], title:'让读者一眼看到推荐理由',
+    书详情:{
+      title:'翻到推荐区，也能直接开始阅读',
       notes:[
-        ['顶部层级','我把广场上分散的频道入口收进顶部导航，给首屏的书封和推荐理由留出空间。'],
-        ['底部导航','将发布按钮放在内容右下方，用悬浮导航标出当前频道，读者浏览书单时也能随手发布。']
+        ['上滑后的书名','读者向上滑动时，书名留在顶部，返回和分享分列两侧。翻到书评时，仍能看到书名。'],
+        ['阅读入口','我把「加入书架」和「听书」收成两个图标，把更多空间留给「立即阅读」。']
+      ]
+    },
+    书友圈:{
+      title:'发帖按钮靠右，给帖子让出空间',
+      notes:[
+        ['圈子导航','我把打卡和搜索放在右上角，和左侧的圈名、成员数分开。下方用「动态」和「精选」区分内容。'],
+        ['发帖位置','把发帖按钮从底部居中移到右下角，减少对帖子正文的遮挡，单手浏览时也方便发帖。']
+      ]
+    },
+    评论详情:{
+      title:'读帖时，随手就能回应',
+      notes:[
+        ['顶部操作','上滑后，返回、关注和更多操作悬浮在正文上方。读者看到感兴趣的内容，随时可以关注作者。'],
+        ['评论工具栏','我把评论框放在中间，左侧收藏，右侧分享和点赞。工具栏下方仍能看到正文，阅读时少一道分隔。']
       ]
     }
-  ];
+  };
   const stage = document.createElement('section');
   stage.className = 'edition-compare';
   stage.setAttribute('aria-label','2021 年版本与 2026 年方案对照');
@@ -26,7 +40,7 @@
       <div class="edition-toolbar">
         <span>新旧界面对比</span>
         <div class="edition-switch" role="group" aria-label="选择对比页面">
-          <button type="button">书架</button><button type="button">发现</button>
+          ${editionPairs.map(page=>`<button type="button">${page.name}</button>`).join('')}
         </div>
       </div>
       <h3 aria-live="polite"></h3>
@@ -82,7 +96,8 @@
     areaButtons.forEach((el,i)=>select(el,i===index));
   }
   function updatePage(index) {
-    const record = cases[index];
+    const page = editionPairs[index];
+    const record = decisions[page.name];
     pageButtons.forEach((el,i)=>select(el,i===index));
     get('h3').textContent=record.title;
     record.notes.forEach(([title,body],i)=>{
@@ -92,9 +107,9 @@
       areaButtons[i].querySelector('span').id='edition-note-'+i;
       areaButtons[i].setAttribute('aria-describedby','edition-note-'+i);
     });
-    record.ids.forEach((id,i)=>{
+    [page.old,page.new].forEach((id,i)=>{
       const screen=screens.find(item=>item.id===id);
-      const caption=record.name+' · '+(i?'2026 年方案':'2021 年版本');
+      const caption=page.name+' · '+(i?'2026 年方案':'2021 年版本');
       photos[i].width=screen.width;
       photos[i].height=screen.height;
       photos[i].src=screen.src;
@@ -104,6 +119,7 @@
       originals[i].setAttribute('aria-label','放大查看'+caption);
     });
     slider.value='50';
+    updateArea(0);
     adjust();
   }
   function syncYear(){
@@ -120,7 +136,6 @@
   });
   setSplit(false);
   updatePage(0);
-  updateArea(0);
   syncYear();
   window.addEventListener('qidian:story-ready',syncYear);
 })();
