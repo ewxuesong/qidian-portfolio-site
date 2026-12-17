@@ -14,7 +14,7 @@
 #redesign .chapter-index{grid-column:1}
 #redesign .section-heading h2{grid-column:1}
 #redesign .redesign-timeline{
-  grid-area:1/2/3;align-self:end;display:flex;align-items:center;justify-content:space-between;
+  --entry:76px;grid-area:1/2/3;align-self:end;display:flex;align-items:center;justify-content:space-between;
   margin:0 0 2px;border:0;gap:0
 }
 #redesign .redesign-timeline li{display:flex;align-items:center}
@@ -23,18 +23,21 @@
   content:"";flex:1;height:1px;margin:0 12px 22px;background:var(--edition-rule)
 }
 #redesign .timeline-entry{
-  position:relative;width:auto;min-width:76px;min-height:56px;display:flex;flex-direction:column;
+  position:relative;width:var(--entry);min-width:var(--entry);min-height:56px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px;border:none;background:none;margin:0;padding:4px;
   font-size:13px;font-weight:500;line-height:1.5;color:var(--muted);border-radius:8px;transition:color .2s ease
 }
 #redesign .timeline-year{font-size:clamp(23px,2.1vw,32px);font-weight:500;line-height:1.14;color:inherit;font-variant-numeric:tabular-nums}
 #redesign .timeline-entry:hover,#redesign .timeline-entry.selected{color:var(--accent-text)}
 #redesign .timeline-entry.selected .timeline-year{color:var(--red)}
-#redesign .timeline-entry:before{
-  content:"";position:absolute;bottom:-6px;left:calc(50% - 10px);width:20px;height:3px;border-radius:8px;
-  background:var(--red);transform:scaleX(0);transition:transform .28s ease
+#redesign .redesign-timeline li:first-child{position:relative;container-type:inline-size}
+#redesign .year-cursor{
+  position:absolute;bottom:-6px;left:calc(var(--entry) / 2 - 10px);pointer-events:none;
+  width:20px;height:3px;border-radius:8px;background:var(--red);
+  transition:transform .44s cubic-bezier(.2,.74,.21,1)
 }
-#redesign .timeline-entry.selected:before{transform:scaleX(1)}
+#redesign .redesign-timeline:has([data-version=old].selected) .year-cursor{transform:translateX(100cqi)}
+#redesign .redesign-timeline:has([data-version=new].selected) .year-cursor{transform:translateX(200cqi)}
 
 /* One continuous surface for the selected story and its actual screens. */
 #edition-story{
@@ -43,10 +46,6 @@
   border-radius:var(--card-radius);
   background:radial-gradient(ellipse 60% 110% at 88% 6%,#e4e2f7,transparent 85%),
              radial-gradient(ellipse 54% 95% at 64% 105%,#f7e5e9,transparent 85%),var(--edition-tint)
-}
-#edition-story[data-edition=old]{
-  background:radial-gradient(ellipse 64% 110% at 85% 80%,#dbe5f4,transparent),
-             radial-gradient(ellipse 42% 85% at 55% 10%,#e5e3f6,transparent),var(--edition-tint)
 }
 #redesign .redesign-effort{margin:0;padding:0;background:none;border:none;min-width:0}
 #redesign .effort-visual{display:block}
@@ -71,6 +70,7 @@
 #redesign .effort-detail{margin:0;padding:0;border:0;min-height:5.4em;font-size:13px}
 #redesign .effort-detail p{color:var(--muted);margin:0;font-size:inherit;line-height:1.8;text-wrap:pretty}
 #redesign .edition-collection{min-width:0}
+#redesign:has(#annotation-toggle[aria-pressed=false]) .design-pin{display:none}
 #redesign .edition-latest .design-pin{width:23px;height:23px;font-size:11px;border-width:2px}
 #redesign .gallery-footer{display:flex;flex-direction:row;align-items:center;gap:16px;padding:10px 0 0;margin:14px 0 0;border-top:1px solid #3443691a}
 #redesign .gallery-footer>button{font-size:13px;min-height:36px;padding:0;background:transparent;color:var(--muted);font-weight:500;border:0;white-space:nowrap}
@@ -99,47 +99,46 @@
 @keyframes edition-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #redesign .effort-copy{animation:edition-arrive .38s cubic-bezier(.22,.67,.3,1) backwards}
 
-/* Use the same four screens as the 2021 story and the first frame of the reveal. */
-#edition-story[data-edition=new]{
-  grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px 16px
+/* The two editions share a single layout. Only the year and short account change. */
+#edition-story:not([data-edition=archive]){
+  grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 16px
 }
-#redesign [data-edition=new] .effort-visual{display:grid;grid-template-columns:1fr 44%;gap:0 7%;align-content:center}
-#redesign [data-edition=new] .effort-copy{grid-column:1;grid-row:1/3}
-#redesign [data-edition=new] .effort-summary{max-width:34em;line-height:1.7;text-wrap:balance}
-#redesign [data-edition=new] .effort-path{grid-column:2;align-self:end;margin:0 -4% 6px}
-#redesign [data-edition=new] .effort-detail{grid-column:2;align-self:start;min-height:3.6em}
-#redesign [data-edition=new] .effort-detail p{text-wrap:balance}
-#edition-story[data-edition=old]{--gap:var(--edition-gap);--row-width:100%}
-[data-edition=old] .edition-captions p{display:none}
-[data-edition=old] .edition-captions h4{font-size:14px;font-weight:500}
-[data-edition=old] .edition-captions{margin-top:12px}
-.edition-compare:not([data-phase=after]) .edition-latest .design-pin{visibility:hidden}
+#redesign .redesign-effort:not([data-year="2017"]) .effort-visual{position:relative;display:block}
+#redesign .redesign-effort:not([data-year="2017"]) .effort-copy{padding-right:116px}
+#redesign .redesign-effort:not([data-year="2017"]) .effort-copy h3{margin:0 0 8px}
+#redesign .redesign-effort:not([data-year="2017"]) .effort-summary{max-width:none;line-height:1.7}
+#redesign .edition-process summary{
+  position:absolute;top:0;right:0;min-height:36px;display:inline-flex;align-items:center;
+  gap:6px;font-size:13px;font-weight:500;list-style:none;cursor:pointer;color:var(--muted)
+}
+.edition-process summary::-webkit-details-marker{display:none}
+.edition-process summary:after{
+  content:"";width:14px;height:14px;background:currentColor;
+  mask:url('assets/ui/qidian-icons/arrowDownOutlined.svg') center/contain no-repeat;transition:transform .2s
+}
+.edition-process[open] summary:after{transform:rotate(180deg)}
+#redesign .edition-process:is([open],:hover) summary{color:var(--accent-text)}
+#redesign .process-body{margin-top:18px;padding-top:16px;border-top:1px solid #3443691a}
+#redesign .edition-process .effort-path{margin:0 -8px 8px}
+#redesign .edition-process .effort-detail{min-height:0;text-align:center}
+#edition-story:not([data-phase=after]) :is(.edition-latest .design-pin,.gallery-footer>button){visibility:hidden}
+#edition-story[data-phase=after] .gallery-footer>button{animation:edition-arrive .3s ease-out both}
 
 /* Keep the four pairs on a fixed grid throughout the change of edition. */
 .edition-compare{
-  --hold:1.55s;--step:290ms;--settle:640ms;
-  --phone-max:clamp(150px,(100svh - var(--bar) - 478px) / 2.164,254px);
+  --hold:2.7s;--settle:640ms;
+  --phone-max:clamp(150px,(100svh - var(--bar) - 403px) / 2.164,254px);
   --gap:clamp(16px,2.2vw,36px);
   --row-width:min(100%,4 * var(--phone-max) + 3 * var(--gap));
   isolation:isolate;overflow:hidden;position:relative
 }
-.edition-compare[data-edition=new]:before{
-  content:"";position:absolute;inset:0;z-index:-1;
+.edition-compare:not([data-edition=archive]):before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .55s ease;
   background:radial-gradient(ellipse at 16% 12%,#f4dfe9,transparent 62%),
     radial-gradient(ellipse at 96% 42%,#dfe1f8,transparent 65%),linear-gradient(145deg,#f8f5f8,#eaf1fa)
 }
-.edition-overview,.edition-overview>span,.edition-tools,.edition-play{display:flex;align-items:center}
-#redesign .effort-copy .edition-overview{
-  gap:clamp(12px,1.5vw,24px);margin:0 0 10px;font-weight:500;line-height:1.2;white-space:nowrap
-}
-.edition-overview>span{gap:8px;font-size:14px}
-.edition-overview b{font-size:clamp(28px,2.6vw,38px);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.edition-from{color:var(--muted)}
-.edition-to{color:var(--accent-text)}
-.edition-to b{color:var(--red)}
-.edition-arrow{position:relative;width:clamp(52px,6vw,96px);height:2px;background:#b9bfd0;border-radius:4px}
-.edition-arrow:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#b9bfd0,var(--red))}
-.edition-arrow:after{content:"";position:absolute;right:0;width:8px;height:8px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.edition-compare[data-displayed=new]:before{opacity:1}
+.edition-tools,.edition-play{display:flex;align-items:center}
 .edition-tools{margin-right:auto;gap:14px;color:var(--muted);font-size:13px}
 .edition-play{
   height:36px;padding:0 16px;gap:6px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;
@@ -162,70 +161,46 @@
 .edition-phone [inert]{pointer-events:none}
 .edition-captions{text-align:center;margin-top:14px}
 .edition-captions h4{margin:0;color:var(--ink);font-size:clamp(16px,1.35vw,20px);font-weight:600;line-height:1.4}
-.edition-captions p{margin:6px 0 0;color:var(--muted);font-size:clamp(13px,1.06vw,15px);line-height:1.65}
-.edition-captions p span+span{display:none}
-/* Only the screenshot changes while its frame is slightly recessed. */
-.edition-compare[data-phase=before] :is(.edition-latest,.edition-captions p),
+/* One cue replaces the four pages together and updates the active timeline year. */
+.edition-compare[data-phase=before] .edition-latest,
 .edition-compare[data-phase=after] .edition-prior{visibility:hidden}
-.edition-compare[data-phase=before] .edition-to{opacity:.48}
-.edition-compare[data-phase=before] .edition-from{color:var(--ink)}
-.edition-phone,.edition-captions>div{--start:calc(var(--hold) + var(--order) * var(--step))}
 @keyframes edition-settle{
   0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}
   28%{transform:translateY(2px) scale(.973);animation-timing-function:cubic-bezier(.17,.8,.25,1)}
   100%{transform:none}
 }
 @keyframes edition-replace{from{opacity:0}to{opacity:1}}
-@keyframes edition-note{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@keyframes edition-year{from{opacity:.48}to{opacity:1}}
-@keyframes edition-retire{from{color:var(--ink)}to{color:var(--muted)}}
 .edition-compare[data-phase=changing] .edition-phone{
-  animation:edition-settle var(--settle) both var(--start)
+  animation:edition-settle var(--settle) both var(--hold)
 }
 .edition-compare[data-phase=changing] .edition-latest{
-  animation:edition-replace 110ms ease-in-out calc(var(--start) + 125ms) both
+  animation:edition-replace 110ms ease-in-out calc(var(--hold) + 125ms) both
 }
-.edition-compare[data-phase=changing] .edition-captions p{
-  animation:edition-note 360ms ease-out calc(var(--start) + 260ms) both
-}
-.edition-compare[data-phase=changing] .edition-from{animation:edition-retire .45s ease var(--hold) both}
-.edition-compare[data-phase=changing] .edition-to{animation:edition-year .6s ease calc(var(--hold) + var(--step)) both}
-.edition-compare[data-phase=after] .edition-latest .design-pin{animation:edition-replace .24s ease-out .1s backwards}
-.edition-compare.is-paused .edition-phone:not(.has-started),
-.edition-compare.is-paused .edition-phone:not(.has-started) .edition-latest,
-.edition-compare.is-paused .edition-captions>div:not(.has-started) p,
-.edition-compare:is(.is-paused,.is-stopped) .edition-overview>span,
+.edition-compare[data-phase=after] .edition-latest .design-pin{animation:edition-replace .24s ease-out backwards}
+.edition-compare.is-paused[data-displayed=old] #screen-gallery *,
 .edition-compare.is-stopped #screen-gallery *{animation-play-state:paused!important}
 @media(min-width:981px) and (max-height:870px), (min-width:981px) and (min-aspect-ratio:4/3){
   /* A shallow presentation screen has more room beside the phones than above them. */
-  #edition-story[data-edition=new]{grid-template-columns:minmax(266px,28%) minmax(0,1fr);gap:3%;--gap:var(--edition-gap)}
-  #redesign [data-edition=new] .effort-visual{display:block}
-  #redesign [data-edition=new] .effort-path{margin:22px -8px 8px}
-  #redesign [data-edition=new] .effort-detail{min-height:5.4em}
-  #redesign .effort-copy .edition-overview{gap:10px;margin-bottom:16px}
-  .edition-overview b{font-size:28px}
-  .edition-overview>span{gap:4px;font-size:12px}
-  .edition-arrow{width:44px}
-  .edition-compare{--phone-max:clamp(115px,(100svh - var(--bar) - 345px) / 2.164,215px)}
-  .edition-captions p{font-size:clamp(12px,1vw,14px)}
+  #edition-story:not([data-edition=archive]){grid-template-columns:minmax(272px,29%) minmax(0,1fr);gap:4%;--gap:var(--edition-gap)}
+  #redesign .redesign-effort:not([data-year="2017"]) .effort-copy{padding-right:0}
+  #redesign .redesign-effort:not([data-year="2017"]) .effort-copy h3{font-size:clamp(21px,1.8vw,27px);margin-bottom:12px}
+  #redesign .edition-process summary{position:static;margin-top:12px}
+  #redesign .process-body{margin-top:4px}
+  #redesign .edition-process .effort-detail{text-align:left;min-height:5.4em}
+  .edition-compare{--phone-max:clamp(115px,(100svh - var(--bar) - 302px) / 2.164,222px)}
 }
 @media(max-width:800px),(max-height:680px){
   .edition-compare{--gap:14px}
-  #redesign .effort-copy .edition-overview{gap:12px}
-  .edition-overview b{font-size:26px}
-  .edition-overview>span{font-size:12px;gap:6px}
-  .edition-tools>span,.edition-captions p span:first-child{display:none}
-  .edition-captions p span+span{display:inline}
+  .edition-tools>span{display:none}
   .edition-captions h4{font-size:15px}
-  .edition-captions p{font-size:12px;line-height:1.5;margin-top:4px}
 }
 @media(max-width:580px){
-  #edition-story[data-edition=new]{padding-inline:12px}
-  #redesign [data-edition=new] .effort-visual{padding-inline:4px}
-  #redesign .effort-copy .edition-overview{gap:10px}
-  .edition-overview b{font-size:23px}
-  .edition-arrow{width:36px}
-  .edition-arrow:after{width:6px;height:6px;border-width:1px 1px 0 0}
+  #edition-story:not([data-edition=archive]){padding:16px 12px 12px;gap:18px}
+  #redesign .redesign-effort:not([data-year="2017"]) .effort-visual{padding-inline:4px}
+  #redesign .redesign-effort:not([data-year="2017"]) .effort-copy{padding:0}
+  #redesign .redesign-effort:not([data-year="2017"]) .effort-copy h3{font-size:clamp(16px,4.7vw,21px);padding-right:72px}
+  #redesign .edition-process summary{top:-6px;right:4px;font-size:12px;gap:2px}
+  #redesign .edition-process .effort-detail{text-align:left}
   .edition-compare{--gap:8px}
   #redesign .gallery-footer{gap:10px;margin-top:12px;padding-top:10px}
   #redesign .gallery-footer>button{font-size:12px}
@@ -234,12 +209,10 @@
   .edition-play i{width:14px;height:14px}
   .edition-captions{margin-top:10px}
   .edition-captions h4{font-size:14px}
-  .edition-captions p{font-size:11px;text-wrap:balance}
   #redesign .edition-latest .design-pin{width:17px;height:17px;border-width:1px;font-size:10px}
 }
 @media(max-width:375px){
   .edition-compare{--gap:6px}
-  .edition-captions p{font-size:10px}
   .edition-play{padding-inline:6px}
   #redesign .gallery-footer{gap:6px}
   #redesign .gallery-footer>button{font-size:11px}
@@ -247,14 +220,13 @@
 @media print{
   .edition-compare{break-inside:avoid}
   .edition-compare *{animation:none!important}
-  .edition-compare[data-edition=new] .edition-prior,.edition-compare .gallery-footer{display:none}
-  .edition-compare[data-edition=new] :is(.edition-latest,.edition-captions p){visibility:visible!important}
+  .edition-compare[data-displayed=new] .edition-prior,.edition-compare .gallery-footer{display:none}
+  .edition-compare[data-displayed=new] .edition-latest{visibility:visible!important}
 }
 
 @media(min-width:981px) and (max-height:800px){
-  #edition-story[data-edition=new]{padding-block:18px 14px}
-  #edition-story:not([data-edition=new]){padding-block:28px}
-  #edition-story[data-edition=old]{--row-width:min(100%,max(480px,calc((100svh - 362px) / 2.164 * 4 + 3 * var(--edition-gap))))}
+  #edition-story:not([data-edition=archive]){padding-block:18px 14px}
+  #edition-story[data-edition=archive]{padding-block:28px}
   #redesign .effort-path{margin-top:20px}
 }
 @media(max-width:1100px){
@@ -265,13 +237,12 @@
 @media(max-width:980px){
   #redesign .section-heading{grid-template-columns:1fr 38%;gap:8px 3%}
   #redesign .redesign-timeline li:not(:last-child):after{margin-inline:4px}
-  #redesign .timeline-entry{min-width:64px;font-size:12px}
+  #redesign .redesign-timeline{--entry:64px}
+  #redesign .timeline-entry{font-size:12px}
   #edition-story{grid-template-columns:1fr;gap:24px}
-  #redesign [data-edition]:not([data-edition=archive]) .effort-visual{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;align-content:center}
   #redesign .effort-copy{grid-column:1;grid-row:1/3}
   #redesign .effort-copy h3{font-size:21px;margin:8px 0}
   #redesign .effort-copy h3 br{display:none}
-  #redesign [data-edition]:not([data-edition=archive]) .effort-visual :is(.effort-path,.effort-detail){grid-column:2}
   #redesign .effort-path{align-self:end;margin-block:0 8px}
   #redesign .effort-detail{align-self:start;font-size:13px;min-height:3.6em}
   #redesign [data-edition=archive] .effort-visual{grid-template-columns:minmax(0,1fr) 30%;gap:0 6%}
@@ -284,9 +255,8 @@
   #redesign .section-heading{display:block;margin-bottom:24px}
   #redesign .section-heading h2{margin-block:8px 20px}
   #redesign .timeline-entry{min-height:48px;gap:2px}
-  #redesign .timeline-entry:before{bottom:-4px}
+  #redesign .year-cursor{bottom:-4px}
   #redesign .redesign-timeline li:not(:last-child):after{margin-inline:12px}
-  #redesign [data-edition]:not([data-edition=archive]) .effort-visual,
   #redesign [data-edition=archive] .effort-visual{display:block}
   #redesign .effort-summary{max-width:none}
   #redesign .effort-visual .effort-path{margin:16px -8px 6px}
@@ -306,7 +276,6 @@
   #redesign .action-darkmode .action-float{min-width:24px;width:24px;height:24px;font-size:16px;padding:2px;border-radius:8px}
 }
 @media(max-width:580px){
-  #edition-story[data-edition=old]{--gap:8px;padding-inline:12px}
   #redesign .effort-copy h3{font-size:clamp(18px,5vw,22px)}
   #redesign .effort-copy{max-width:100%}
 }

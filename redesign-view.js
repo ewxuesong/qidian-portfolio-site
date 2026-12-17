@@ -1,12 +1,6 @@
 // Each phone owns its two editions, with one active image at a time.
 (() => {
   const { screens, editionPairs } = window.QIDIAN_ASSETS;
-  const changes = {
-    书架: ['书架与浏览记录置顶', '排序、筛选紧挨书单', '筛选靠近书单'],
-    书详情: ['上滑时仍能看到书名', '底部突出「立即阅读」', '突出阅读入口'],
-    书友圈: ['打卡和搜索移到右上角', '发帖靠右，少遮挡正文', '发帖按钮右移'],
-    评论详情: ['关注入口固定在顶部', '评论框居中，随时回复', '评论框居中']
-  };
   const board = document.getElementById('edition-story');
   const gallery = document.getElementById('screen-gallery');
   function screenButton(page, index, key) {
@@ -20,22 +14,18 @@
   gallery.innerHTML = `
     <div class="edition-stage">
       ${editionPairs.map((page, i) => `
-        <div class="edition-phone" style="--order:${i}">
+        <div class="edition-phone">
           <div class="edition-prior">${screenButton(page, i, 'old')}</div>
           <div class="edition-latest" inert>${screenButton(page, i, 'new')}</div>
         </div>`).join('')}
     </div>
-    <div class="edition-captions">${editionPairs.map((page, i) => {
-      const [line1,line2,brief] = changes[page.name];
-      return `<div style="--order:${i}"><h4>${page.name}</h4><p><span>${line1}<br>${line2}</span><span>${brief}</span></p></div>`;
-    }).join('')}</div>`;
+    <div class="edition-captions">${editionPairs.map(page => `<h4>${page.name}</h4>`).join('')}</div>`;
 
   const stage = board.querySelector('.edition-stage');
   const control = board.querySelector('.edition-play');
   const preview = document.getElementById('image-dialog');
   const images = [...stage.querySelectorAll('img')];
   const phones = [...stage.querySelectorAll('.edition-phone')];
-  const captions = [...gallery.querySelector('.edition-captions').children];
   decorateDesignScreens(stage,'.edition-latest [data-image]');
   let prepared = false, failed = false, fraction = 0, paused = false;
 
@@ -54,45 +44,61 @@
     const current = board.dataset.edition === 'new';
     if (!current || reduced() || failed) {
       board.dataset.phase = current ? 'after' : 'before';
+      showEditionYear(board.dataset.edition);
       board.classList.remove('is-stopped','is-paused');
       phones.forEach(phone => activate(phone, current));
-      control.hidden = true;
+      control.hidden = board.dataset.edition !== 'old' || reduced() || failed || !prepared;
+      control.dataset.mode = 'play';
+      control.lastElementChild.textContent = '播放对比';
       return;
     }
+
     const visible = fraction >= (board.dataset.phase === 'before' ? .7 : .15);
     const running = visible && !document.hidden && !preview.open;
-    if (board.dataset.phase === 'before' && prepared && running) {
-      board.dataset.phase = 'changing';
-    }
+    if (board.dataset.phase === 'before' && prepared && running) board.dataset.phase = 'changing';
     const finished = board.dataset.phase === 'after';
+    const reading = !!board.querySelector('.edition-process[open]');
     board.classList.toggle('is-stopped', !running);
-    board.classList.toggle('is-paused', paused && !finished);
+    board.classList.toggle('is-paused', (paused || reading) && !finished);
     control.hidden = !prepared || board.dataset.phase === 'before';
-    control.dataset.mode = finished ? 'replay' : paused ? 'play' : 'pause';
-    control.lastElementChild.textContent = finished ? '重播' : paused ? '继续' : '暂停';
+    control.dataset.mode = finished ? 'replay' : paused || reading ? 'play' : 'pause';
+    control.lastElementChild.textContent = finished ? '重播' : paused || reading ? '继续' : '暂停';
   }
 
-  function reset(replay = false) {
+  function reset(autoplay) {
     closeDesignCallout();
     paused = false;
-    gallery.querySelectorAll('.has-started').forEach(item => item.classList.remove('has-started'));
-    board.dataset.phase = replay ? 'changing' : 'before';
-    phones.forEach(phone => activate(phone, false));
+    const latest = board.dataset.edition === 'new';
+    const play = autoplay && latest && !reduced() && !failed;
+    const useNew = latest && !play;
+    board.dataset.phase = useNew ? 'after' : 'before';
+    showEditionYear(play ? 'old' : board.dataset.edition);
+    phones.forEach(phone => activate(phone, useNew));
     sync();
   }
   control.addEventListener('click', () => {
-    if (board.dataset.phase === 'after') reset(true);
-    else {
-      paused = !paused;
+    const details = board.querySelector('.edition-process[open]');
+    if (details) details.open = false;
+    if (board.dataset.edition === 'old') {
+      renderRedesignStory('new','old');
+    } else if (board.dataset.phase === 'after') {
+      const poster = document.getElementById('interface-poster');
+      if (!poster.hidden) document.getElementById('show-screens').click();
+      reset(true);
+    } else {
+      paused = details ? false : !paused;
       sync();
     }
   });
-  // A manual pause holds the next phone. Finish any transition already in view
-  // so we never leave two screenshots superimposed while explaining a change.
+  board.addEventListener('toggle', event => {
+    if (event.target.matches('.edition-process')) sync();
+  }, true);
+
+  // The first frame drives the header, copy and all four screens. No separate timer
+  // can run ahead while the tab, comparison, or preview dialog is paused.
   stage.addEventListener('animationstart', event => {
-    if (event.animationName !== 'edition-settle' || board.dataset.phase !== 'changing') return;
-    event.target.classList.add('has-started');
-    captions[phones.indexOf(event.target)].classList.add('has-started');
+    if (event.animationName === 'edition-settle' && event.target === phones[0] &&
+        board.dataset.phase === 'changing') showEditionYear('new');
   });
   stage.addEventListener('animationend', event => {
     if (board.dataset.phase !== 'changing' || board.dataset.edition !== 'new') return;
@@ -102,6 +108,7 @@
     }
     if (event.animationName !== 'edition-settle' || event.target !== phones[phones.length - 1]) return;
     phones.forEach(phone => activate(phone, true));
+    showEditionYear('new');
     board.dataset.phase = 'after';
     sync();
   });
@@ -126,8 +133,8 @@
   exposure.observe(stage);
   document.addEventListener('visibilitychange', sync);
   preview.addEventListener('toggle', sync);
-  window.addEventListener('qidian:story-ready', () => reset());
-  document.getElementById('motion-toggle').addEventListener('click', () => reset());
-  motionQuery.addEventListener('change', () => reset());
-  reset();
+  window.addEventListener('qidian:story-ready', () => reset(board.dataset.displayed === 'old'));
+  document.getElementById('motion-toggle').addEventListener('click', () => reset(false));
+  motionQuery.addEventListener('change', () => reset(false));
+  reset(true);
 })();

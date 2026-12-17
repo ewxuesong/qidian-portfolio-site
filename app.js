@@ -30,7 +30,7 @@ function imageUpdate() {
 }
 $('#prev-image').onclick=()=>{activeImage=(activeImage-1+activeImages.length)%activeImages.length;imageUpdate()};$('#next-image').onclick=()=>{activeImage=(activeImage+1)%activeImages.length;imageUpdate()};
 document.addEventListener('keydown',e=>{if($('#image-dialog').open&&activeImages.length>1){if(e.key==='ArrowLeft')$('#prev-image').click();if(e.key==='ArrowRight')$('#next-image').click()}});
-document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.matches('.timeline-entry.selected'))return;if(b.dataset.history){renderRedesignStory('archive')}if(b.dataset.version){renderRedesignStory(b.dataset.version)}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
+document.addEventListener('click',e=>{const im=e.target.closest('[data-image]');if(im){imageOpen(im);return}const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close'))b.closest('dialog').close();if(b.matches('.timeline-entry')){chooseEdition(b);return}if(b.dataset.font)setFont(b.dataset.font);if(b.dataset.color){baseColor=b.dataset.color;$('#base-color').value=baseColor;renderColor()}if(b.dataset.theme){theme=b.dataset.theme;renderColor()}if(b.dataset.copy)copyColor(b.dataset.copy)});
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $('#legacy-icons').innerHTML=data.legacy.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');$('#unified-icons').innerHTML=data.icons.map(i=>`<img src="${i.src}" alt="${i.title}" title="${i.title}" loading="lazy">`).join('');
 function setFont(font){$('#font-display img').src='assets/specimen/'+font+'.png';renderFontScenes(font);const names={regular:'yuewen-font Regular',medium:'yuewen-font Medium',pixel:'yuewen-pixel'};$$('[data-font]').forEach(b=>{b.classList.toggle('selected',b.dataset.font===font);b.setAttribute('aria-pressed',String(b.dataset.font===font))});$('#font-name').textContent=names[font];[$('#font-display'),...$$('.live-numeral')].forEach(el=>{el.classList.remove('medium','pixel');if(font!=='regular')el.classList.add(font)});if(window.gsap&&!reduced())gsap.fromTo('#font-display',{autoAlpha:.4,y:8},{autoAlpha:1,y:0,duration:.35})}
@@ -122,19 +122,19 @@ function updateColorDiagram(result){
 const designAnnotations={
  'new-7':[
   {x:70,y:38,title:'灰阶也有色相',category:'颜色体系',source:'color',body:'将接近无色相的中性灰，调整为带蓝色倾向的冷灰蓝。变化不只是明暗：文字、分隔和背景保持层次，同时让整页的阅读气质更统一。'},
-  {x:73,y:94,title:'工具栏更轻',category:'工具栏',source:'tools',body:'以轻盈、悬浮的工具栏承载导航，让高频入口清晰可见，同时减少对书架内容的视觉干扰。汇报同时强调保留各平台自身的表达特性。'}],
+  {x:73,y:94,title:'工具栏更轻',category:'工具栏',source:'tools',body:'书架和浏览记录移到顶部，排序、筛选紧挨书单。底部导航改为悬浮工具栏，减少对书架内容的遮挡。'}],
  'new-9':[{x:62,y:95,title:'阅读操作聚焦',category:'工具栏',source:'tools',body:'把阅读作为底部主操作，将辅助入口收拢到同一工具栏中。通过减少功能堆叠，让书籍内容与阅读行动更突出。'}],
- 'book-2026':[{x:74,y:94,title:'突出立即阅读',category:'工具栏',source:'tools',body:'把加入书架和听书收成两个图标，给「立即阅读」留出更多宽度。读者翻到书友圈和推荐区时，仍能直接开始阅读。'}],
- 'comments-2026':[{x:74,y:94,title:'给正文留出空间',category:'工具栏',source:'tools',body:'让评论框与收藏、分享和点赞按钮悬浮在正文上，随时可以回应，也能看到页面底部的内容。'}],
+ 'book-2026':[{x:74,y:94,title:'突出立即阅读',category:'工具栏',source:'tools',body:'上滑时书名留在顶部，底部将加书架和听书收成两个图标，给「立即阅读」留出更多宽度。'}],
+ 'comments-2026':[{x:74,y:94,title:'给正文留出空间',category:'工具栏',source:'tools',body:'关注入口固定在顶部，底部评论框居中，收藏、分享和点赞分列两侧，读到感兴趣的内容就能回复。'}],
  'new-8':[{x:75,y:7,title:'上滑后仍清晰',category:'工具栏',source:'tools',body:'上滑后的顶部工具栏收拢导航与信息，底部保留阅读主操作，让内容浏览与下一步行动保持清楚的层级。'}],
  'new-19':[
   {x:80,y:6,title:'图标统一语气',category:'图标体系',source:'icons',body:'统一线宽、圆角、重心和结构比例，让顶部功能入口更轻，也更容易识别。图标与页面的冷灰蓝配色、按钮和文字共同形成一致的视觉语言。'},
   {x:27,y:34,title:'数字更易辨认',category:'数字与标点',source:'numbers',body:'统一数字的字形与气质，让账户等高频信息更容易扫读；同时调整中文标点、书名号、引号与括号的排布，让阅读节奏更自然。'}],
- 'new-0':[{x:83,y:92,title:'发布入口更自然',category:'工具栏',source:'tools',body:'书友圈减轻顶部导航的视觉重量，发布入口与浏览场景结合。保留社交操作的同时，尽量减少对内容流的遮挡。'}],
+ 'new-0':[{x:83,y:92,title:'发布入口更自然',category:'工具栏',source:'tools',body:'打卡和搜索移到右上角，发帖按钮靠右悬浮，尽量少遮挡正文。'}],
  'new-14':[{x:61,y:94,title:'选中状态清晰',category:'图标体系',source:'icons',body:'底部导航统一图标线性与轮廓，同时拉开默认态和选中态的差异。让较小尺寸的入口仍能准确传达当前位置，避免只追求图标本身的装饰感。'}],
  'new-2':[{x:55,y:23,title:'操作入口保持一致',category:'图标体系',source:'icons',body:'图标体系的升级落实到真实页面的功能入口：统一线宽、轮廓与比例，让不同操作在同一套规则下被识别。'}]
 };
-let annotationsVisible=true,calloutAnchor=null,calloutCloseTimer=null;
+let annotationsVisible=false,calloutAnchor=null,calloutCloseTimer=null;
 const callout=$('#design-callout');
 function closeDesignCallout(){clearTimeout(calloutCloseTimer);if(callout.matches(':popover-open'))callout.hidePopover();if(calloutAnchor)calloutAnchor.setAttribute('aria-expanded','false');calloutAnchor=null}
 function positionDesignCallout(){
@@ -189,7 +189,7 @@ function decorateDesignScreens(root, selector){
  });
 }
 function decorateLargeImage(s){closeDesignCallout();$$('#annotated-large .design-pin').forEach(b=>b.remove());if(s.id)addDesignPins($('#annotated-large'),s.id,false)}
-$('#annotation-toggle').onclick=()=>{annotationsVisible=!annotationsVisible;document.documentElement.classList.toggle('annotations-hidden',!annotationsVisible);$('#annotation-toggle').textContent=annotationsVisible?'隐藏标注':'显示标注';$('#annotation-toggle').setAttribute('aria-pressed',String(annotationsVisible));closeDesignCallout()};
+$('#annotation-toggle').onclick=()=>{annotationsVisible=!annotationsVisible;$('#annotation-toggle').textContent=annotationsVisible?'隐藏标注':'显示标注';$('#annotation-toggle').setAttribute('aria-pressed',String(annotationsVisible));closeDesignCallout()};
 $('.callout-close',callout).onclick=closeDesignCallout;
 callout.addEventListener('toggle',e=>{if(e.newState==='closed'&&calloutAnchor){calloutAnchor.setAttribute('aria-expanded','false');calloutAnchor=null}});
 window.addEventListener('resize',positionDesignCallout);document.addEventListener('scroll',positionDesignCallout,true);
@@ -240,7 +240,7 @@ selectColorCover(0);
 // Each edition pairs a short account of the work with evidence from that year.
 const editionStories = {
  archive: {
-  year:'2017', label:'独立推进并落地', title:['由设计发起的第一次改版'],
+  year:'2017', label:'独立推进并落地', title:'由设计发起的第一次改版',
   summary:'同一功能在不同页面、不同设备上的表现各不相同。我梳理问题、提出改版方案，并争取开发资源。',
   steps:[
    ['梳理问题','我逐页梳理体验问题，找出样式和交互不一致的控件。'],
@@ -250,8 +250,8 @@ const editionStories = {
   ]
  },
  old: {
-  year:'2021', label:'设计与产品共同推进', title:['从精选到书架，','逐页推进改版'],
-  summary:'我和产品团队把界面改版与转化目标结合起来，先改精选页，再回应读者对书架功能的需求。',
+  year:'2021', title:'从精选到书架，逐页改版',
+  summary:'我和产品团队先改精选页，再根据读者反馈调整书架操作。',
   steps:[
    ['明确目标','我和产品团队把转化需求与界面改版放在一起讨论，选定精选页作为起点。'],
    ['改版精选','我围绕用户转化目标，先在精选页推进第一轮调整。'],
@@ -260,8 +260,8 @@ const editionStories = {
   ]
  },
  new: {
-  year:'2026',
-  summary:'我统一了四个页面的灰阶、图标和工具栏，让读者更容易找到阅读、发帖和回复入口。',
+  year:'2026', title:'四个页面，一套设计语言',
+  summary:'我统一了灰阶、图标和工具栏。方案已获业务认可，待排期。',
   steps:[
    ['设计筹备','我统一了圆角、间距和数字样式，在加载、空状态和成功反馈里加入起点的品牌元素。'],
    ['业务认可','我向业务负责人展示四个核心页面的方案，确认了整体改版方向。'],
@@ -270,26 +270,33 @@ const editionStories = {
   ]
  }
 };
-function renderRedesignStory(key){
+// The selected story is the playback target. The highlighted year follows the visible frame.
+function chooseEdition(button){
+ const key=button.dataset.version || 'archive';
+ const board=$('#edition-story');
+ if(board.dataset.edition===key && board.dataset.displayed===key && board.dataset.phase!=='changing')return;
+ renderRedesignStory(key);
+}
+function showEditionYear(key){
+ const board=$('#edition-story');
+ if(board.dataset.displayed===key)return;
+ board.dataset.displayed=key;
  const story=editionStories[key], archive=key==='archive', latest=key==='new';
  const panel=$('.redesign-effort');
- window.dispatchEvent(new Event('qidian:story-reset'));
- $('#edition-story').dataset.edition=key;
  panel.dataset.year=story.year;
- const title=latest ? `<h3 class="edition-overview" aria-label="从 2021 年版本到 2026 年方案">
-      <span class="edition-from"><b>2021</b> 版本</span>
-      <span class="edition-arrow" aria-hidden="true"></span>
-      <span class="edition-to"><b>2026</b> 方案</span>
-    </h3>` : `<span class="effort-edition">${story.year} 年 · ${story.label}</span>
-      <h3>${story.title.join('<br>')}</h3>`;
+ const steps=`<div class="effort-path" role="group" aria-label="改版推进过程"></div>
+    <div class="effort-detail"><p aria-live="polite"></p></div>`;
  panel.innerHTML=`
   <div class="effort-visual">
     <div class="effort-copy" aria-live="polite" aria-atomic="true">
-      ${title}
+      ${archive ? `<span class="effort-edition">${story.year} 年 · ${story.label}</span>` : ''}
+      <h3>${story.title}</h3>
       <p class="effort-summary">${story.summary}</p>
     </div>
-    <div class="effort-path" role="group" aria-label="改版推进过程"></div>
-    <div class="effort-detail"><p aria-live="polite"></p></div>
+    ${archive ? steps : `<details class="edition-process">
+      <summary>推进过程</summary>
+      <div class="process-body">${steps}</div>
+    </details>`}
   </div>`;
  const track=panel.querySelector('.effort-path');
  const note=panel.querySelector('.effort-detail p');
@@ -317,24 +324,30 @@ function renderRedesignStory(key){
       <img class="action-subject" src="assets/web-previews/design-actions/delivery-subject.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
     </figure>`);
  }
- closeDesignCallout();
- $('.redesign-results').hidden=!archive;
- $('.edition-collection').hidden=archive;
- $('.gallery-footer').hidden=!latest;
- $('#screen-gallery').setAttribute('aria-label',latest?'新旧界面对比':'2021 年界面');
- $('#interface-poster').hidden=true;
- $('#show-screens').setAttribute('aria-expanded','false');
- $('#show-screens span').textContent='查看全部 20 个界面';
  $$('.timeline-entry').forEach(b=>{
   const active=archive?b.dataset.history==='2017':b.dataset.version===key;
   b.classList.toggle('selected',active);
   b.setAttribute('aria-pressed',String(active));
  });
+}
+
+function renderRedesignStory(key, firstFrame=key){
+ const archive=key==='archive', latest=key==='new';
+ window.dispatchEvent(new Event('qidian:story-reset'));
+ $('#edition-story').dataset.edition=key;
+ showEditionYear(firstFrame);
+ closeDesignCallout();
+ $('.redesign-results').hidden=!archive;
+ $('.edition-collection').hidden=archive;
+ $('.gallery-footer').hidden=archive;
+ $('#screen-gallery').setAttribute('aria-label',latest?'新旧界面对比':'2021 年界面');
+ $('#interface-poster').hidden=true;
+ $('#show-screens').setAttribute('aria-expanded','false');
+ $('#show-screens span').textContent='查看全部 20 个界面';
  window.dispatchEvent(new Event('qidian:story-ready'));
 }
 
-// Initialize the layered illustration for the default timeline selection.
-renderRedesignStory('new');
+renderRedesignStory('new',reduced()?'new':'old');
 
 // Mount the Spline export only while this study is visible and motion is enabled.
 (()=>{
