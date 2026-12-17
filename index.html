@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从 2017 到 2026，回顾我在起点读书负责的界面改版、设计规范、走查、素材治理、字体优化、动态取色与 AI 协作。"><title>起点读书 · 从阅读体验到设计体系</title><link rel="icon" type="image/png" href="assets/qidian-favicon.png?v=2"><link rel="stylesheet" href="style.css?v=fdf08222efdd"><script defer src="vendor/gsap.min.js?v=96c01b81f44a"></script><script defer src="assets-data.js?v=05b6df1ff472"></script><script defer src="cover-colors.js?v=762b6045eb93"></script><script defer src="color-rules.js?v=a0cba60b27da"></script><script defer src="app.js?v=a9c8ab14baec"></script><link rel="stylesheet" href="reading.css?v=49eaafc78341">
-<link rel="stylesheet" href="flows-mobile.css?v=c04ed476e264">
+<link rel="stylesheet" href="flows-mobile.css?v=195faa17d51e">
 <link rel="stylesheet" href="ai-demo.css?v=7a82b6c153b2">
 <script defer src="reading.js?v=a10963aad3ee"></script>
 <script defer src="flows-mobile.js?v=e242b21e7f8d"></script>
 <script defer src="ai-demo.js?v=13276913ae71"></script><link rel="stylesheet" href="asset-workbench.css?v=02a53250827a">
-<link rel="stylesheet" href="chapter-cases.css?v=46baaf68efb0">
+<link rel="stylesheet" href="chapter-cases.css?v=03e47d53e524">
 <script defer src="asset-workbench.js?v=5403c71a4eaf"></script>
-<script defer src="chapter-cases.js?v=8747ebc9a693"></script>
+<script defer src="chapter-cases.js?v=ad9fe8fd53bf"></script>
 <link rel="stylesheet" href="labs-view.css?v=3d4b23c5237a">
 <script defer src="labs-view.js?v=45dfbed46512"></script>
 <link rel="stylesheet" href="redesign-view.css?v=4a9a9d8c6d83">
@@ -149,27 +149,6 @@
       </section>
     </div>
   </figure>
-  <section class="guide-case" aria-labelledby="guide-example">
-    <div class="guide-explain">
-      <span class="map-example-label">规范应用示例</span>
-      <h3 id="guide-example">「加入书架」什么时候能点？</h3>
-      <p>以批量选书为例。除了按钮的颜色和尺寸，我还把它在不同操作下的状态写进规范，方便设计和开发逐项核对。</p>
-      <div class="guide-states" role="group" aria-label="试用不同按钮状态">
-        <button type="button" aria-pressed="false"><i></i><b>禁用</b><span>还没选书时，按钮不可点</span></button>
-        <button type="button" aria-pressed="true"><i></i><b>可用</b><span>选中至少一本书后，开放操作</span></button>
-        <button type="button" aria-pressed="false"><i></i><b>加载</b><span>提交后显示进度，防止重复添加</span></button>
-      </div>
-      
-    </div>
-    <div class="guide-prototype">
-      <div class="guide-sample">
-        <div class="guide-progress"><strong>选择你想读的书</strong><span>已选 2 本</span></div>
-        <div class="guide-books" role="group" aria-label="选书示例"><button type="button" aria-pressed="true"><img alt="" src="assets/web-previews/color-cover-2.webp" loading="lazy" width="90" height="120"><i><img alt="" src="assets/ui/qidian-icons/check12Outlined.svg" width="14" height="14"></i><span>宿命之环</span></button><button type="button" aria-pressed="false"><img alt="" src="assets/web-previews/color-cover-3.webp" loading="lazy" width="90" height="120"><i><img alt="" src="assets/ui/qidian-icons/check12Outlined.svg" width="14" height="14"></i><span>万相之王</span></button><button type="button" aria-pressed="true"><img alt="" src="assets/web-previews/color-cover-5.webp" loading="lazy" width="90" height="120"><i><img alt="" src="assets/ui/qidian-icons/check12Outlined.svg" width="14" height="14"></i><span>夜的命名术</span></button></div>
-        <button type="button" class="guide-submit"><img src="assets/ui/button/loading.svg" width="18" height="18" alt="" hidden><span>加入书架</span></button>
-      </div>
-      <span class="guide-tip" role="status">交互示例 · 点击书封可更改选择</span>
-    </div>
-  </section>
   <div class="standards-library standards-catalog"><section class="catalog-switch" role="group" aria-label="设计资料分类"></section><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">01</span><h3>设计规范</h3><p>建立跨页面、跨设备的共同设计依据。</p></div><span class="standards-count">6 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2022.11</span></div><h4>风格指南</h4><p>设计风格与表达的基础指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2023</span></div><h4>视觉规范</h4><p>覆盖弹窗、卡片、图片与视频查看器、文本展示、Loading 等界面细节。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2024.8</span></div><h4>2024 起点设计规范</h4><p>全局基础、互动反馈、业务模式、基础组件、内容运营与文案指南。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2026.6</span></div><h4>宽屏适配规范</h4><p>面向宽屏与大屏场景的界面适配规范。</p></article><article class="standard-card"><div class="standard-card-meta"><span>设计指南</span><span>2025</span></div><h4>帮助中心文档规范</h4><p>统一帮助中心文档的设计表达。</p></article><article class="standard-card"><div class="standard-card-meta"><span>归档规范</span><span>已归档</span></div><h4>动画规范归档</h4><p>保留历史动画规范，作为后续设计的参考。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">02</span><h3>组件与场景研究</h3><p>围绕高频控件和阅读场景，沉淀设计依据。</p></div><span class="standards-count">7 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>基础组件</h4><p>基础组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>按钮研究</h4><p>按钮组件的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>专题研究</span></div><h4>图标研究</h4><p>图标表达与使用的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>红点研究</h4><p>红点提示的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>功能提示弹窗</h4><p>功能提示类弹窗的设计研究。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>阅读器研究</h4><p>覆盖菜单、字号与行距、排版、皮肤映射、手势和横屏逻辑。</p></article><article class="standard-card"><div class="standard-card-meta"><span>专题研究</span><span>2025</span></div><h4>业务相关研究</h4><p>围绕具体业务场景开展设计研究。</p></article></div></div><div class="standards-group"><div class="standards-group-heading"><div><span class="small-label">03</span><h3>协作与资源</h3><p>让设计资料与交付辅助工具可以持续复用。</p></div><span class="standards-count">2 项</span></div><div class="standards-card-grid"><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>2025</span></div><h4>素材</h4><p>集中整理设计素材与资源。</p></article><article class="standard-card"><div class="standard-card-meta"><span>资源工具</span><span>协作工具</span></div><h4>QD Helper</h4><p>封面、注释、尺寸、动画、链接、箭头、间距与标题等辅助内容。</p></article></div></div></div></section>
 <section id="operations" class="chapter wrap" aria-labelledby="operations-title">
   <div class="section-heading">

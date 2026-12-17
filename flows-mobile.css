@@ -106,8 +106,6 @@
 .check-list{transform:translate(-12%,-42%) rotate(5deg);display:grid;gap:8px;padding:14px 18px;font-size:12px}
 .check-list span{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .check-list span::before{--map-icon:url('assets/ui/qidian-icons/checkOutlined.svg');color:var(--map-accent)}
-.map-example-label{display:block;font-size:13px;line-height:20px;color:var(--accent-text);margin-bottom:12px}
-#standards .guide-case{margin-bottom:24px}
 #standards .standards-library{scroll-margin-top:8px}
 #standards .standards-group{scroll-margin-top:68px}
 /* A shared left-to-right reading direction, even after the two routes merge. */
@@ -257,11 +255,6 @@
   .map-dialog{width:calc(100% - 20px)}
   .map-dialog-head{margin-bottom:16px}
   .map-dialog .guide-phase{display:block}
-}
-@media(max-width:760px){
-  #standards .guide-case:not(:has(.guide-open)){padding-bottom:24px}
-  #standards .guide-states{position:relative;padding-bottom:30px}
-  #standards .guide-states button[aria-pressed=true] span{position:absolute;bottom:0;left:0;right:0;display:block;text-align:center;font-size:13px;line-height:20px;pointer-events:none}
 }
 @media(min-width:901px) and (max-height:800px){
   .guide-journey{--art-size:144px}

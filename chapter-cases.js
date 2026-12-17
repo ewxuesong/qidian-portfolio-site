@@ -3,49 +3,6 @@
   const one = (s,r=document)=>r.querySelector(s);
   const all = (s,r=document)=>[...r.querySelectorAll(s)];
   const select = (buttons,index)=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-  const guide=one('.guide-case');
-  const states=all('.guide-states button',guide);
-  const books=all('.guide-books button',guide);
-  const submit=one('.guide-submit',guide);
-  const tip=one('.guide-tip',guide);
-  let busy=false, timer;
-  function renderBooks(message){
-    const count=books.filter(b=>b.getAttribute('aria-pressed')==='true').length;
-    const next=busy?2:count?1:0;
-    select(states,next);
-    one('.guide-progress span',guide).textContent='已选 '+count+' 本';
-    books.forEach(book=>book.disabled=busy);
-    submit.disabled=!count||busy;
-    submit.setAttribute('aria-busy',String(busy));
-    one('img',submit).hidden=!busy;
-    one('span',submit).textContent=busy?'加载中…':'加入书架';
-    tip.textContent=message||['请先点选一本书','交互示例 · 点击书封可更改选择','正在加入示例书架，请勿重复提交'][next];
-    return count;
-  }
-  function loadBooks(){
-    if(busy)return;
-    busy=true;
-    const count=renderBooks();
-    timer=setTimeout(()=>{
-      busy=false;
-      renderBooks('已将 '+count+' 本书加入示例书架，可重新体验');
-    },1800);
-  }
-  books.forEach(book=>book.addEventListener('click',()=>{
-    book.setAttribute('aria-pressed',String(book.getAttribute('aria-pressed')!=='true'));
-    renderBooks();
-  }));
-  states.forEach((btn,i)=>btn.addEventListener('click',()=>{
-    if(i===2&&busy)return;
-    clearTimeout(timer);busy=false;
-    if(i!==2||!books.some(b=>b.getAttribute('aria-pressed')==='true')){
-      books.forEach((b,n)=>b.setAttribute('aria-pressed',String(i!==0&&n!==1)));
-    }
-    if(i===2)loadBooks();else renderBooks();
-  }));
-  submit.addEventListener('click',loadBooks);
-  renderBooks();
-
   // Keep all the original catalog pages and artwork addressable, with shorter chapter defaults.
   const skills=one('#skills');
   const families=all('.skill-family',skills);
