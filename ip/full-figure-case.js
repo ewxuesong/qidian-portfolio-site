@@ -11,8 +11,8 @@ export async function buildFull(scene, load) {
     ['bottom', W,D, [0,-H/2,0], [Math.PI/2,0,0]]
   ];
   const maps = await Promise.all([
-    ...faces.map(([name]) => load('full-package146/' + name + '.png')),
-    load('full-figure-case103.png')
+    ...faces.map(([name]) => load('full-package146/' + name + '.webp')),
+    load('full-figure-case103.webp')
   ]);
   const pack = new THREE.Group();
   pack.name = 'full-figure-six-face-packaging';

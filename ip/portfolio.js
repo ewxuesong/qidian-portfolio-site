@@ -104,7 +104,7 @@
   }
   function shouldPlay(){
     return home.dataset.scene==='0' && inView && !document.hidden && !cinema.open && !viewer.open &&
-      (optedIn ?? !motion.matches)
+      (optedIn ?? (!motion.matches && !navigator.connection?.saveData))
   }
   function syncOpening(){
     if(!shouldPlay()){
@@ -114,7 +114,7 @@
     }
     if(!opening.paused || pending)return
     opening.muted=true
-    if(!opening.hasAttribute('src'))opening.src=opening.dataset.src
+    if(!opening.hasAttribute('src'))opening.src=matchMedia('(max-width: 760px)').matches ? 'assets/edition/cloud-mobile.mp4' : opening.dataset.src
     pending=true
     opening.play().catch(err=>{
       if(err.name!=='AbortError')optedIn=false

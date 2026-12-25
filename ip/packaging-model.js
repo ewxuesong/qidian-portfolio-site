@@ -18,7 +18,7 @@ async function buildChibi(scene, load, renderer) {
   renderer.toneMappingExposure = 1.1;
   const [sideA, sideB, top, bottom, person, interior, base, figurine] = await Promise.all([
     'a36.webp','a37.webp','a34.webp','a31.webp','a32.webp',
-    'package-open/interior.png','package-open/floor.png','package-open/figurine.png'
+    'package-open/interior.webp','package-open/floor.webp','package-open/figurine.webp'
   ].map(load));
   const group = new THREE.Group();
   scene.add(group);
@@ -106,7 +106,7 @@ async function mount() {
     return map;
   }
   const model = full
-    ? await (await import('./full-figure-case.js?v=152')).buildFull(scene,load)
+    ? await (await import('./full-figure-case.js?v=webp153')).buildFull(scene,load)
     : await buildChibi(scene,load,renderer);
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
