@@ -873,7 +873,7 @@ dialog[open]{display:flex;flex-direction:column}
 #character-home[data-scene="0"] .opening-frame,
 #character-home[data-scene="0"] .scene-art{transition:opacity .28s ease}
 #character-home[data-scene="0"].opening-ready .opening-frame{
- opacity:1;background-image:url("assets/edition/cloud-start.jpg")
+ opacity:1;background-image:url("assets/edition/cloud-start.webp")
 }
 #character-home[data-scene="0"].opening-ready .scene-art{opacity:0}
 #character-home[data-scene="0"].opening-ready::after{

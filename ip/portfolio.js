@@ -104,7 +104,7 @@
   }
   function shouldPlay(){
     return home.dataset.scene==='0' && inView && !document.hidden && !cinema.open && !viewer.open &&
-      (optedIn ?? (!motion.matches && !navigator.connection?.saveData))
+      (optedIn ?? (!motion.matches && !navigator.connection?.saveData && !['slow-2g','2g'].includes(navigator.connection?.effectiveType)))
   }
   function syncOpening(){
     if(!shouldPlay()){
@@ -114,7 +114,12 @@
     }
     if(!opening.paused || pending)return
     opening.muted=true
-    if(!opening.hasAttribute('src'))opening.src=matchMedia('(max-width: 760px)').matches ? 'assets/edition/cloud-mobile.mp4' : opening.dataset.src
+    if(!opening.hasAttribute('src')){
+      const network=navigator.connection
+      const lighter=matchMedia('(max-width: 760px)').matches || network?.saveData ||
+        ['slow-2g','2g','3g'].includes(network?.effectiveType)
+      opening.src=lighter ? 'assets/edition/cloud-mobile.mp4' : opening.dataset.src
+    }
     pending=true
     opening.play().catch(err=>{
       if(err.name!=='AbortError')optedIn=false

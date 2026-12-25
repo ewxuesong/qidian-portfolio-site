@@ -7,7 +7,7 @@
     const image = screens.find(s => s.id === page[key]);
     const caption = page.name + (key === 'old' ? ' · 2021 版本' : ' · 2026 方案');
     return `<button type="button" data-image="${image.src}" data-pair="${index}" data-caption="${caption}" aria-haspopup="dialog" aria-label="放大查看${caption}">
-      <img loading="lazy" decoding="async" width="${image.width}" height="${image.height}" src="${image.src}" alt="${caption}">
+      <img loading="lazy" decoding="async" width="${image.width}" height="${image.height}" data-edition-src="${image.src}" alt="${caption}">
     </button>`;
   }
 
@@ -119,12 +119,13 @@
     preload.disconnect();
     await Promise.allSettled(images.map(img => {
       img.loading = 'eager';
+      img.src = img.dataset.editionSrc;
       return img.decode();
     }));
     prepared = images.every(img => img.naturalWidth > 0);
     failed = !prepared;
     sync();
-  }, {rootMargin:'800px 0px'});
+  }, {rootMargin:'310px 0px'});
   const exposure = new IntersectionObserver(([entry]) => {
     fraction = entry.intersectionRatio;
     sync();
