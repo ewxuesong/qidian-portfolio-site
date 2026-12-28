@@ -77,17 +77,59 @@
 .tool-output .skill-site-copy p,.tool-output .skill-site-tags,.tool-output .skill-site .small-label{display:none}
 .tool-output .skill-site-preview{width:min(100%,510px);margin:auto}
 .tool-output .skill-site-link{margin:0;padding:0;border:0;background:none}
-.api-preview{display:grid;grid-template-columns:38% 62%;background:white;border-radius:16px;overflow:hidden}
-.api-preview>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+/* QD Button heights 4xl / 2xl / lg / sm. Reserve the largest slot so
+   changing a variant never shifts the code panel or the two selectors. */
+.api-output{--qd-primary:var(--red);--qd-primary-soft:#fff6f6;--qd-pressed:rgb(0 0 0 / 8%);min-width:0}
+.api-preview{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);background:#fff;border-radius:16px;overflow:hidden}
+.api-preview>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .api-preview pre{display:grid;align-items:center;margin:0;min-width:0;padding:18px 22px;background:#1e2235;color:#dee4ff;overflow:auto;font:13px/1.65 ui-monospace,Menlo,monospace}
-.api-preview code{font:inherit}
-.api-sample{border-radius:99px;line-height:40px;padding:0 16px;background:#e5353e;color:#fff;font-size:14px}
-.api-sample[data-size=medium]{font-size:12px;line-height:32px;padding:0 10px}
-.api-sample[data-size=small]{font-size:10px;line-height:24px;padding:0 10px}
-.api-sample[data-type=secondary]{background:#ffe5e7;color:#bc2231}
-.api-options{flex-wrap:wrap;gap:20px}
-.api-options label{gap:8px;font-size:14px}
-.api-options select{padding:6px 10px;min-height:36px;background:#fff;border:1px solid #e1e2eb;border-radius:8px}
+.api-preview code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.api-button-box{display:grid;place-items:center;min-height:48px}
+.api-sample{
+  --button-height:40px;--button-pad:16px;--button-type:14px;
+  display:inline-grid;place-items:center;position:relative;white-space:nowrap;
+  height:var(--button-height);padding:0 var(--button-pad);border:0;border-radius:999px;
+  font:inherit;font-size:var(--button-type);font-weight:500;line-height:1.4;
+  background:var(--qd-primary);color:#fff;touch-action:manipulation
+}
+.api-sample[data-size=largest]{--button-height:48px;--button-type:16px}
+.api-sample[data-size=medium]{--button-height:32px;--button-pad:10px;--button-type:12px}
+.api-sample[data-size=small]{--button-height:24px;--button-pad:10px;--button-type:10px}
+.api-sample[data-type=secondary]{background:var(--qd-primary-soft);color:var(--accent-text)}
+.api-sample[data-type=secondary] img{filter:brightness(.28)}
+.api-sample[aria-busy=true]{cursor:progress}
+.api-sample[aria-busy=true] span{opacity:0}
+.api-sample img{position:absolute;width:1.4em;height:1.4em;animation:api-spin .75s linear infinite}
+.api-sample:active{box-shadow:inset 0 0 0 60px var(--qd-pressed)}
+@keyframes api-spin{to{transform:rotate(1turn)}}
+.api-options{display:grid;grid-template-columns:minmax(124px,168px) minmax(168px,204px);gap:20px}
+.api-options label{gap:8px;font-size:14px;white-space:nowrap;min-width:0}
+.api-options select{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;height:40px;
+  font:inherit;line-height:1.4;color:var(--ink);color-scheme:light;
+  background:#fff url("assets/ui/qidian-icons/arrowDownOutlined.svg") right 12px center / 16px 16px no-repeat;
+  border:1px solid #cfd5e2;border-radius:10px;cursor:pointer;padding:0 36px 0 12px
+}
+.api-options select:hover{border-color:#a6afc0}
+.api-options select:focus-visible{outline:2px solid var(--qd-primary);outline-offset:2px}
+@supports (appearance:base-select){
+  @media (pointer:fine){
+    .api-options select,.api-options select::picker(select){appearance:base-select}
+    .api-options select{align-items:center}
+    .api-options select::picker-icon{display:none}
+    .api-options select::picker(select){
+      padding:4px;border:1px solid var(--line);border-radius:12px;
+      background:white;color:var(--ink);font-size:14px;box-shadow:0 8px 24px #18213b1c
+    }
+    .api-options option{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:36px;padding:6px 8px;border-radius:8px}
+    .api-options option:hover,.api-options option:focus-visible{background:var(--surface)}
+    .api-options option:checked{color:var(--accent-text);background:var(--qd-primary-soft)}
+    .api-options option::checkmark{content:"";order:1;width:12px;height:12px;background:currentColor;mask:url("assets/ui/qidian-icons/check12Outlined.svg") center/contain no-repeat}
+  }
+}
+@media(pointer:coarse){
+  .api-options label select{height:44px;font-size:16px}
+}
 .look-tabs{width:fit-content;display:flex;gap:4px;padding:4px;border-radius:99px;background:#dbe0ec}
 #skills .skill-wardrobe-collection{border:0;margin:16px 0 0;padding:0;animation:case-change .3s ease-out}
 #skills .skill-wardrobe-heading{margin-bottom:8px}
@@ -129,8 +171,9 @@
   .api-preview{grid-template-columns:1fr}
   .api-preview>div{height:68px;flex-direction:row}
   .api-preview pre{padding:12px;font-size:12px}
-  .api-options{gap:12px}
-  .api-options label,.api-options select{font-size:13px}
+  .api-options{grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px}
+  .api-options label{flex-direction:column;align-items:stretch;gap:4px;font-size:13px;color:var(--muted)}
+  .api-options select{flex:none;height:44px;font-size:14px;padding-left:10px;padding-right:28px;background-position:right 8px center}
   .look-tabs{width:100%;justify-content:space-between;gap:0}
   .look-tabs button{flex:1;font-size:13px;padding:8px 0}
   .skill-wardrobe .skill-wardrobe-kicker{display:none}
@@ -138,7 +181,7 @@
 @media(max-width:360px){
   .token-reading img{display:none}
   .trial-top h4{font-size:15px}
-  .api-options{gap:6px}.api-options select{padding:4px}
+  .api-options{gap:8px}
   .look-tabs button{font-size:12px}
 }
 

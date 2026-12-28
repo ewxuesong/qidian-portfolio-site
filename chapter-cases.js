@@ -48,10 +48,20 @@
       '<div><strong>宿命之环</strong><span>爱潜水的乌贼</span></div><span class="token-action">继续阅读</span></div>'+
       '<div class="token-keys"><span><i></i>标题 <b>18 / 26</b></span><span><i></i>辅助信息 <b>14 / 22</b></span><span><i></i>主按钮 <b>40 px</b></span></div></div>'+
       '<p>切换明暗模式，比较同一张书卡的文字和背景。</p></div>'+
-    '<div class="api-output"><div class="trial-top"><h4>导出按钮属性</h4><a download="Button.example.json">下载 JSON<img alt="" src="assets/ui/qidian-icons/downloadOutlined.svg" width="16" height="16"></a></div>'+
-    '<div class="api-preview"><div><span>按钮预览</span><span class="api-sample">加入书架</span></div><pre><code></code></pre></div>'+
-    '<div class="api-options"><label>类型<select aria-label="按钮类型"><option value="primary">主要</option><option value="secondary">次要</option></select></label><label>尺寸<select aria-label="按钮尺寸"><option value="large">大 · 40</option><option value="medium">中 · 32</option><option value="small">小 · 24</option></select></label></div>'+
-    '<p>本地示例 · 根据所选变体导出当前按钮的属性。</p></div>';
+    '<div class="api-output" id="skill-button-api"><div class="trial-top"><h4>导出按钮属性</h4><a download="Button.example.json">下载 JSON<img alt="" src="assets/ui/qidian-icons/downloadOutlined.svg" width="16" height="16"></a></div>'+
+    '<div class="api-preview">'+
+      '<div><span>按钮预览</span><div class="api-button-box">'+
+        '<button type="button" class="api-sample" aria-describedby="api-help">'+
+          '<img src="assets/ui/button/loading.svg" alt="" width="20" height="20" hidden><span>加入书架</span>'+
+        '</button>'+
+      '</div></div>'+
+      '<pre><code aria-label="当前按钮的 JSON 属性"></code></pre>'+
+    '</div>'+
+    '<div class="api-options">'+
+      '<label>类型<select aria-label="按钮类型"><option value="primary">主要</option><option value="secondary">次要</option></select></label>'+
+      '<label>尺寸<select aria-label="按钮尺寸"><option value="largest">特大 · 48 px</option><option value="large" selected>大 · 40 px</option><option value="medium">中 · 32 px</option><option value="small">小 · 24 px</option></select></label>'+
+    '</div>'+
+    '<p id="api-help" role="status"></p></div>';
   studio.append(out);
   const api=one('.api-output',out);
   const tokens=one('.token-trial',out);
@@ -63,18 +73,54 @@
     tokens.classList.toggle('trial-dark',i===1);
   }));
   select([...modes.children],0);
+  // Render the live button and the downloadable example from the same values.
   const [kind,size]=all('select',api);
-  function exportExample(){
-    const info={component:'Button',title:'加入书架',type:kind.value,size:size.value,shape:'circle',state:'enabled'};
+  const sample=one('.api-sample',api);
+  const caption=one('span',sample);
+  const spinner=one('img',sample);
+  const download=one('a[download]',api);
+  const help=one('#api-help',api);
+  let added=false, pending=null;
+  function renderExample(){
+    const busy=pending!==null;
+    const info={
+      component:'Button',title:added?'已加入书架':'加入书架',
+      type:kind.value,size:size.value,shape:'circle',state:busy?'loading':'enabled'
+    };
+    sample.dataset.type=info.type;
+    sample.dataset.size=info.size;
+    sample.setAttribute('aria-busy',String(busy));
+    sample.setAttribute('aria-disabled',String(busy));
+    sample.setAttribute('aria-pressed',String(added));
+    spinner.hidden=!busy;
+    caption.textContent=info.title;
+    help.textContent=busy?'正在加入示例书架，请稍候。':added?'已加入示例书架，再点一次可移出。':'点击按钮试用，或下载当前配置的 JSON 文件。';
     const raw=JSON.stringify(info,null,2);
     one('code',api).textContent=raw;
-    one('a',api).href='data:application/json;charset=utf-8,'+encodeURIComponent(raw);
-    const sample=one('.api-sample',api);
-    sample.dataset.size=size.value;
-    sample.dataset.type=kind.value;
+    download.href='data:application/json;charset=utf-8,'+encodeURIComponent(raw);
   }
-  [kind,size].forEach(el=>el.addEventListener('change',exportExample));
-  exportExample();
+  function resetPreview(){
+    clearTimeout(pending);
+    pending=null;
+    added=false;
+    renderExample();
+  }
+  sample.addEventListener('click',()=>{
+    if(pending!==null)return;
+    if(added){resetPreview();return}
+    pending=setTimeout(()=>{
+      pending=null;
+      added=true;
+      renderExample();
+    },800);
+    renderExample();
+  });
+  for(const control of [kind,size]){
+    control.addEventListener('input',resetPreview);
+    control.addEventListener('change',resetPreview);
+  }
+  window.addEventListener('pageshow',renderExample);
+  renderExample();
   const outputs=[tokens,site,api];
   function tool(index){
     select(toolControls,index);
@@ -101,7 +147,8 @@
     if(fold)fold.open=true;
     if(wardrobe.contains(target))family(1);
     if(site.contains(target)){family(0);tool(1)}
-    if(fold||wardrobe.contains(target)||site.contains(target))target.scrollIntoView({behavior:'instant'});
+    if(api.contains(target)){family(0);tool(2)}
+    if(fold||wardrobe.contains(target)||site.contains(target)||api.contains(target))target.scrollIntoView({behavior:'instant'});
   }
   window.addEventListener('hashchange',reveal);
   reveal();
