@@ -209,7 +209,7 @@
     film.src = videoFiles[i];
     film.play().catch(() => {});
   }
-  $('.watch-film').addEventListener('click', () => {
+  $('.watch-details').addEventListener('click', () => {
     demo.showModal();
     playDemo(currentVideo);
   });
@@ -218,11 +218,35 @@
     film.removeAttribute('src');
     film.load();
   });
+  // Both entrances share a single, on-demand player. Keep normal links as a fallback.
+  const trailerDialog = $('#trailer-dialog');
+  const trailer = $('#trailer-video');
+  const trailerError = $('#trailer-error');
+  $$('[data-trailer]').forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !trailerDialog.showModal) return;
+    event.preventDefault();
+    trailerError.hidden = true;
+    trailerDialog.showModal();
+    trailer.src = link.href;
+    trailer.play().catch(() => {
+      // Native controls remain available if playback needs another tap.
+      if (trailerDialog.open && trailer.error) trailerError.hidden = false;
+    });
+  }));
+  trailer.addEventListener('error', () => {
+    if (trailerDialog.open) trailerError.hidden = false;
+  });
+  trailerDialog.addEventListener('close', () => {
+    trailer.pause();
+    trailer.removeAttribute('src');
+    trailer.load();
+  });
   $$('dialog').forEach(dialog => {
     new MutationObserver(syncVideoPlayback).observe(dialog,{attributes:true,attributeFilter:['open']});
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && demo.open) film.pause();
+    if (document.hidden && trailerDialog.open) trailer.pause();
   });
   $('#image-dialog').addEventListener('close', () => $('#large-image').removeAttribute('src'));
 })();

@@ -618,3 +618,55 @@ html:has(dialog[open]){overscroll-behavior:none}
   .skill-card{padding:12px;gap:6px 12px}
   .effort-step b{font-size:11px}
 }
+
+/* The 2026 film shares the chapter's frame and the cover's play action. */
+.trailer-cover{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  margin-top:32px;padding:4% 6.5%;position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--card-radius);background:white;color:var(--ink);
+  width:100%;aspect-ratio:3.1;min-height:252px;text-decoration:none
+}
+.trailer-cover::after{content:"";position:absolute;inset:0;border:1px solid #27395421;border-radius:inherit;pointer-events:none}
+.trailer-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.trailer-kicker{display:flex;align-items:center;gap:10px;color:var(--accent-text);font-size:clamp(13px,1.1vw,16px);letter-spacing:.1em;font-weight:500}
+.trailer-kicker::before{content:"";width:24px;height:2px;background:var(--red)}
+.trailer-title{margin:12px 0 28px;font:700 clamp(48px,5.5vw,80px)/1.18 var(--literary);letter-spacing:.035em}
+.trailer-title span{color:#bf1f2c}
+.trailer-play{display:inline-flex;align-items:center;gap:9px;padding:0 22px 0 18px;height:48px;border-radius:99px;background:#18202e;color:white;font-weight:500;font-size:15px;box-shadow:0 6px 18px #111b2b22;transition:background .25s}
+.trailer-play span{font-size:13px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ffffffd9;padding-left:13px;margin-left:4px;border-left:1px solid #ffffff54}
+@media(hover:hover){
+  .trailer-cover:hover img{transform:scale(1.04)}
+  .trailer-cover:hover .trailer-play{background:#cf202e}
+}
+#trailer-dialog{
+  padding:0;border:0;border-radius:16px;overflow:hidden;color:white;background:#0e1017;
+  width:min(1200px,94vw,calc((94dvh - 56px) * 16 / 9));max-height:94dvh
+}
+#trailer-dialog::backdrop{background:#050812d9;backdrop-filter:blur(12px)}
+.trailer-bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px}
+.trailer-bar h2{margin:0;color:white;font-size:16px;line-height:1.4;font-weight:500}
+.trailer-bar h2 span{margin-left:10px;color:#c1c4d0;font-size:13px;font-weight:400}
+.trailer-bar button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:white;padding:0}
+.trailer-bar button:hover{background:#ffffff26}
+#trailer-video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#050609}
+#trailer-error{position:absolute;top:42%;left:0;right:0;text-align:center;color:white;font-size:14px}
+#trailer-error a{color:white;text-decoration:underline}
+@media(max-width:760px){
+  .trailer-cover{aspect-ratio:2.25;min-height:184px;margin-top:24px;padding:20px 5%}
+  .trailer-title{font-size:clamp(30px,7.5vw,48px);margin:8px 0 20px}
+  .trailer-kicker{font-size:11px;gap:6px}
+  .trailer-kicker::before{width:14px}
+  .trailer-play{font-size:12px;gap:5px;height:36px;padding:0 12px}
+  .trailer-play span{font-size:11px;padding-left:7px;margin-left:2px}
+  .trailer-play svg{width:12px}
+  #trailer-dialog{border-radius:12px}
+  .trailer-bar{height:48px;padding:0 6px 0 12px}
+  .trailer-bar h2{font-size:14px}
+  .trailer-bar h2 span{font-size:11px;margin-left:4px}
+  .video-playback{gap:8px}
+}
+@media(max-width:420px){
+  .trailer-cover img{object-position:32% center}
+  .trailer-cover{background:linear-gradient(90deg,#fff 12%,#fff0 55%)}
+  .trailer-cover::after{background:linear-gradient(90deg,#fff8,transparent 58%);z-index:-1}
+}
