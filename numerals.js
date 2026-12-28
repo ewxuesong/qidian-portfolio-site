@@ -1,7 +1,7 @@
 // Runs after the chapter scripts, including the controls built at startup.
 // Only decorate display numbers. Leave prose, units, code and SVGs alone.
 (() => {
-  const available = new Set(["m01","m02","m03","m04","m05","m06","m07","m08","m1","m2","m3","m4","m5","m6","m7","m10","m24","m30","m64","m70","m150","m2017","m2021","m2026","r2","r6","r7","r20","r2017","r2026","r900","r800","r700","r600","r500","r400","r300","r200","r100","r50"]);
+  const available = new Set(["m01","m02","m03","m04","m05","m06","m07","m08","m1","m2","m3","m4","m5","m6","m7","m10","m24","m30","m64","m70","m90","m150","m2017","m2021","m2026","r2","r6","r7","r20","r2017","r2026","r900","r800","r700","r600","r500","r400","r300","r200","r100","r50"]);
   function apply(selector, weight) {
     document.querySelectorAll(selector).forEach(el => {
       for (const node of [...el.childNodes]) {

@@ -319,10 +319,7 @@ function showEditionYear(key){
  select(archive?3:2);
  if(archive){
   panel.querySelector('.effort-visual').insertAdjacentHTML('beforeend',`
-    <figure class="action-scene action-delivery" role="img" aria-label="争取改版资源与排期">
-      <div class="action-ground" aria-hidden="true"></div>
-      <img class="action-subject" src="assets/web-previews/design-actions/delivery-subject.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
-    </figure>`);
+    <figure class="edition-art" role="img" data-art="delivery" aria-label="改版推进过程"></figure>`);
  }
  $$('.timeline-entry').forEach(b=>{
   const active=archive?b.dataset.history==='2017':b.dataset.version===key;
@@ -347,34 +344,5 @@ function renderRedesignStory(key, firstFrame=key){
  window.dispatchEvent(new Event('qidian:story-ready'));
 }
 
-renderRedesignStory('new',reduced()?'new':'old');
-
-// Mount the Spline export only while this study is visible and motion is enabled.
-(()=>{
- const scene=document.querySelector('.spline-demo');if(!scene)return;
- const mount=scene.querySelector('.spline-mount'),control=scene.querySelector('.spline-control');
- let visible=false,paused=true;
- function sync(){
-  const active=visible&&!paused&&!reduced()&&!document.hidden;
-  if(active&&!mount.firstChild){const frame=document.createElement('iframe');frame.title='全局组件化：手机组件拆分与装配动画';frame.src='https://my.spline.design/qidianreadingphoneportfolio-db2avAh6aGhUOOsRvVqLptn2/';frame.allow='fullscreen';mount.append(frame)}
-  if(!active)mount.replaceChildren();
-  control.textContent=active?'暂停 3D 装配':'播放 3D 装配';control.setAttribute('aria-pressed',String(active));
- }
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15}).observe(scene);
- control.addEventListener('click',()=>{if(reduced()){toast('请先开启页面动效');return}paused=!!mount.firstChild;sync()});
- document.querySelector('#motion-toggle').addEventListener('click',sync);
- motionQuery.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
-})();
-
-// Lazy-load the Remotion player; retain the static illustration on failure.
-(()=>{const panel=document.querySelector('.redesign-effort');if(!panel)return;const desktop=matchMedia('(min-width:761px)');
- const observer=new IntersectionObserver(entries=>{
-  if(!entries.some(e=>e.isIntersecting))return;
-  observer.disconnect();
-  desktop.removeEventListener('change',observe);
-  window.removeEventListener('qidian:story-ready',observe);
-  import('./vendor/remotion-motion.js?v=1216').catch(()=>{});
- },{rootMargin:'250px'});
- function observe(){if(desktop.matches&&panel.dataset.year==='2017')observer.observe(panel);else observer.disconnect()}
- window.addEventListener('qidian:story-ready',observe);
- desktop.addEventListener('change',observe);observe();})();
+if (new URLSearchParams(location.search).get('year')==='2017') renderRedesignStory('archive');
+else renderRedesignStory('new',reduced()?'new':'old');
