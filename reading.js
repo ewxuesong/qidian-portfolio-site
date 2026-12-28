@@ -218,35 +218,134 @@
     film.removeAttribute('src');
     film.load();
   });
-  // Both entrances share a single, on-demand player. Keep normal links as a fallback.
+  // The in-page film and the enlarged view share one media element and buffer.
+  const card = $('#trailer');
+  const stage = $('.trailer-stage', card);
   const trailerDialog = $('#trailer-dialog');
   const trailer = $('#trailer-video');
   const trailerError = $('#trailer-error');
+  const sound = $('.trailer-sound', card);
+  const soundText = $('span', sound);
+  const toggle = $('.trailer-toggle', card);
+  const elapsed = $('.trailer-progress', card);
+  let visible = false, userStopped = false, manual = false;
+
+  function updateControls() {
+    const silent = trailer.muted || trailer.volume === 0;
+    const paused = trailer.paused || trailer.ended;
+    card.classList.toggle('is-playing', !paused);
+    card.classList.toggle('has-sound', !silent);
+    soundText.textContent = silent ? '开启声音' : '关闭声音';
+    sound.title = soundText.textContent;
+    sound.setAttribute('aria-label', sound.title);
+    toggle.title = trailer.error ? '重试播放' : paused ? '播放宣传片' : '暂停宣传片';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  function dock() {
+    trailer.controls = false;
+    trailer.muted = true;
+    trailer.loop = true;
+    stage.append(trailer);
+    updateControls();
+  }
+  function playFilm() {
+    if (!trailer.hasAttribute('src') || trailer.error) trailer.src = stage.href;
+    trailer.play().catch(() => {
+      // A browser that declines autoplay leaves the manual controls available.
+      updateControls();
+      if (trailerDialog.open && trailer.error) trailerError.hidden = false;
+    });
+  }
+  function syncInline() {
+    if (!stage.contains(trailer)) return;
+    if (!visible || document.hidden || $('dialog[open]') || userStopped || (reduced() && !manual)) {
+      trailer.pause();
+      if (!visible || document.hidden) trailer.muted = true;
+    } else if (trailer.paused && !trailer.error) {
+      playFilm();
+    }
+  }
+  dock();
+  card.classList.add('player-ready');
+  // Exclude the fixed navigation when measuring visible footage.
+  const minimumVisible = .45;
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1];
+    visible = entry.intersectionRatio >= minimumVisible;
+    syncInline();
+  }, { rootMargin: '-64px 0px 0px', threshold: minimumVisible }).observe(stage);
+
+  toggle.addEventListener('click', () => {
+    userStopped = !trailer.paused;
+    if (userStopped) trailer.pause();
+    else {
+      manual = true;
+      playFilm();
+    }
+  });
+  sound.addEventListener('click', () => {
+    const enable = trailer.muted || trailer.volume === 0;
+    if (enable && !trailer.volume) trailer.volume = 1;
+    trailer.muted = !enable;
+    if (enable && trailer.paused) {
+      manual = true;
+      userStopped = false;
+      playFilm();
+    }
+    updateControls();
+  });
+  for (const event of ['play','pause','volumechange','loadedmetadata']) {
+    trailer.addEventListener(event, updateControls);
+  }
+  for (const event of ['loadeddata','playing']) {
+    trailer.addEventListener(event, () => card.classList.add('has-frame'));
+  }
+  trailer.addEventListener('timeupdate', () => {
+    const ratio = trailer.duration ? trailer.currentTime / trailer.duration : 0;
+    elapsed.style.transform = 'scaleX(' + ratio + ')';
+  });
+  trailer.addEventListener('error', () => {
+    card.classList.remove('has-frame');
+    if (trailerDialog.open) trailerError.hidden = false;
+    updateControls();
+  });
+
   $$('[data-trailer]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !trailerDialog.showModal) return;
     event.preventDefault();
     trailerError.hidden = true;
+    trailer.pause();
+    trailerDialog.insertBefore(trailer, trailerError);
+    trailer.controls = true;
+    trailer.loop = false;
+    trailer.muted = false;
+    if (!card.contains(link) && trailer.readyState) trailer.currentTime = 0;
     trailerDialog.showModal();
-    trailer.src = link.href;
-    trailer.play().catch(() => {
-      // Native controls remain available if playback needs another tap.
-      if (trailerDialog.open && trailer.error) trailerError.hidden = false;
-    });
+    playFilm();
   }));
-  trailer.addEventListener('error', () => {
-    if (trailerDialog.open) trailerError.hidden = false;
-  });
   trailerDialog.addEventListener('close', () => {
     trailer.pause();
-    trailer.removeAttribute('src');
-    trailer.load();
+    if (trailer.ended) trailer.currentTime = 0;
+    dock();
+    syncInline();
+  });
+  function motionChanged() {
+    manual = false;
+    syncInline();
+  }
+  $('#motion-toggle').addEventListener('click', motionChanged);
+  motionQuery.addEventListener('change', motionChanged);
+  const dialogs = new MutationObserver(() => {
+    syncVideoPlayback();
+    syncInline();
   });
   $$('dialog').forEach(dialog => {
-    new MutationObserver(syncVideoPlayback).observe(dialog,{attributes:true,attributeFilter:['open']});
+    dialogs.observe(dialog, {attributes:true, attributeFilter:['open']});
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && demo.open) film.pause();
     if (document.hidden && trailerDialog.open) trailer.pause();
+    syncInline();
   });
   $('#image-dialog').addEventListener('close', () => $('#large-image').removeAttribute('src'));
 })();
